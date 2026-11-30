@@ -1308,15 +1308,26 @@ body {
 }
 
 .qfy_tile_icon {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 46px;
   height: 46px;
   border-radius: 14px;
-  background-color: #f0f7ff;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 24px 24px;
+  background: #f0f7ff;
   border: 1px solid #e3eefc;
+  color: #2f9bff;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.qfy_tile_icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.qfy_tile:hover .qfy_tile_icon {
+  background: #e8f3ff;
+  border-color: #cfe6ff;
 }
 
 .qfy_tile_title {
