@@ -687,6 +687,32 @@
   flex-shrink: 0;
 }
 
+/* 项目首页封面 */
+.qfy_home_head {
+  background: #fff;
+  padding: 30px 16px 24px;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.qfy_home_eyebrow {
+  font-size: 12px;
+  color: #9aa4b2;
+}
+
+.qfy_home_title {
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #1f2b3d;
+}
+
+.qfy_home_meta {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #2f9bff;
+}
+
 /* 分组小标题（课程实践入口） */
 .qfy_pro_group_title {
   padding: 14px 16px 6px;

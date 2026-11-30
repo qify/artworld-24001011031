@@ -1,5 +1,5 @@
 <!--
-姓名：齐方圆 | 学号：24001011031 | 时间：2026-11-27 | 大模型：DeepSeek-V4.1-Flash
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -7,93 +7,101 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>画世界 - 网页设计课程作业</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/art.css">
 </head>
-<body>
-  <canvas id="qfy_bg" class="qfy_bg"></canvas>
-
-  <main class="qfy_page">
-    <header class="qfy_hero">
-      <div class="qfy_card">
-        <p class="qfy_eyebrow">高级网页设计 · 课程作业</p>
-        <h1 class="qfy_title">画世界</h1>
-        <div class="qfy_meta">
-          <div class="qfy_meta_item">
-            <span class="qfy_meta_label">姓名</span>
-            <span class="qfy_meta_value">齐方圆</span>
-          </div>
-          <div class="qfy_meta_item">
-            <span class="qfy_meta_label">学号</span>
-            <span class="qfy_meta_value">24001011031</span>
-          </div>
-          <div class="qfy_meta_item">
-            <span class="qfy_meta_label">项目类别</span>
-            <span class="qfy_meta_value">模仿 + 自选</span>
-          </div>
-        </div>
-      </div>
+<body class="qfy_art_body">
+  <div class="qfy_main">
+    <header class="qfy_home_head">
+      <p class="qfy_home_eyebrow">高级网页设计 · 课程作业</p>
+      <h1 class="qfy_home_title">画世界</h1>
+      <p class="qfy_home_meta">齐方圆 · 24001011031 · 模仿 + 自选</p>
     </header>
 
-    <nav class="qfy_nav">
-      <h2 class="qfy_nav_title">画世界 · 移动端</h2>
-      <ul class="qfy_nav_list">
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="art-index.html">首页（精选）</a>
-        </li>
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="art-feed.html">发现（动态）</a>
-        </li>
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="art-challenge.html">活动挑战</a>
-        </li>
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="art-message.html">消息</a>
-        </li>
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="art-profile.html">我的</a>
-        </li>
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="art-search.html">搜索</a>
-        </li>
-      </ul>
+    <p class="qfy_pro_group_title">画世界 · 移动端</p>
+    <main class="qfy_row_list">
+      <a class="qfy_row" href="art-index.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_solid/tab-home-solid.svg)"></span>
+        <span class="qfy_row_text">首页（精选）</span>
+        <span class="qfy_row_extra">瀑布流作品</span>
+      </a>
+      <a class="qfy_row" href="art-feed.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/tab-discover.svg)"></span>
+        <span class="qfy_row_text">发现（动态）</span>
+        <span class="qfy_row_extra">关注流</span>
+      </a>
+      <a class="qfy_row" href="art-challenge.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/pro-trophy.svg)"></span>
+        <span class="qfy_row_text">活动挑战</span>
+        <span class="qfy_row_extra">话题与创作入口</span>
+      </a>
+      <a class="qfy_row" href="art-message.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/tab-msg.svg)"></span>
+        <span class="qfy_row_text">消息</span>
+        <span class="qfy_row_extra">可进在线客服</span>
+      </a>
+      <a class="qfy_row" href="art-profile.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/tab-mine.svg)"></span>
+        <span class="qfy_row_text">我的</span>
+        <span class="qfy_row_extra">个人主页</span>
+      </a>
+      <a class="qfy_row" href="art-search.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/pro-collect.svg)"></span>
+        <span class="qfy_row_text">搜索</span>
+        <span class="qfy_row_extra">按标题/作者/分类</span>
+      </a>
+    </main>
 
-      <h2 class="qfy_nav_title">数据与 AI 能力</h2>
-      <ul class="qfy_nav_list">
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="news.html">画世界资讯</a>
-        </li>
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="gallery.html">作品图鉴</a>
-        </li>
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="ai-chat.html">AI 陪画助手</a>
-        </li>
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="knowledge.html">绘画知识库</a>
-        </li>
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="vision.html">作品识别</a>
-        </li>
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="asr.html">语音提问</a>
-        </li>
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="customer-service.html">在线客服</a>
-        </li>
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="llm-practice.html">LLM 实践展示</a>
-        </li>
-        <li class="qfy_nav_item">
-          <a class="qfy_nav_link" href="database.html">数据库连接</a>
-        </li>
-      </ul>
-      <p class="qfy_nav_tip">作品与资讯数据均来自 MySQL，AI 功能由后端转发调用。</p>
-    </nav>
+    <p class="qfy_pro_group_title">数据与 AI 能力</p>
+    <main class="qfy_row_list">
+      <a class="qfy_row" href="news.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/tab-home.svg)"></span>
+        <span class="qfy_row_text">画世界资讯</span>
+        <span class="qfy_row_extra">数据库列表</span>
+      </a>
+      <a class="qfy_row" href="gallery.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/pro-collect.svg)"></span>
+        <span class="qfy_row_text">作品图鉴</span>
+        <span class="qfy_row_extra">图文数据</span>
+      </a>
+      <a class="qfy_row" href="ai-chat.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/pro-draft.svg)"></span>
+        <span class="qfy_row_text">AI 陪画助手</span>
+        <span class="qfy_row_extra">多轮对话</span>
+      </a>
+      <a class="qfy_row" href="knowledge.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/pro-collect.svg)"></span>
+        <span class="qfy_row_text">绘画知识库</span>
+        <span class="qfy_row_extra">RAG 问答</span>
+      </a>
+      <a class="qfy_row" href="vision.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/pro-star.svg)"></span>
+        <span class="qfy_row_text">作品识别</span>
+        <span class="qfy_row_extra">上传即描述</span>
+      </a>
+      <a class="qfy_row" href="asr.html">
+        <span class="qfy_row_icon qfy_row_icon_market"></span>
+        <span class="qfy_row_text">语音提问</span>
+        <span class="qfy_row_extra">录音转文字</span>
+      </a>
+      <a class="qfy_row" href="customer-service.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/pro-umbrella.svg)"></span>
+        <span class="qfy_row_text">在线客服</span>
+        <span class="qfy_row_extra">硅基流动 / 七牛</span>
+      </a>
+      <a class="qfy_row" href="llm-practice.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/pro-trophy.svg)"></span>
+        <span class="qfy_row_text">LLM 实践展示</span>
+        <span class="qfy_row_extra">四项能力痕迹</span>
+      </a>
+      <a class="qfy_row" href="database.html">
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/pro-setting.svg)"></span>
+        <span class="qfy_row_text">数据库连接</span>
+        <span class="qfy_row_extra">MySQL 测试</span>
+      </a>
+    </main>
 
-    <footer class="qfy_footer">
-      <p>© 2026 齐方圆 · 24001011031 · 画世界</p>
-    </footer>
-  </main>
+    <footer class="qfy_art_footer">© 2026 齐方圆 · 24001011031 · 画世界</footer>
+  </div>
 
   <script src="js/main.js"></script>
 </body>
