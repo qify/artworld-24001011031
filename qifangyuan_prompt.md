@@ -461,3 +461,18 @@ AI能力下方所有页面样式也改成和其他页面一样
 3. 新增页面级样式文件：css/ai-chat.css、knowledge.css、vision.css、asr.css、news.css、llm-practice.css、database.css（均 qfy_ 前缀，承接 JS 动态生成的类）。
 4. 统一页脚文案为「© 2026 齐方圆 · 24001011031 · 画世界」。
 5. 校验：7 页 JS 引用的 id 全部存在、页面与新增 CSS 均 200；浏览器实测 ai-chat / knowledge / news / llm-practice 渲染与交互正常。
+
+---
+
+**时间：** 2026-11-30 13:39:38
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+AI我不要这个：面向「大学课程与校园餐饮服务」的综合 AI 应用。我要跟画世界相关的ai
+
+**执行内容：**
+1. backend/controllers/qfy_aiChatController.js：system 提示词改为「画世界」AI 陪画助手（绘画技法、构图配色、笔刷图层、作品改进、投稿与活动规则），删去编程/网页设计课程语境。
+2. backend/controllers/qfy_chatController.js：/api/chat 的 system 提示词同步改为画世界陪画助手。
+3. frontend/js/ai_chat.js：欢迎语与角色标签改为「AI 陪画」语境。
+4. 知识库换掉餐饮资料：删除 backend/seed_kb/门店运营手册.md、客服FAQ.txt，新增《画世界投稿规范.md》《画世界会员与画币FAQ.txt》；通过 /api/kb 接口删除旧文档并上传新文档重建向量（当前 2 个文档、各 2 个切块）。
+5. 实测：/api/chat 回答以画世界陪画助手口吻；/api/kb/ask 问「投稿审核要多久」返回 2 小时 + 修改重投规则并附来源。

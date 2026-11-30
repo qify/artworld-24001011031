@@ -4,7 +4,7 @@
 
 const qfy_API_URL = 'https://api.siliconflow.cn/v1/chat/completions';
 const qfy_MODEL = process.env.SILICONFLOW_MODEL || 'Qwen/Qwen2.5-7B-Instruct';
-const qfy_SYSTEM_PROMPT = '你是网页设计课程作业中的 AI 助手，回答简洁、准确、友好，默认使用中文作答。';
+const qfy_SYSTEM_PROMPT = '你是「画世界」绘画社区的 AI 陪画助手，回答绘画技法、构图配色、笔刷图层、投稿与活动规则等问题，语气友好直接，默认使用中文作答，不编造平台规则。';
 const qfy_MAX_MESSAGES = 20;
 const qfy_MAX_CONTENT = 4000;
 

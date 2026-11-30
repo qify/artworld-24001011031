@@ -11,7 +11,7 @@ const qfy_sessionList = document.getElementById('qfy_session_list');
 const qfy_newSession = document.getElementById('qfy_new_session');
 
 const qfy_HINT = '模型：deepseek-ai/DeepSeek-V4-Flash · 流式输出';
-const qfy_WELCOME = '你好，我是 AI 助手。可以问我编程、网页设计或大模型应用的任何问题。左侧可以新建、切换、重命名和删除会话。';
+const qfy_WELCOME = '你好，我是画世界的 AI 陪画助手。可以问我绘画技法、配色构图、笔刷图层，也可以让我看看你的作品怎么改进。左侧可以新建、切换、重命名和删除会话。';
 
 let qfy_sessionId = null;
 let qfy_busy = false;
@@ -75,7 +75,7 @@ function qfy_appendMessage(qfy_role, qfy_text) {
 
   const qfy_roleLabel = document.createElement('span');
   qfy_roleLabel.className = 'qfy_chat_role';
-  qfy_roleLabel.textContent = qfy_role === 'user' ? '我' : qfy_role === 'error' ? '系统提示' : 'AI 助手';
+  qfy_roleLabel.textContent = qfy_role === 'user' ? '我' : qfy_role === 'error' ? '系统提示' : 'AI 陪画';
 
   const qfy_bubble = document.createElement('div');
   qfy_bubble.className = 'qfy_chat_bubble';
