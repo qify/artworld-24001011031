@@ -519,3 +519,17 @@ AI 能力 · 课程实践，里的九个页面的样式也可以改的高级点�
 1. 新增 frontend/css/ai-pages.css：AI 能力二级页面的浅蓝白高级主题（浅蓝径向渐变背景、860px 居中内容列、白色 18px 圆角卡片 + 柔和蓝色投影、区块标题左侧蓝色竖条、46px 圆角输入框与聚焦光环、蓝色渐变按钮、虚线浅蓝上传框、渐变结果区、白色/渐变芯片、聊天页整页白卡）。
 2. 8 个页面（ai-chat、knowledge、vision、asr、customer-service、news、llm-practice、database）body 增加 qfy_ai_page 类，并在 art.css 及页面 CSS 之后引入 ai-pages.css；仅视觉覆盖，HTML 结构与所有 JS 依赖 id 不变。
 3. 浏览器实测：知识库（卡片/上传框/渐变按钮）、AI 陪画（宽版聊天卡 + 输入行）、在线客服（聊天卡 + 底部 Tab 无重叠）均正常，控制台无报错；9 个地址全部 200。
+
+---
+
+**时间：** 2026-11-30 14:35:12
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+index首页再改改，高级一点，不要一条一条的
+
+**执行内容：**
+1. index.html 重做首页：hero 卡片（eyebrow + 蓝色渐变标题 + 项目说明 + 4 个统计块 15 功能页面 / 4 AI 能力 / 2 大模型平台 / MySQL 数据驱动 + 主次两个 CTA 按钮 + 署名），不再使用逐条链接列表。
+2. 「画世界 · 移动端」6 项与「数据与 AI 能力」9 项改为 3 列卡片网格（qfy_grid / qfy_tile），每张卡片含浅蓝圆角图标块、标题与一句功能描述，hover 上浮 + 加强投影。
+3. style.css 追加首页新版样式（qfy_home_shell、qfy_lead、qfy_stats、qfy_cta、qfy_section、qfy_grid、qfy_tile、响应式：≤900px 两列、≤620px 单列），并为卡片与按钮补 text-decoration:none 去掉链接下划线。
+4. 浏览器实测：hero 与两组网格正常、图标无破图、无下划线、控制台无报错。
