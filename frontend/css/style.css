@@ -1069,3 +1069,102 @@ body {
   color: #6ee7b7;
   font-size: 12px;
 }
+
+/* ===== 浅蓝 + 白 主题覆盖（首页 / 作品图鉴等数据页，2026-11-30） ===== */
+body {
+  color: #1f2b3d;
+  background: linear-gradient(135deg, #f8fcff 0%, #eef6ff 55%, #f8fcff 100%);
+}
+
+.qfy_card,
+.qfy_card_wide,
+.qfy_nav {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e3eefc;
+  box-shadow: 0 12px 32px rgba(47, 155, 255, 0.1);
+}
+
+.qfy_eyebrow {
+  color: #2f9bff;
+}
+
+.qfy_title {
+  background: linear-gradient(90deg, #2f9bff, #6dc4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.qfy_meta_item {
+  background: #f4f9ff;
+  border: 1px solid #e6eefc;
+}
+
+.qfy_meta_label {
+  color: #8ea0b8;
+}
+
+.qfy_meta_value {
+  color: #1f2b3d;
+}
+
+.qfy_nav_title {
+  color: #223047;
+}
+
+.qfy_nav_link {
+  background: #f4f9ff;
+  border: 1px solid #e6eefc;
+  color: #2b3a4f;
+}
+
+.qfy_nav_link:hover {
+  background: #e8f3ff;
+  border-color: #b9ddff;
+  color: #2f9bff;
+  box-shadow: 0 6px 18px rgba(47, 155, 255, 0.18);
+}
+
+.qfy_nav_tip,
+.qfy_footer,
+.qfy_status {
+  color: #93a3b8;
+}
+
+.qfy_api_box {
+  background: #f4f9ff;
+  border: 1px solid #e6eefc;
+}
+
+.qfy_api_label {
+  color: #8ea0b8;
+}
+
+.qfy_api_link {
+  color: #2f9bff;
+}
+
+.qfy_gallery_item {
+  background: #fff;
+  border: 1px solid #e8f0fb;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(47, 155, 255, 0.08);
+}
+
+.qfy_news_title {
+  color: #1f2b3d;
+}
+
+.qfy_news_summary {
+  color: #6b7c93;
+}
+
+.qfy_news_meta {
+  color: #93a3b8;
+}
+
+.qfy_tag {
+  background: #eaf4ff;
+  color: #2f9bff;
+  border: 1px solid #cfe6ff;
+}
