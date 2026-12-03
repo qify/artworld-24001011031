@@ -1,0 +1,56 @@
+<!--
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>画世界 - 登录</title>
+  <link rel="stylesheet" href="css/art.css">
+</head>
+<body class="qfy_art_body">
+  <div class="qfy_main">
+    <header class="qfy_nav_bar">
+      <a class="qfy_nav_back" href="index.html">‹</a>
+      <h1 class="qfy_nav_title">账号登录</h1>
+      <span class="qfy_nav_side"></span>
+    </header>
+
+    <section class="qfy_auth_head">
+      <div class="qfy_auth_logo">画</div>
+      <h2 class="qfy_auth_title">欢迎回到画世界</h2>
+      <p class="qfy_auth_sub">登录后可收藏作品、进入后台管理</p>
+    </section>
+
+    <form class="qfy_auth_card" id="qfy_login_form" novalidate>
+      <p class="qfy_auth_error" id="qfy_login_error"></p>
+
+      <div class="qfy_field">
+        <label class="qfy_field_label" for="qfy_login_username">用户名</label>
+        <input class="qfy_input" id="qfy_login_username" name="username" type="text"
+               placeholder="3-16 位字母、数字或下划线" autocomplete="username">
+      </div>
+
+      <div class="qfy_field">
+        <label class="qfy_field_label" for="qfy_login_password">密码</label>
+        <input class="qfy_input" id="qfy_login_password" name="password" type="password"
+               placeholder="6-20 位密码" autocomplete="current-password">
+      </div>
+
+      <button class="qfy_btn qfy_btn_block" id="qfy_login_submit" type="submit">登 录</button>
+      <a class="qfy_auth_link" href="register.html">还没有账号？立即注册</a>
+    </form>
+
+    <p class="qfy_auth_demo">
+      演示账号：admin / 123456（管理员，可进入后台）<br>
+      普通用户：qingwu / 123456
+    </p>
+
+    <footer class="qfy_art_footer">© 2026 齐方圆 · 24001011031 · 画世界</footer>
+  </div>
+
+  <script src="js/origin_guard.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

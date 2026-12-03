@@ -462,3 +462,140 @@
   {"code":0,"msg":"回复成功","data":{"reply":"投稿支持 JPG/PNG……","provider":"siliconflow","providerLabel":"硅基流动","model":"deepseek-ai/DeepSeek-V4-Flash","usage":{"prompt_tokens":320,"completion_tokens":86,"total_tokens":406}}}
   ```
 - **修改时间：** 2026-11-27 23:20:00
+
+---
+
+## 2026-12-03 新增：登录注册、详情搜索、后台管理与统计接口
+
+> 统一响应格式保持 `{ "code": 0, "msg": "提示信息", "data": {...} }`；后台接口需在请求头携带 `Authorization: Bearer <token>`，未登录返回 HTTP 401。
+
+### 1. 用户接口
+
+| 接口路径 | 方法 | 说明 |
+|---|---|---|
+| `/api/user/register` | POST | 注册，校验用户名唯一、密码长度 6-20 位 |
+| `/api/user/login` | POST | 登录，返回 token（有效期 7 天）与用户信息 |
+| `/api/user/profile` | GET | 当前登录用户信息（需 token） |
+
+**请求示例：POST /api/user/login**
+
+```json
+{ "username": "admin", "password": "123456" }
+```
+
+**响应示例：**
+
+```json
+{
+  "code": 0,
+  "msg": "登录成功",
+  "data": {
+    "token": "eyJxZnlfaWQiOjEs...==.5f3c...",
+    "user": {
+      "qfy_id": 1,
+      "qfy_username": "admin",
+      "qfy_nickname": "管理员",
+      "qfy_email": "admin@artworld.cn",
+      "qfy_role": "admin",
+      "qfy_status": 1
+    }
+  }
+}
+```
+
+### 2. 前台作品 / 资讯接口
+
+| 接口路径 | 方法 | 请求参数 | 说明 |
+|---|---|---|---|
+| `/api/gallery` | GET | 无 | 全部作品（兼容瀑布流） |
+| `/api/gallery/list` | GET | `page=1&size=8&category=人物` | 分页列表 |
+| `/api/gallery/detail` | GET | `id=21` | 作品详情 + 同分类推荐 |
+| `/api/gallery/search` | GET | `kw=银蓝&page=1&size=8` | 关键词搜索 |
+| `/api/news` | GET | 无 | 全部资讯 |
+| `/api/news/list` | GET | `page=1&size=5` | 分页列表 |
+| `/api/news/detail` | GET | `id=21` | 资讯详情 |
+| `/api/news/search` | GET | `kw=笔刷&page=1` | 资讯搜索 |
+
+**响应示例：GET /api/gallery/detail?id=21**
+
+```json
+{
+  "code": 0,
+  "msg": "查询成功",
+  "data": {
+    "item": {
+      "qfy_id": 21,
+      "qfy_title": "银蓝誓约",
+      "qfy_description": "白发双人插画，冷调银蓝配色，突出衣料纹理与羽毛元素。",
+      "qfy_image_url": "images/art/cover1.jpg",
+      "qfy_category": "二次元",
+      "qfy_author": "青梧",
+      "qfy_likes": 8526,
+      "qfy_publish_date": "2026-11-19"
+    },
+    "related": [
+      { "qfy_id": 22, "qfy_title": "白夜骑士", "qfy_image_url": "images/art/feed1.jpg", "qfy_author": "无和芒空", "qfy_likes": 6218 }
+    ]
+  }
+}
+```
+
+**响应示例：GET /api/gallery/search?kw=银蓝**
+
+```json
+{
+  "code": 0,
+  "msg": "搜索成功",
+  "data": { "kw": "银蓝", "total": 3, "page": 1, "size": 8, "list": [ { "qfy_id": 21, "qfy_title": "银蓝誓约" } ] }
+}
+```
+
+### 3. 后台管理接口（均需管理员 token）
+
+| 接口路径 | 方法 | 说明 |
+|---|---|---|
+| `/api/admin/stat/overview` | GET | 仪表盘统计（总数、分类分布、近 7 天趋势） |
+| `/api/admin/works` | GET | 作品列表，`page&size&kw` 搜索分页 |
+| `/api/admin/works` | POST | 新增作品 |
+| `/api/admin/works/:id` | PUT | 修改作品 |
+| `/api/admin/works/:id` | DELETE | 删除作品 |
+| `/api/admin/news` | GET / POST | 资讯列表 / 新增 |
+| `/api/admin/news/:id` | PUT / DELETE | 修改 / 删除资讯 |
+| `/api/admin/users` | GET / POST | 用户列表 / 新增 |
+| `/api/admin/users/:id` | PUT / DELETE | 修改 / 删除用户 |
+
+**请求示例：POST /api/admin/works**
+
+```json
+{
+  "qfy_title": "冬日速写",
+  "qfy_category": "草稿",
+  "qfy_author": "青梧",
+  "qfy_likes": 120,
+  "qfy_publish_date": "2026-12-03",
+  "qfy_image_url": "images/art/cover3.jpg",
+  "qfy_description": "冬日街景速写练习。"
+}
+```
+
+**响应示例：GET /api/admin/stat/overview**
+
+```json
+{
+  "code": 0,
+  "msg": "统计成功",
+  "data": {
+    "totals": { "works": 10, "likes": 37797, "news": 10, "users": 8 },
+    "galleryCategories": [ { "qfy_name": "二次元", "qfy_count": 2 } ],
+    "newsCategories": [ { "qfy_name": "活动", "qfy_count": 3 } ],
+    "userTrend": [ { "qfy_day": "11-27", "qfy_count": 1 } ],
+    "workTrend": [ { "qfy_day": "11-27", "qfy_count": 1 } ]
+  }
+}
+```
+
+**未登录响应示例（HTTP 401）：**
+
+```json
+{ "code": 401, "msg": "未登录或登录已过期", "data": null }
+```

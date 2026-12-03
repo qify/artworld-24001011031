@@ -18,3 +18,4 @@ Thumbs.db
 # IDE 生成的分享包与临时目录
 .trae-html-share-packages/
 .trae/
+.uploads/

@@ -293,3 +293,47 @@ UPDATE qfy_news SET qfy_title='十二月创作主题预告：光与影', qfy_sum
 
 > 说明：以上 UPDATE 使用本机实际自增 ID（21~30）。在新机器重建时，若两张表的自增起点不同，可改为按 `ORDER BY qfy_id` 的序号依次执行，效果等同。图片素材位于 `frontend/images/art/`，需随项目一起复制。
 
+
+---
+
+## 2026-12-03 新增：用户表 qfy_user（登录注册 + 后台用户管理）
+
+```sql
+USE `qfy_course_db`;
+
+-- 1. 用户表：密码使用 Node 内置 scrypt 加盐哈希，不存明文
+CREATE TABLE IF NOT EXISTS qfy_user (
+  qfy_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '用户ID',
+  qfy_username VARCHAR(50) NOT NULL COMMENT '登录用户名',
+  qfy_password VARCHAR(255) NOT NULL COMMENT '密码（scrypt 加盐哈希）',
+  qfy_nickname VARCHAR(50) NOT NULL DEFAULT '' COMMENT '昵称',
+  qfy_email VARCHAR(100) NOT NULL DEFAULT '' COMMENT '邮箱',
+  qfy_avatar VARCHAR(255) NOT NULL DEFAULT 'images/art/avatar.png' COMMENT '头像',
+  qfy_role ENUM('user','admin') NOT NULL DEFAULT 'user' COMMENT '角色',
+  qfy_status TINYINT UNSIGNED NOT NULL DEFAULT 1 COMMENT '状态：1 正常 0 禁用',
+  qfy_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
+  PRIMARY KEY (qfy_id),
+  UNIQUE KEY qfy_uk_username (qfy_username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户表';
+
+-- 2. 测试数据（8 条，密码均为 123456，已用 scrypt 加盐哈希存储）
+INSERT INTO qfy_user (qfy_username, qfy_password, qfy_nickname, qfy_email, qfy_role, qfy_status, qfy_created_at) VALUES
+('admin', 'scrypt$c281ea5f49f953720e35d0b97542143e$849058e6819b54eabe4af610b176c0b4f901b3d91ce45e700dff4441a03078abedd05d0062024b4d6fe145231eed8f0bc98ccfcd68e164a7d13a87f90880dce9', '管理员', 'admin@artworld.cn', 'admin', 1, DATE_SUB(NOW(), INTERVAL 0 DAY)),
+('qingwu', 'scrypt$c281ea5f49f953720e35d0b97542143e$849058e6819b54eabe4af610b176c0b4f901b3d91ce45e700dff4441a03078abedd05d0062024b4d6fe145231eed8f0bc98ccfcd68e164a7d13a87f90880dce9', '青梧', 'qingwu@artworld.cn', 'user', 1, DATE_SUB(NOW(), INTERVAL 1 DAY)),
+('baiye', 'scrypt$c281ea5f49f953720e35d0b97542143e$849058e6819b54eabe4af610b176c0b4f901b3d91ce45e700dff4441a03078abedd05d0062024b4d6fe145231eed8f0bc98ccfcd68e164a7d13a87f90880dce9', '白夜', 'baiye@artworld.cn', 'user', 1, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+('shanyuhai', 'scrypt$c281ea5f49f953720e35d0b97542143e$849058e6819b54eabe4af610b176c0b4f901b3d91ce45e700dff4441a03078abedd05d0062024b4d6fe145231eed8f0bc98ccfcd68e164a7d13a87f90880dce9', '山与海', 'shanyuhai@artworld.cn', 'user', 1, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+('xiaoyugan', 'scrypt$c281ea5f49f953720e35d0b97542143e$849058e6819b54eabe4af610b176c0b4f901b3d91ce45e700dff4441a03078abedd05d0062024b4d6fe145231eed8f0bc98ccfcd68e164a7d13a87f90880dce9', '小鱼干', 'xiaoyugan@artworld.cn', 'user', 1, DATE_SUB(NOW(), INTERVAL 4 DAY)),
+('songpu', 'scrypt$c281ea5f49f953720e35d0b97542143e$849058e6819b54eabe4af610b176c0b4f901b3d91ce45e700dff4441a03078abedd05d0062024b4d6fe145231eed8f0bc98ccfcd68e164a7d13a87f90880dce9', '松浦', 'songpu@artworld.cn', 'user', 1, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+('ziqiu', 'scrypt$c281ea5f49f953720e35d0b97542143e$849058e6819b54eabe4af610b176c0b4f901b3d91ce45e700dff4441a03078abedd05d0062024b4d6fe145231eed8f0bc98ccfcd68e164a7d13a87f90880dce9', '梓秋', 'ziqiu@artworld.cn', 'user', 1, DATE_SUB(NOW(), INTERVAL 6 DAY)),
+('xingrui', 'scrypt$c281ea5f49f953720e35d0b97542143e$849058e6819b54eabe4af610b176c0b4f901b3d91ce45e700dff4441a03078abedd05d0062024b4d6fe145231eed8f0bc98ccfcd68e164a7d13a87f90880dce9', '星瑞羽笑', 'xingrui@artworld.cn', 'user', 1, DATE_SUB(NOW(), INTERVAL 6 DAY));
+
+-- 3. 执行结果：qfy_user 共 8 条测试数据（admin 为管理员，其余为普通用户）
+```
+
+---
+
+## 2026-12-03 说明：知识库表与聊天表数据现状
+
+- `qfy_kb_document` / `qfy_kb_chunk` 的数据由「知识库上传」接口在运行时自动生成（解析 → 切块 → 向量化），当前入库的是 `backend/seed_kb/画世界投稿规范.md` 与 `画世界会员与画币FAQ.txt` 两份文档。
+- 由于 embedding 为 1024 维浮点数组，无法在文档中直接 INSERT 复原，重建步骤为：执行建表 SQL → 启动后端 → 在 knowledge.html 重新上传 seed_kb 目录下两个文件。
+- `qfy_chat_session` / `qfy_chat_message` 的 8 条会话与 16 条消息为 AI 聊天演示数据，保留原有测试内容。

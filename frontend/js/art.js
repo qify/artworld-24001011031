@@ -15,7 +15,7 @@ async function qfy_loadGallery() {
     qfy_state.list = qfy_data.data.list || [];
     qfy_renderWaterfall();
     qfy_renderFeed();
-    qfy_renderSearchResult();
+    qfy_renderSearchResult(qfy_state.list);
   } catch (qfy_err) {
     console.error('加载作品失败：', qfy_err);
     const qfy_hint = document.getElementById('qfy_art_hint');
@@ -62,6 +62,9 @@ function qfy_renderWaterfall() {
 
     qfy_card.appendChild(qfy_cover);
     qfy_card.appendChild(qfy_info);
+    qfy_card.addEventListener('click', () => {
+      window.location.href = 'art-detail.html?id=' + qfy_item.qfy_id;
+    });
     qfy_cols[qfy_i % 2].appendChild(qfy_card);
   });
 
@@ -112,22 +115,12 @@ function qfy_renderFeed() {
   });
 }
 
-// 搜索页
-function qfy_renderSearchResult() {
+// 搜索页：渲染搜索结果（数据由搜索接口返回）
+function qfy_renderSearchResult(qfy_list) {
   const qfy_wrap = document.getElementById('qfy_search_result');
   if (!qfy_wrap) return;
 
-  const qfy_input = document.getElementById('qfy_search_input');
-  const qfy_keyword = (qfy_input ? qfy_input.value : '').trim().toLowerCase();
-
-  let qfy_list = qfy_state.list;
-  if (qfy_keyword) {
-    qfy_list = qfy_list.filter((qfy_item) =>
-      (qfy_item.qfy_title + qfy_item.qfy_category + (qfy_item.qfy_author || '')).toLowerCase().includes(qfy_keyword)
-    );
-  }
-
-  if (qfy_list.length === 0) {
+  if (!qfy_list || qfy_list.length === 0) {
     qfy_wrap.innerHTML = '<p class="qfy_search_empty">没有找到相关作品，换个关键词试试</p>';
     return;
   }
@@ -136,6 +129,7 @@ function qfy_renderSearchResult() {
   qfy_list.forEach((qfy_item) => {
     const qfy_row = document.createElement('a');
     qfy_row.className = 'qfy_work_card';
+    qfy_row.href = 'art-detail.html?id=' + qfy_item.qfy_id;
     qfy_row.style.display = 'flex';
     qfy_row.style.marginBottom = '10px';
     qfy_row.style.overflow = 'hidden';
@@ -163,12 +157,27 @@ document.querySelectorAll('.qfy_top_tab[data-cat]').forEach((qfy_btn) => {
   });
 });
 
-// 搜索绑定
+// 搜索绑定：调用后端搜索接口 /api/gallery/search
 const qfy_searchInput = document.getElementById('qfy_search_input');
 if (qfy_searchInput) {
-  const qfy_doSearch = () => {
-    console.log('搜索关键词：', qfy_searchInput.value.trim());
-    qfy_renderSearchResult();
+  const qfy_doSearch = async () => {
+    const qfy_kw = qfy_searchInput.value.trim();
+    console.log('搜索关键词：', qfy_kw);
+    if (!qfy_kw) {
+      qfy_renderSearchResult(qfy_state.list);
+      return;
+    }
+    try {
+      const qfy_resp = await fetch('/api/gallery/search?kw=' + encodeURIComponent(qfy_kw));
+      const qfy_data = await qfy_resp.json();
+      console.log('搜索接口返回：', qfy_data);
+      if (qfy_data.code !== 0) throw new Error(qfy_data.msg);
+      qfy_renderSearchResult(qfy_data.data.list);
+    } catch (qfy_err) {
+      console.error('搜索失败：', qfy_err.message);
+      const qfy_wrap = document.getElementById('qfy_search_result');
+      if (qfy_wrap) qfy_wrap.innerHTML = '<p class="qfy_search_empty">搜索失败：' + qfy_err.message + '</p>';
+    }
   };
   document.getElementById('qfy_search_btn').addEventListener('click', qfy_doSearch);
   qfy_searchInput.addEventListener('keydown', (qfy_event) => {

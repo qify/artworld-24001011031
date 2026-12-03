@@ -21,8 +21,10 @@ qfy_app.use(express.static(path.join(__dirname, '..', 'frontend')));
 // 接口路由：统一 /api 前缀
 qfy_app.use('/api', require('./routes/qfy_health'));
 qfy_app.use('/api/db', require('./routes/qfy_db'));
+qfy_app.use('/api/user', require('./routes/qfy_user'));
 qfy_app.use('/api/news', require('./routes/qfy_news'));
 qfy_app.use('/api/gallery', require('./routes/qfy_gallery'));
+qfy_app.use('/api/admin', require('./routes/qfy_admin'));
 qfy_app.use('/api/chat', require('./routes/qfy_chat'));
 qfy_app.use('/api/ai', require('./routes/qfy_ai'));
 qfy_app.use('/api/service', require('./routes/qfy_service'));

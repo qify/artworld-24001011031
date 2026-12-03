@@ -1,0 +1,111 @@
+<!--
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>画世界 - 后台管理</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="qfy_admin_body">
+  <header class="qfy_admin_head">
+    <div class="qfy_admin_brand">
+      <span class="qfy_admin_logo">画</span>
+      <div>
+        <h1 class="qfy_admin_title">画世界 · 后台管理</h1>
+        <p class="qfy_admin_sub">作品 / 资讯 / 用户 三实体 CRUD · 搜索分页 · 仪表盘</p>
+      </div>
+    </div>
+    <div class="qfy_admin_userbox">
+      <span class="qfy_admin_user" id="qfy_admin_user">管理员</span>
+      <a class="qfy_admin_link" href="art-index.html">返回前台</a>
+      <button class="qfy_admin_logout" id="qfy_logout" type="button">退出登录</button>
+    </div>
+  </header>
+
+  <main class="qfy_admin_wrap">
+    <!-- 统计卡片 -->
+    <section class="qfy_admin_stats">
+      <article class="qfy_stat_card">
+        <p class="qfy_stat_label">作品总数</p>
+        <p class="qfy_stat_value" id="qfy_stat_works">0</p>
+      </article>
+      <article class="qfy_stat_card">
+        <p class="qfy_stat_label">资讯总数</p>
+        <p class="qfy_stat_value" id="qfy_stat_news">0</p>
+      </article>
+      <article class="qfy_stat_card">
+        <p class="qfy_stat_label">注册用户</p>
+        <p class="qfy_stat_value" id="qfy_stat_users">0</p>
+      </article>
+      <article class="qfy_stat_card">
+        <p class="qfy_stat_label">累计点赞</p>
+        <p class="qfy_stat_value" id="qfy_stat_likes">0</p>
+      </article>
+    </section>
+
+    <!-- 仪表盘图表：数据来自 /api/admin/stat/overview -->
+    <section class="qfy_admin_charts">
+      <article class="qfy_chart_card">
+        <h2 class="qfy_chart_title">作品分类分布<span>实时统计</span></h2>
+        <canvas class="qfy_chart" id="qfy_chart_works"></canvas>
+      </article>
+      <article class="qfy_chart_card">
+        <h2 class="qfy_chart_title">资讯分类分布<span>实时统计</span></h2>
+        <canvas class="qfy_chart" id="qfy_chart_news"></canvas>
+      </article>
+      <article class="qfy_chart_card">
+        <h2 class="qfy_chart_title">近 7 天注册用户<span>按日统计</span></h2>
+        <canvas class="qfy_chart" id="qfy_chart_trend"></canvas>
+      </article>
+    </section>
+
+    <!-- 实体管理 -->
+    <section class="qfy_admin_panel">
+      <div class="qfy_admin_tabs">
+        <button class="qfy_admin_tab qfy_active" type="button" data-entity="works">作品管理</button>
+        <button class="qfy_admin_tab" type="button" data-entity="news">资讯管理</button>
+        <button class="qfy_admin_tab" type="button" data-entity="users">用户管理</button>
+      </div>
+
+      <div class="qfy_admin_toolbar">
+        <input class="qfy_admin_search" id="qfy_admin_search" type="search" placeholder="输入关键词搜索（标题 / 作者 / 用户名）">
+        <button class="qfy_admin_btn" id="qfy_admin_search_btn" type="button">搜索</button>
+        <button class="qfy_admin_btn qfy_admin_btn_primary" id="qfy_admin_add" type="button">+ 新增</button>
+      </div>
+
+      <div class="qfy_admin_tablewrap">
+        <table class="qfy_admin_table" id="qfy_admin_table"></table>
+      </div>
+
+      <div class="qfy_admin_pager">
+        <button class="qfy_admin_pagebtn" id="qfy_prev" type="button">上一页</button>
+        <span class="qfy_admin_pageinfo" id="qfy_pageinfo">第 1 / 1 页</span>
+        <button class="qfy_admin_pagebtn" id="qfy_next" type="button">下一页</button>
+      </div>
+    </section>
+
+    <footer class="qfy_admin_foot">© 2026 齐方圆 · 24001011031 · 画世界后台管理</footer>
+  </main>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <div class="qfy_modal" id="qfy_modal">
+    <div class="qfy_modal_box">
+      <div class="qfy_modal_head">
+        <h2 class="qfy_modal_title" id="qfy_modal_title">新增</h2>
+        <button class="qfy_modal_close" id="qfy_modal_close" type="button">×</button>
+      </div>
+      <form class="qfy_modal_form" id="qfy_modal_form"></form>
+      <div class="qfy_modal_foot">
+        <button class="qfy_admin_btn" id="qfy_modal_cancel" type="button">取消</button>
+        <button class="qfy_admin_btn qfy_admin_btn_primary" id="qfy_modal_save" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/qfy_chart.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!--
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>画世界 - 注册</title>
+  <link rel="stylesheet" href="css/art.css">
+</head>
+<body class="qfy_art_body">
+  <div class="qfy_main">
+    <header class="qfy_nav_bar">
+      <a class="qfy_nav_back" href="login.html">‹</a>
+      <h1 class="qfy_nav_title">注册账号</h1>
+      <span class="qfy_nav_side"></span>
+    </header>
+
+    <section class="qfy_auth_head">
+      <div class="qfy_auth_logo">画</div>
+      <h2 class="qfy_auth_title">加入画世界</h2>
+      <p class="qfy_auth_sub">注册后可发布作品、参与活动与收藏</p>
+    </section>
+
+    <form class="qfy_auth_card" id="qfy_register_form" novalidate>
+      <p class="qfy_auth_error" id="qfy_register_error"></p>
+
+      <div class="qfy_field">
+        <label class="qfy_field_label" for="qfy_reg_username">用户名</label>
+        <input class="qfy_input" id="qfy_reg_username" name="username" type="text"
+               placeholder="3-16 位字母、数字或下划线">
+      </div>
+
+      <div class="qfy_field">
+        <label class="qfy_field_label" for="qfy_reg_nickname">昵称</label>
+        <input class="qfy_input" id="qfy_reg_nickname" name="nickname" type="text"
+               placeholder="展示在个人主页的昵称">
+      </div>
+
+      <div class="qfy_field">
+        <label class="qfy_field_label" for="qfy_reg_email">邮箱</label>
+        <input class="qfy_input" id="qfy_reg_email" name="email" type="email"
+               placeholder="name@example.com（选填）">
+      </div>
+
+      <div class="qfy_field">
+        <label class="qfy_field_label" for="qfy_reg_password">密码</label>
+        <input class="qfy_input" id="qfy_reg_password" name="password" type="password"
+               placeholder="6-20 位密码">
+      </div>
+
+      <div class="qfy_field">
+        <label class="qfy_field_label" for="qfy_reg_confirm">确认密码</label>
+        <input class="qfy_input" id="qfy_reg_confirm" name="confirm" type="password"
+               placeholder="请再次输入密码">
+      </div>
+
+      <button class="qfy_btn qfy_btn_block" id="qfy_register_submit" type="submit">注 册</button>
+      <a class="qfy_auth_link" href="login.html">已有账号？返回登录</a>
+    </form>
+
+    <footer class="qfy_art_footer">© 2026 齐方圆 · 24001011031 · 画世界</footer>
+  </div>
+
+  <script src="js/origin_guard.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>
