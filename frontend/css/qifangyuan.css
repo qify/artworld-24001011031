@@ -1,7 +1,1378 @@
 /*
-姓名：齐方圆 | 学号：24001011031 | 时间：2026-11-27 | 大模型：DeepSeek-V4.1-Flash
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 */
 
+
+
+/* ===================== 课程入口与数据页样式（合并自 style.css） ===================== */
+/*
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-11-19 | 大模型：Trae 专有大模型
+*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+  color: #e8eefc;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+  overflow-x: hidden;
+}
+
+/* canvas 背景动画 */
+.qfy_bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 页面主体 */
+.qfy_page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px 30px;
+}
+
+/* 头部卡片 */
+.qfy_hero {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.qfy_card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 40px 50px;
+  text-align: center;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  max-width: 560px;
+  width: 100%;
+  animation: qfy_fadeInUp 0.9s ease both;
+}
+
+.qfy_eyebrow {
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #93c5fd;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.qfy_title {
+  font-size: 40px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 26px;
+}
+
+.qfy_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+.qfy_meta_item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 22px;
+  min-width: 110px;
+}
+
+.qfy_meta_label {
+  font-size: 12px;
+  color: #94a3b8;
+  letter-spacing: 1px;
+}
+
+.qfy_meta_value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+/* 页面导航 */
+.qfy_nav {
+  margin-top: 44px;
+  width: 100%;
+  max-width: 560px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 28px 32px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: qfy_fadeInUp 0.9s ease 0.2s both;
+}
+
+.qfy_nav_title {
+  font-size: 18px;
+  color: #cbd5e1;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.qfy_nav_list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.qfy_nav_link {
+  display: block;
+  padding: 14px 20px;
+  background: rgba(96, 165, 250, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  border-radius: 12px;
+  color: #dbeafe;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.qfy_nav_link:hover {
+  background: rgba(96, 165, 250, 0.25);
+  border-color: rgba(96, 165, 250, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(96, 165, 250, 0.25);
+}
+
+.qfy_nav_tip {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* 页脚 */
+.qfy_footer {
+  margin-top: auto;
+  padding-top: 40px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* 动画 */
+@keyframes qfy_fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 表单（数据库连接页） */
+.qfy_title_sm {
+  font-size: 32px;
+  margin-bottom: 22px;
+}
+
+.qfy_form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.qfy_field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qfy_label {
+  font-size: 13px;
+  color: #94a3b8;
+  letter-spacing: 1px;
+}
+
+.qfy_input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+  color: #f1f5f9;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.qfy_input:focus {
+  border-color: rgba(96, 165, 250, 0.8);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+}
+
+.qfy_btn {
+  margin-top: 6px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.qfy_btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(96, 165, 250, 0.35);
+}
+
+.qfy_btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 结果提示 */
+.qfy_msg {
+  display: none;
+  margin-top: 18px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  border-radius: 10px;
+  text-align: left;
+  word-break: break-all;
+}
+
+.qfy_msg_loading,
+.qfy_msg_success,
+.qfy_msg_error {
+  display: block;
+}
+
+.qfy_msg_loading {
+  color: #bfdbfe;
+  background: rgba(96, 165, 250, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+}
+
+.qfy_msg_success {
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.qfy_msg_error {
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.qfy_back_link {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 13px;
+  color: #93c5fd;
+  text-decoration: none;
+}
+
+.qfy_back_link:hover {
+  text-decoration: underline;
+}
+
+/* 科技新闻页 */
+.qfy_card_wide {
+  max-width: 820px;
+}
+
+.qfy_api_box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  text-align: left;
+  background: rgba(96, 165, 250, 0.1);
+  border: 1px dashed rgba(96, 165, 250, 0.45);
+  border-radius: 10px;
+}
+
+.qfy_api_label {
+  font-size: 12px;
+  color: #94a3b8;
+  letter-spacing: 1px;
+}
+
+.qfy_api_link {
+  font-size: 13px;
+  color: #7dd3fc;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.qfy_api_link:hover {
+  text-decoration: underline;
+}
+
+.qfy_status {
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: #94a3b8;
+  text-align: left;
+}
+
+.qfy_status_error {
+  color: #fecaca;
+}
+
+.qfy_news_list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qfy_news_item {
+  padding: 18px 20px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.qfy_news_item:hover {
+  border-color: rgba(96, 165, 250, 0.45);
+  transform: translateY(-2px);
+}
+
+.qfy_news_head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.qfy_news_title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.qfy_tag {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #c4b5fd;
+  background: rgba(167, 139, 250, 0.15);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 999px;
+}
+
+.qfy_news_summary {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+
+.qfy_news_meta {
+  font-size: 12px;
+  color: #7c8ba1;
+}
+
+/* 科技图文页 */
+.qfy_gallery_list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  text-align: left;
+}
+
+@media (max-width: 720px) {
+  .qfy_gallery_list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.qfy_gallery_item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.qfy_gallery_item:hover {
+  border-color: rgba(96, 165, 250, 0.45);
+  transform: translateY(-2px);
+}
+
+.qfy_gallery_media {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.qfy_gallery_media_fallback {
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.45), rgba(167, 139, 250, 0.45));
+}
+
+.qfy_gallery_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.qfy_gallery_body {
+  padding: 16px 18px 18px;
+}
+
+.qfy_gallery_body .qfy_news_summary {
+  margin-bottom: 8px;
+}
+
+/* AI 聊天页 */
+.qfy_chat_window {
+  margin-top: 18px;
+  padding: 14px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+}
+
+.qfy_chat_messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 46vh;
+  min-height: 280px;
+  overflow-y: auto;
+  padding: 4px;
+  text-align: left;
+  scroll-behavior: smooth;
+}
+
+.qfy_chat_msg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 82%;
+}
+
+.qfy_chat_msg_user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.qfy_chat_msg_ai {
+  align-self: flex-start;
+}
+
+.qfy_chat_role {
+  font-size: 12px;
+  color: #7c8ba1;
+}
+
+.qfy_chat_bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.qfy_chat_msg_ai .qfy_chat_bubble {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.qfy_chat_msg_user .qfy_chat_bubble {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.85), rgba(139, 92, 246, 0.85));
+}
+
+.qfy_chat_msg_error .qfy_chat_bubble {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+}
+
+.qfy_chat_input_row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  align-items: stretch;
+}
+
+.qfy_chat_input {
+  flex: 1;
+  min-height: 64px;
+  max-height: 140px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.7);
+  color: #e8eefc;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+}
+
+.qfy_chat_input:focus {
+  border-color: rgba(96, 165, 250, 0.6);
+}
+
+.qfy_chat_btns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qfy_btn_ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #cbd5e1;
+}
+
+.qfy_btn_ghost:hover {
+  border-color: rgba(96, 165, 250, 0.6);
+}
+
+.qfy_btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.qfy_chat_tip {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #7c8ba1;
+  text-align: left;
+}
+
+/* AI 聊天：会话列表 + 对话区 */
+.qfy_chat_layout {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+  text-align: left;
+}
+
+.qfy_chat_side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+}
+
+.qfy_side_btn {
+  width: 100%;
+  font-size: 13px;
+}
+
+.qfy_session_list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 46vh;
+  min-height: 120px;
+  overflow-y: auto;
+}
+
+.qfy_session_item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.qfy_session_item:hover {
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+.qfy_session_active {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.55);
+}
+
+.qfy_session_title {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #dbe6f7;
+  font-size: 13px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qfy_session_ops {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.qfy_icon_btn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #8fa3bd;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qfy_icon_btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #e8eefc;
+}
+
+.qfy_icon_danger:hover {
+  background: rgba(239, 68, 68, 0.25);
+  color: #fecaca;
+}
+
+.qfy_side_tip {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #7c8ba1;
+}
+
+.qfy_chat_main {
+  min-width: 0;
+}
+
+.qfy_chat_main .qfy_chat_window {
+  margin-top: 0;
+}
+
+/* Markdown 渲染样式 */
+.qfy_md {
+  white-space: normal;
+}
+
+.qfy_md p {
+  margin: 0 0 8px;
+}
+
+.qfy_md p:last-child {
+  margin-bottom: 0;
+}
+
+.qfy_md h3,
+.qfy_md h4,
+.qfy_md h5 {
+  margin: 10px 0 6px;
+  font-size: 15px;
+  color: #e8eefc;
+}
+
+.qfy_md ul {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.qfy_md li {
+  margin-bottom: 4px;
+}
+
+.qfy_md strong {
+  color: #bfdbfe;
+}
+
+.qfy_md_inline {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(96, 165, 250, 0.16);
+  color: #bfdbfe;
+  font-size: 13px;
+}
+
+.qfy_md_pre {
+  position: relative;
+  margin: 8px 0;
+  padding: 26px 12px 10px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow-x: auto;
+}
+
+.qfy_md_pre code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #c7d7ee;
+  white-space: pre;
+}
+
+.qfy_md_lang {
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  font-size: 11px;
+  color: #7c8ba1;
+  text-transform: lowercase;
+}
+
+@media (max-width: 860px) {
+  .qfy_chat_layout {
+    grid-template-columns: 1fr;
+  }
+
+  .qfy_session_list {
+    max-height: 22vh;
+    min-height: 80px;
+  }
+}
+
+
+/* 在线客服页 */
+.qfy_select {
+  padding: 4px 10px;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #bfdbfe;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.qfy_service_quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.qfy_service_chip {
+  padding: 6px 12px;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 999px;
+  background: rgba(96, 165, 250, 0.1);
+  color: #bfdbfe;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.qfy_service_chip:hover {
+  background: rgba(96, 165, 250, 0.22);
+  border-color: rgba(96, 165, 250, 0.6);
+}
+
+/* 知识库问答页 */
+.qfy_kb_block {
+  margin-top: 22px;
+}
+
+.qfy_kb_h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #cfe3ff;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.qfy_kb_upload {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.qfy_file_input {
+  flex: 1 1 260px;
+  padding: 8px 10px;
+  border: 1px dashed rgba(96, 165, 250, 0.45);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.6);
+  color: #bfdbfe;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.qfy_file_input::file-selector-button {
+  margin-right: 10px;
+  padding: 4px 10px;
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  border-radius: 8px;
+  background: rgba(96, 165, 250, 0.15);
+  color: #bfdbfe;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.qfy_kb_hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #7c8ba1;
+}
+
+.qfy_kb_table_wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: 12px;
+}
+
+.qfy_kb_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: #cfe3ff;
+}
+
+.qfy_kb_table th,
+.qfy_kb_table td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(96, 165, 250, 0.12);
+  white-space: nowrap;
+}
+
+.qfy_kb_table th {
+  background: rgba(96, 165, 250, 0.1);
+  color: #93c5fd;
+  font-weight: 500;
+}
+
+.qfy_kb_table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.qfy_kb_empty {
+  text-align: center !important;
+  color: #7c8ba1;
+}
+
+.qfy_kb_del {
+  padding: 3px 10px;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 8px;
+  background: rgba(248, 113, 113, 0.12);
+  color: #fca5a5;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.qfy_kb_del:hover {
+  background: rgba(248, 113, 113, 0.24);
+}
+
+.qfy_kb_answer {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.qfy_kb_answer_label {
+  font-size: 12px;
+  color: #93c5fd;
+  letter-spacing: 0.5px;
+  margin: 6px 0 6px;
+}
+
+.qfy_kb_answer_text {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+}
+
+.qfy_kb_source {
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-left: 3px solid rgba(96, 165, 250, 0.5);
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.07);
+}
+
+.qfy_kb_source_head {
+  font-size: 12px;
+  color: #93c5fd;
+  margin-bottom: 4px;
+}
+
+.qfy_kb_source_text {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #94a3b8;
+  white-space: pre-wrap;
+}
+
+/* 图像识别页 */
+.qfy_vision_upload {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 6px;
+}
+
+.qfy_vision_drop {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: 16px;
+  border: 1px dashed rgba(96, 165, 250, 0.45);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.5);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.qfy_vision_drop:hover {
+  border-color: rgba(96, 165, 250, 0.75);
+  background: rgba(96, 165, 250, 0.08);
+}
+
+.qfy_vision_file {
+  display: none;
+}
+
+.qfy_vision_drop_text {
+  font-size: 13px;
+  color: #93c5fd;
+}
+
+.qfy_vision_preview {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+/* 语音识别页 */
+.qfy_asr_audio {
+  width: 100%;
+  margin: 6px 0 10px;
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+.qfy_btn_record {
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+}
+
+.qfy_btn_recording {
+  background: linear-gradient(135deg, #ef4444, #f97316);
+}
+
+/* LLM 实践痕迹展示页 */
+.qfy_tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+
+.qfy_tab {
+  padding: 8px 14px;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.6);
+  color: #9fb3c8;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qfy_tab:hover {
+  border-color: rgba(96, 165, 250, 0.6);
+  color: #cfe3ff;
+}
+
+.qfy_tab_active {
+  border-color: rgba(96, 165, 250, 0.85);
+  background: rgba(96, 165, 250, 0.2);
+  color: #e0f2fe;
+  box-shadow: 0 0 16px rgba(96, 165, 250, 0.25);
+}
+
+.qfy_practice_frame_wrap {
+  margin-top: 10px;
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(2, 6, 23, 0.6);
+}
+
+.qfy_practice_frame {
+  display: block;
+  width: 100%;
+  height: 680px;
+  border: 0;
+}
+
+.qfy_badge_ok {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  font-size: 12px;
+}
+
+/* ===== 浅蓝 + 白 主题覆盖（首页 / 作品图鉴等数据页，2026-11-30） ===== */
+body {
+  color: #1f2b3d;
+  background: linear-gradient(135deg, #f8fcff 0%, #eef6ff 55%, #f8fcff 100%);
+}
+
+.qfy_card,
+.qfy_card_wide,
+.qfy_nav {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e3eefc;
+  box-shadow: 0 12px 32px rgba(47, 155, 255, 0.1);
+}
+
+.qfy_eyebrow {
+  color: #2f9bff;
+}
+
+.qfy_title {
+  background: linear-gradient(90deg, #2f9bff, #6dc4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.qfy_meta_item {
+  background: #f4f9ff;
+  border: 1px solid #e6eefc;
+}
+
+.qfy_meta_label {
+  color: #8ea0b8;
+}
+
+.qfy_meta_value {
+  color: #1f2b3d;
+}
+
+.qfy_nav_title {
+  color: #223047;
+}
+
+.qfy_nav_link {
+  background: #f4f9ff;
+  border: 1px solid #e6eefc;
+  color: #2b3a4f;
+}
+
+.qfy_nav_link:hover {
+  background: #e8f3ff;
+  border-color: #b9ddff;
+  color: #2f9bff;
+  box-shadow: 0 6px 18px rgba(47, 155, 255, 0.18);
+}
+
+.qfy_nav_tip,
+.qfy_footer,
+.qfy_status {
+  color: #93a3b8;
+}
+
+.qfy_api_box {
+  background: #f4f9ff;
+  border: 1px solid #e6eefc;
+}
+
+.qfy_api_label {
+  color: #8ea0b8;
+}
+
+.qfy_api_link {
+  color: #2f9bff;
+}
+
+.qfy_gallery_item {
+  background: #fff;
+  border: 1px solid #e8f0fb;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(47, 155, 255, 0.08);
+}
+
+.qfy_news_title {
+  color: #1f2b3d;
+}
+
+.qfy_news_summary {
+  color: #6b7c93;
+}
+
+.qfy_news_meta {
+  color: #93a3b8;
+}
+
+.qfy_tag {
+  background: #eaf4ff;
+  color: #2f9bff;
+  border: 1px solid #cfe6ff;
+}
+
+/* ===== 首页高级版：网格卡片 ===== */
+.qfy_home_shell {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.qfy_hero_card {
+  max-width: 760px;
+  padding: 44px 48px 40px;
+}
+
+.qfy_lead {
+  max-width: 600px;
+  margin: 18px auto 0;
+  font-size: 15px;
+  line-height: 1.85;
+  color: #5b7291;
+}
+
+.qfy_stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.qfy_stat {
+  min-width: 118px;
+  padding: 14px 18px;
+  background: #f4f9ff;
+  border: 1px solid #e6eefc;
+  border-radius: 14px;
+}
+
+.qfy_stat_num {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2f9bff;
+}
+
+.qfy_stat_label {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #8ea0b8;
+}
+
+.qfy_cta_row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.qfy_cta {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 26px;
+  border-radius: 23px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #2f9bff, #5cb8ff);
+  box-shadow: 0 12px 26px rgba(47, 155, 255, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qfy_cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(47, 155, 255, 0.36);
+}
+
+.qfy_cta_ghost {
+  color: #2f9bff;
+  background: #fff;
+  border: 1px solid #cfe6ff;
+  box-shadow: 0 8px 18px rgba(47, 155, 255, 0.12);
+}
+
+.qfy_credits {
+  margin-top: 22px;
+  font-size: 12px;
+  color: #a3b2c6;
+  letter-spacing: 0.5px;
+}
+
+.qfy_section {
+  width: 100%;
+  margin-top: 46px;
+}
+
+.qfy_section_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-left: 2px;
+}
+
+.qfy_section_title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2b3d;
+}
+
+.qfy_section_desc {
+  font-size: 13px;
+  color: #93a3b8;
+}
+
+.qfy_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.qfy_tile {
+  display: block;
+  padding: 22px 20px 20px;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #e6effc;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(47, 155, 255, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.qfy_tile:hover {
+  transform: translateY(-4px);
+  border-color: #bcdcff;
+  box-shadow: 0 18px 38px rgba(47, 155, 255, 0.16);
+}
+
+.qfy_tile_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #f0f7ff;
+  border: 1px solid #e3eefc;
+  color: #2f9bff;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.qfy_tile_icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.qfy_tile:hover .qfy_tile_icon {
+  background: #e8f3ff;
+  border-color: #cfe6ff;
+}
+
+.qfy_tile_title {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2b3d;
+}
+
+.qfy_tile_desc {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #8ea0b8;
+}
+
+@media (max-width: 900px) {
+  .qfy_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .qfy_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qfy_hero_card {
+    padding: 32px 22px 30px;
+  }
+
+  .qfy_page {
+    padding: 30px 16px 24px;
+  }
+}
+
+
+/* ===================== 画世界移动端基础样式（原 qifangyuan.css） ===================== */
 /* ===== 画世界字体图标（来源：画世界原版 iconfont 字体，文件位于 fonts/） ===== */
 @font-face {
   font-family: "qfy_hjicon";
@@ -1739,3 +3110,1163 @@
   color: #b0b8c4;
 }
 
+
+
+/* ===================== AI 陪画页样式 ===================== */
+/*
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-11-28 | 大模型：DeepSeek-V4.1-Flash
+*/
+/* AI 陪画助手：补充 art.css 未覆盖的动态类（会话列表 / 图标按钮 / Markdown） */
+.qfy_cs_page { padding-bottom: 0; }
+.qfy_cs_sessions {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px; background: #fff; border-bottom: 1px solid #f2f2f2;
+}
+.qfy_cs_sessions .qfy_chip_list { flex: 1; min-width: 0; padding: 0; }
+.qfy_session_item {
+  display: flex; align-items: center; gap: 4px; flex: 0 0 auto;
+  border: 1px solid #e6eef8; background: #f7fbff; border-radius: 15px; padding: 3px 8px;
+}
+.qfy_session_title {
+  max-width: 108px; border: none; background: none; padding: 0;
+  font-family: inherit; font-size: 12px; color: #2f9bff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.qfy_session_ops { display: flex; gap: 2px; }
+.qfy_icon_btn {
+  width: 18px; height: 18px; border: none; border-radius: 50%;
+  background: #e8f2ff; color: #2f9bff; font-size: 11px;
+  font-family: inherit; line-height: 1; padding: 0;
+}
+.qfy_icon_danger { background: #ffefef; color: #e5484d; }
+.qfy_session_active { background: #2f9bff; border-color: #2f9bff; }
+.qfy_session_active .qfy_session_title { color: #fff; }
+.qfy_session_active .qfy_icon_btn { background: rgba(255, 255, 255, 0.28); color: #fff; }
+.qfy_cs_input_row .qfy_btn { height: 40px; padding: 0 12px; font-size: 13px; flex-shrink: 0; }
+.qfy_cs_input_row .qfy_btn:disabled { opacity: 0.5; }
+
+/* 气泡内 Markdown */
+.qfy_md { white-space: normal; }
+.qfy_md p + p { margin-top: 6px; }
+.qfy_md h3, .qfy_md h4, .qfy_md h5 { font-size: 14px; margin: 6px 0 4px; color: #333; }
+.qfy_md ul { padding-left: 16px; margin: 4px 0; }
+.qfy_md li { list-style: disc; font-size: 14px; }
+.qfy_md strong { color: #1677d2; }
+.qfy_md_inline {
+  background: #f2f4f6; border-radius: 4px; padding: 1px 4px;
+  font-size: 13px; color: #2f9bff;
+}
+.qfy_md_pre {
+  position: relative; background: #f7f9fc; border: 1px solid #e6eef8;
+  border-radius: 8px; padding: 22px 8px 8px; margin: 6px 0;
+  overflow-x: auto; white-space: pre;
+}
+.qfy_md_pre code { font-size: 12px; line-height: 1.6; color: #333; }
+.qfy_md_lang { position: absolute; top: 4px; left: 8px; font-size: 11px; color: #9aa4b2; }
+
+
+/* ===================== 语音提问页样式 ===================== */
+/*
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-11-28 | 大模型：DeepSeek-V4.1-Flash
+说明：语音提问页（asr.html）补充样式，仅在本页引入，不影响 art.css
+*/
+
+/* 上传区：选音频框与整行按钮之间留出间距 */
+.qfy_upload_box + .qfy_btn_block {
+  margin-top: 10px;
+}
+
+/* 录音提示文案 */
+.qfy_asr_record_tip {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #9aa4b2;
+  text-align: center;
+}
+
+/* 音频播放器：宽度铺满卡片（不设 display，保留 hidden 属性生效） */
+.qfy_asr_audio {
+  width: 100%;
+  margin: 2px 0 10px;
+}
+
+/* 上传过程中按钮禁用反馈 */
+.qfy_btn:disabled {
+  opacity: 0.6;
+}
+
+/* 录音中：红色 + 呼吸脉冲，明显区别于普通按钮 */
+.qfy_btn.qfy_btn_recording {
+  background: #ff4d4f;
+  color: #fff;
+  animation: qfy_asr_pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes qfy_asr_pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.55);
+  }
+
+  50% {
+    box-shadow: 0 0 0 9px rgba(255, 77, 79, 0);
+  }
+}
+
+
+/* ===================== 数据库页样式 ===================== */
+/*
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-11-28 | 大模型：DeepSeek-V4.1-Flash
+*/
+
+/* ===== 数据库连接页：补充 art.css 未覆盖的提示条样式 ===== */
+.qfy_msg {
+  margin: 0 14px 10px;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #6b7583;
+  background: #f2f4f6;
+  word-break: break-word;
+}
+
+/* 无提示内容时不占位 */
+.qfy_msg:empty {
+  display: none;
+}
+
+/* 连接成功 */
+.qfy_msg_success {
+  color: #1a9e5f;
+  background: #eefaf3;
+  border: 1px solid #cdeedd;
+}
+
+/* 连接失败 */
+.qfy_msg_error {
+  color: #e5484d;
+  background: #fff1f0;
+  border: 1px solid #ffdbd9;
+}
+
+/* 连接中 */
+.qfy_msg_loading {
+  color: #2f9bff;
+  background: #f0f7ff;
+  border: 1px solid #dcecfd;
+}
+
+
+/* ===================== 知识库页样式 ===================== */
+/*
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-11-28 | 大模型：DeepSeek-V4.1-Flash
+*/
+
+/* 绘画知识库补充样式：按钮间距、提示文字、文档列表、引用来源 */
+
+.qfy_upload_box + .qfy_btn_block,
+.qfy_textarea + .qfy_btn_block {
+  margin-top: 12px;
+}
+
+#qfy_kb_upload_tip,
+#qfy_kb_ask_tip {
+  padding: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #b0b8c4;
+  text-align: left;
+}
+
+/* 文档列表：把 JS 生成的表格行排成两行式移动端条目 */
+.qfy_kb_list {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.qfy_kb_list tbody tr {
+  display: grid;
+  grid-template-columns: auto auto auto auto 1fr auto;
+  column-gap: 10px;
+  row-gap: 3px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.qfy_kb_list tbody tr:last-child {
+  border-bottom: none;
+}
+
+.qfy_kb_list td {
+  padding: 0;
+  border: none;
+  font-size: 12px;
+  color: #9aa4b2;
+}
+
+.qfy_kb_list td:nth-child(1) { grid-area: 2 / 1 / 3 / 2; font-size: 11px; color: #c3ccd8; }
+.qfy_kb_list td:nth-child(2) { grid-area: 1 / 1 / 2 / 6; font-size: 14px; font-weight: bold; color: #333; word-break: break-all; }
+.qfy_kb_list td:nth-child(3) { grid-area: 2 / 2 / 3 / 3; }
+.qfy_kb_list td:nth-child(4) { grid-area: 2 / 3 / 3 / 4; }
+.qfy_kb_list td:nth-child(5) { grid-area: 2 / 4 / 3 / 5; }
+.qfy_kb_list td:nth-child(5)::before { content: "切块 "; }
+.qfy_kb_list td:nth-child(6) { grid-area: 2 / 5 / 3 / 6; font-size: 11px; white-space: nowrap; }
+.qfy_kb_list td:nth-child(7) { grid-area: 1 / 6 / 2 / 7; justify-self: end; }
+.qfy_kb_list td.qfy_kb_empty { grid-area: 1 / 1 / 3 / 7; padding: 30px 0; text-align: center; font-size: 13px; color: #bbb; }
+
+.qfy_kb_del {
+  border: none;
+  border-radius: 10px;
+  background: #fff5f5;
+  color: #ff6b6b;
+  font-size: 11px;
+  font-family: inherit;
+  padding: 4px 10px;
+}
+
+.qfy_kb_src_title { margin-top: 14px; }
+
+.qfy_kb_source {
+  background: #fafcff;
+  border: 1px solid #eef4fb;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.qfy_kb_source:last-child { margin-bottom: 0; }
+.qfy_kb_source_head { font-size: 12px; color: #2f9bff; margin-bottom: 4px; }
+.qfy_kb_source_text { font-size: 12px; line-height: 1.6; color: #7c8797; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+
+
+/* ===================== LLM 实践页样式 ===================== */
+/*
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-11-28 | 大模型：DeepSeek-V4.1-Flash
+*/
+
+/* ===== LLM 实践展示：模块切换 Tab ===== */
+.qfy_practice_tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 0 6px;
+  overflow-x: auto;
+}
+
+.qfy_practice_tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.qfy_practice_tabs .qfy_tab {
+  flex: 0 0 auto;
+  border: 1px solid #e6eef8;
+  background: #f7fbff;
+  border-radius: 15px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-family: inherit;
+  color: #2f9bff;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.qfy_practice_tabs .qfy_tab.qfy_tab_active {
+  background: #2f9bff;
+  border-color: #2f9bff;
+  color: #fff;
+}
+
+/* ===== 演示提示 ===== */
+#qfy_practice_hint {
+  padding: 8px 0;
+  text-align: left;
+  line-height: 1.6;
+}
+
+/* ===== 内嵌演示页面 ===== */
+.qfy_practice_frame {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 220px);
+  min-height: 460px;
+  border: 1px solid #eef2f7;
+  border-radius: 12px;
+  background: #fff;
+}
+
+
+/* ===================== 资讯页样式 ===================== */
+/*
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-11-28 | 大模型：DeepSeek-V4.1-Flash
+*/
+
+/* 画世界资讯页补充样式：JS 动态生成的列表卡片、标题行与加载状态 */
+
+.qfy_news_item {
+  background: #fff;
+  border-radius: 12px;
+  margin: 10px 14px;
+  padding: 14px;
+}
+
+.qfy_news_head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.qfy_news_head .qfy_news_title {
+  flex: 1;
+  min-width: 0;
+}
+
+.qfy_news_head .qfy_tag {
+  flex-shrink: 0;
+}
+
+.qfy_news_item .qfy_news_meta {
+  gap: 6px;
+}
+
+.qfy_status {
+  padding: 4px 14px 0;
+  font-size: 12px;
+  color: #b0b8c4;
+}
+
+.qfy_status_error {
+  color: #e5484d;
+}
+
+
+/* ===================== 作品识别页样式 ===================== */
+/*
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-11-28 | 大模型：DeepSeek-V4.1-Flash
+*/
+
+/* ===== 作品识别页：补充 art.css 未覆盖的组件 ===== */
+.qfy_upload_box {
+  cursor: pointer;
+}
+
+/* 已选图片预览（art.css 的 img 规则会覆盖 hidden，此处补回） */
+.qfy_vision_img {
+  width: 100%;
+  max-height: 280px;
+  margin-top: 10px;
+  border-radius: 10px;
+  background: #f2f4f6;
+  object-fit: contain;
+}
+
+.qfy_vision_img[hidden] {
+  display: none;
+}
+
+/* 已有预览时收起虚线框，但保持可点击重新选择 */
+.qfy_upload_box:has(#qfy_vision_drop_text[hidden]) {
+  padding: 8px;
+  font-size: 11px;
+}
+
+.qfy_upload_box:has(#qfy_vision_drop_text[hidden])::after {
+  content: "点击可重新选择图片";
+  color: #2f9bff;
+}
+
+/* 拖拽进入的高亮态 */
+.qfy_upload_box_drag {
+  border-color: #2f9bff;
+  background: #f0f7ff;
+}
+
+
+/* ===================== AI 能力页主题覆盖（ai-pages.css） ===================== */
+/*
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+说明：AI 能力相关二级页面（AI 陪画、知识库、作品识别、语音提问、在线客服、资讯、实践展示、数据库）的浅蓝白高级主题。
+      在 art.css 之后引入，只做视觉覆盖，不改动任何交互逻辑。
+*/
+
+body.qfy_ai_page {
+  max-width: none;
+  color: #1f2b3d;
+  background:
+    radial-gradient(900px 420px at 50% -12%, #e7f2ff 0%, rgba(231, 242, 255, 0) 72%),
+    linear-gradient(180deg, #f9fcff 0%, #edf4ff 100%);
+}
+
+body.qfy_ai_page .qfy_main {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px 20px 56px;
+}
+
+/* 顶部导航 */
+body.qfy_ai_page .qfy_nav_bar {
+  position: static;
+  height: 62px;
+  padding: 0 4px;
+  margin: 2px 0 14px;
+  background: transparent;
+  border-bottom: none;
+  gap: 14px;
+}
+
+body.qfy_ai_page .qfy_nav_back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fff;
+  color: #2f9bff;
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: 0 8px 20px rgba(47, 155, 255, 0.16);
+}
+
+body.qfy_ai_page .qfy_nav_title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #1f2b3d;
+}
+
+/* 接口行 */
+body.qfy_ai_page .qfy_cs_api_line {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #e3eefc;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #7b8ba3;
+}
+
+body.qfy_ai_page .qfy_cs_api_link {
+  color: #2f9bff;
+}
+
+/* 卡片 */
+body.qfy_ai_page .qfy_card_block,
+body.qfy_ai_page .qfy_news_card {
+  margin: 0 0 16px;
+  padding: 22px 22px 20px;
+  background: #fff;
+  border: 1px solid #e6effc;
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(47, 155, 255, 0.08);
+}
+
+/* 区块标题：左侧蓝色渐变竖条 */
+body.qfy_ai_page .qfy_sec_title {
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 16px;
+  color: #1f2b3d;
+}
+
+body.qfy_ai_page .qfy_sec_title::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #2f9bff, #7cc6ff);
+}
+
+body.qfy_ai_page .qfy_sec_sub {
+  color: #93a3b8;
+}
+
+/* 表单 */
+body.qfy_ai_page .qfy_field_label {
+  font-size: 13px;
+  color: #7b8ba3;
+}
+
+body.qfy_ai_page .qfy_input,
+body.qfy_ai_page .qfy_textarea {
+  height: 46px;
+  background: #f7faff;
+  border: 1px solid #e3edfb;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #1f2b3d;
+}
+
+body.qfy_ai_page .qfy_textarea {
+  height: auto;
+  min-height: 104px;
+  padding: 12px 14px;
+}
+
+body.qfy_ai_page .qfy_input:focus,
+body.qfy_ai_page .qfy_textarea:focus {
+  background: #fff;
+  border-color: #9fd0ff;
+  box-shadow: 0 0 0 4px rgba(47, 155, 255, 0.12);
+}
+
+/* 按钮 */
+body.qfy_ai_page .qfy_btn {
+  height: 46px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #2f9bff, #5cb8ff);
+  box-shadow: 0 10px 22px rgba(47, 155, 255, 0.26);
+}
+
+body.qfy_ai_page .qfy_btn_ghost {
+  background: #fff;
+  border: 1px solid #dbe9fb;
+  color: #3c5673;
+  box-shadow: none;
+}
+
+/* 上传区 */
+body.qfy_ai_page .qfy_upload_box {
+  padding: 26px 14px;
+  background: #f8fbff;
+  border: 1.5px dashed #cfe3fb;
+  border-radius: 14px;
+  color: #8ea6c2;
+}
+
+/* 结果区 */
+body.qfy_ai_page .qfy_result {
+  padding: 14px;
+  background: linear-gradient(180deg, #f7fbff, #f1f7ff);
+  border: 1px solid #e3eefc;
+  border-radius: 12px;
+  color: #2b3a4f;
+}
+
+/* 芯片 / Tab */
+body.qfy_ai_page .qfy_chip {
+  padding: 7px 14px;
+  background: #fff;
+  border: 1px solid #dbe9fb;
+  border-radius: 14px;
+  font-size: 13px;
+  color: #41597a;
+}
+
+body.qfy_ai_page .qfy_chip_active {
+  background: linear-gradient(135deg, #2f9bff, #5cb8ff);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(47, 155, 255, 0.28);
+}
+
+body.qfy_ai_page .qfy_chip_list::-webkit-scrollbar {
+  display: none;
+}
+
+/* 资讯卡片 */
+body.qfy_ai_page .qfy_news_title {
+  font-size: 16px;
+  color: #1f2b3d;
+}
+
+body.qfy_ai_page .qfy_news_summary {
+  color: #6b7c93;
+}
+
+body.qfy_ai_page .qfy_news_meta {
+  color: #93a3b8;
+}
+
+body.qfy_ai_page .qfy_tag {
+  padding: 2px 8px;
+  background: #eaf4ff;
+  border: 1px solid #cfe6ff;
+  border-radius: 6px;
+  color: #2f9bff;
+}
+
+body.qfy_ai_page .qfy_empty {
+  color: #a8b6c9;
+}
+
+/* 聊天类页面（AI 陪画 / 在线客服）：整页白色圆角卡片 */
+body.qfy_ai_page .qfy_cs_page {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  height: calc(100vh - 26px);
+  padding-bottom: 0;
+  background: #fff;
+  border: 1px solid #e6effc;
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(47, 155, 255, 0.1);
+  overflow: hidden;
+}
+
+body.qfy_ai_page .qfy_cs_msgs {
+  background: #f8fbff;
+  padding: 18px 20px;
+}
+
+body.qfy_ai_page .qfy_cs_input_row {
+  padding: 12px 16px;
+  background: #fff;
+  border-top: 1px solid #eef4fc;
+}
+
+/* 窄屏适配 */
+@media (max-width: 760px) {
+  body.qfy_ai_page .qfy_main {
+    padding: 12px 14px 48px;
+  }
+
+  body.qfy_ai_page .qfy_card_block,
+  body.qfy_ai_page .qfy_news_card {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  body.qfy_ai_page .qfy_cs_page {
+    height: calc(100vh - 16px);
+    border-radius: 14px;
+  }
+}
+
+
+/* ===================== 后台管理样式（admin.css） ===================== */
+/*
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+.qfy_admin_body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 400px at 12% -10%, #e6f3ff 0%, rgba(230, 243, 255, 0) 70%),
+    radial-gradient(900px 360px at 90% 0%, #eef7ff 0%, rgba(238, 247, 255, 0) 60%),
+    #f4f7fb;
+  color: #22303f;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+.qfy_admin_body a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== 顶栏 ===== */
+.qfy_admin_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 32px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e6eef8;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.qfy_admin_brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qfy_admin_logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(150deg, #6fc2ff, #2f9bff);
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(47, 155, 255, 0.28);
+}
+
+.qfy_admin_title {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.qfy_admin_sub {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #8b9bb0;
+}
+
+.qfy_admin_userbox {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.qfy_admin_user {
+  padding: 5px 12px;
+  border-radius: 14px;
+  background: #eef6ff;
+  color: #2f9bff;
+}
+
+.qfy_admin_link {
+  color: #5b6b7e;
+}
+
+.qfy_admin_link:hover {
+  color: #2f9bff;
+}
+
+.qfy_admin_logout {
+  border: 1px solid #e2eaf4;
+  background: #fff;
+  color: #5b6b7e;
+  border-radius: 14px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qfy_admin_logout:hover {
+  border-color: #2f9bff;
+  color: #2f9bff;
+}
+
+/* ===== 主体 ===== */
+.qfy_admin_wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 32px 40px;
+}
+
+.qfy_admin_stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.qfy_stat_card {
+  background: #fff;
+  border: 1px solid #e8f0fa;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 8px 22px rgba(45, 100, 160, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.qfy_stat_card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(45, 100, 160, 0.12);
+}
+
+.qfy_stat_label {
+  margin: 0;
+  font-size: 12px;
+  color: #8b9bb0;
+}
+
+.qfy_stat_value {
+  margin: 8px 0 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: #2f9bff;
+}
+
+/* ===== 图表 ===== */
+.qfy_admin_charts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.qfy_chart_card {
+  background: #fff;
+  border: 1px solid #e8f0fa;
+  border-radius: 14px;
+  padding: 14px 16px 10px;
+  box-shadow: 0 8px 22px rgba(45, 100, 160, 0.06);
+}
+
+.qfy_chart_title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #33475b;
+}
+
+.qfy_chart_title span {
+  font-size: 11px;
+  font-weight: normal;
+  color: #a9b7c8;
+}
+
+.qfy_chart {
+  display: block;
+  width: 100%;
+  height: 170px;
+}
+
+/* ===== 管理面板 ===== */
+.qfy_admin_panel {
+  margin-top: 18px;
+  background: #fff;
+  border: 1px solid #e8f0fa;
+  border-radius: 16px;
+  padding: 16px 18px 14px;
+  box-shadow: 0 10px 26px rgba(45, 100, 160, 0.07);
+}
+
+.qfy_admin_tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #eef3f9;
+  padding-bottom: 12px;
+}
+
+.qfy_admin_tab {
+  border: none;
+  background: #f4f8fd;
+  color: #5b6b7e;
+  border-radius: 16px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.qfy_admin_tab:hover {
+  background: #e8f3ff;
+  color: #2f9bff;
+}
+
+.qfy_admin_tab.qfy_active {
+  background: #2f9bff;
+  color: #fff;
+  box-shadow: 0 8px 16px rgba(47, 155, 255, 0.26);
+}
+
+.qfy_admin_toolbar {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.qfy_admin_search {
+  flex: 1;
+  height: 38px;
+  border: 1px solid #e2eaf4;
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qfy_admin_search:focus {
+  border-color: #2f9bff;
+  box-shadow: 0 0 0 3px rgba(47, 155, 255, 0.12);
+}
+
+.qfy_admin_btn {
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid #e2eaf4;
+  border-radius: 10px;
+  background: #fff;
+  color: #5b6b7e;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qfy_admin_btn:hover {
+  border-color: #2f9bff;
+  color: #2f9bff;
+}
+
+.qfy_admin_btn_primary {
+  background: linear-gradient(135deg, #55b4ff, #2f9bff);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(47, 155, 255, 0.24);
+}
+
+.qfy_admin_btn_primary:hover {
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.qfy_admin_tablewrap {
+  overflow-x: auto;
+}
+
+.qfy_admin_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.qfy_admin_table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: #f6fafe;
+  color: #6b7c90;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.qfy_admin_table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #f1f5fa;
+  color: #33475b;
+  vertical-align: middle;
+}
+
+.qfy_admin_table tr:hover td {
+  background: #fafdff;
+}
+
+.qfy_admin_cell_title {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qfy_admin_tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: #eef6ff;
+  color: #2f9bff;
+  font-size: 11px;
+}
+
+.qfy_admin_thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  background-color: #eef2f7;
+}
+
+.qfy_admin_op {
+  border: none;
+  background: none;
+  color: #2f9bff;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.qfy_admin_op_danger {
+  color: #e34d59;
+}
+
+.qfy_admin_pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.qfy_admin_pagebtn {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid #e2eaf4;
+  border-radius: 9px;
+  background: #fff;
+  color: #5b6b7e;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.qfy_admin_pagebtn:disabled {
+  color: #c3cedb;
+  cursor: not-allowed;
+}
+
+.qfy_admin_pageinfo {
+  font-size: 12px;
+  color: #8b9bb0;
+}
+
+.qfy_admin_foot {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 12px;
+  color: #a9b7c8;
+}
+
+.qfy_admin_empty {
+  padding: 34px 0;
+  text-align: center;
+  color: #a9b7c8;
+  font-size: 13px;
+}
+
+/* ===== 弹窗 ===== */
+.qfy_modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 40, 70, 0.42);
+  z-index: 60;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.qfy_modal.qfy_show {
+  display: flex;
+}
+
+.qfy_modal_box {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px 20px 16px;
+  box-shadow: 0 24px 60px rgba(20, 50, 90, 0.28);
+  animation: qfy_modal_in 0.24s ease both;
+}
+
+@keyframes qfy_modal_in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.qfy_modal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.qfy_modal_title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.qfy_modal_close {
+  border: none;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: #8b9bb0;
+  cursor: pointer;
+}
+
+.qfy_modal_form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.qfy_admin_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #6b7c90;
+}
+
+.qfy_admin_field.qfy_full {
+  grid-column: 1 / -1;
+}
+
+.qfy_admin_field input,
+.qfy_admin_field select,
+.qfy_admin_field textarea {
+  height: 36px;
+  border: 1px solid #e2eaf4;
+  border-radius: 9px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #33475b;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qfy_admin_field textarea {
+  height: 74px;
+  padding: 8px 10px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.qfy_admin_field input:focus,
+.qfy_admin_field select:focus,
+.qfy_admin_field textarea:focus {
+  border-color: #2f9bff;
+  box-shadow: 0 0 0 3px rgba(47, 155, 255, 0.12);
+}
+
+.qfy_modal_foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 1000px) {
+  .qfy_admin_stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .qfy_admin_charts {
+    grid-template-columns: 1fr;
+  }
+  .qfy_admin_wrap,
+  .qfy_admin_head {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+@media (max-width: 620px) {
+  .qfy_admin_head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .qfy_admin_stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .qfy_modal_form {
+    grid-template-columns: 1fr;
+  }
+  .qfy_modal_box {
+    padding: 16px;
+  }
+}
