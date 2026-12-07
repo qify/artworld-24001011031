@@ -1,7 +1,7 @@
 /*
 姓名：齐方圆 | 学号：24001011031 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 说明：「我的」页登录态渲染。未登录：头像无图、用户名显示“去登录”、四项统计为 0、徽标隐藏；
-     登录后：显示头像与徽标、用户名与统计恢复设计值，隐藏登录/注册入口并出现“退出登录”。
+     登录后：显示头像与徽标、用户名与统计恢复设计值，并出现“退出登录”。
 */
 
 (function qfy_renderLoginState() {
@@ -21,8 +21,6 @@
   const qfy_statFans = document.getElementById('qfy_stat_fans');
   const qfy_statWorks = document.getElementById('qfy_stat_works');
   const qfy_statAlbums = document.getElementById('qfy_stat_albums');
-  const qfy_rowLogin = document.getElementById('qfy_row_login');
-  const qfy_rowRegister = document.getElementById('qfy_row_register');
   const qfy_rowLogout = document.getElementById('qfy_row_logout');
 
   if (qfy_rowLogout) {
@@ -61,8 +59,6 @@
   if (qfy_statWorks) qfy_statWorks.textContent = '3';
   if (qfy_statAlbums) qfy_statAlbums.textContent = '0';
 
-  if (qfy_rowLogin) qfy_rowLogin.hidden = true;
-  if (qfy_rowRegister) qfy_rowRegister.hidden = true;
   if (qfy_rowLogout) qfy_rowLogout.hidden = false;
 
   console.log('当前登录用户：', qfy_user);
