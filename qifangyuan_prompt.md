@@ -757,3 +757,17 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 3. 首页与发现页吸顶 Tab 增加滚动监听，下滚超过 8px 加阴影，配合 box-shadow transition。
 4. 校验布局：22 个页面均有 viewport；CSS 中 display:flex 94 处、display:grid 10 处、@media 7 处、float 0 处。
 5. 报告“JavaScript 效果数量”更新为 9 个，并重新导出 docx 与 PDF。
+
+---
+
+**时间：** 2026-12-07 21:23:58
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+登录后应该长这样，登陆前头像无图片，用户名处提示去登陆，关注粉丝创作画集都为0，用户名右侧的三个组件都不显示
+
+**执行内容：**
+1. art-profile.html 默认改为游客态：头像加 qfy_pro_avatar_guest、用户名写“去登录”、四项统计为 0、徽标加 hidden。
+2. profile.js 改为未登录点击用户名跳 login.html；登录后去掉游客头像样式、按用户头像设置背景、显示徽标、统计恢复 15/1/3/0、隐藏登录注册入口并显示退出登录。
+3. qifangyuan.css 增加 .qfy_pro_avatar_guest 与 .qfy_pro_badges[hidden] 规则，修复徽标 display:flex 覆盖 hidden 的问题。
+4. 截图验证两种状态；报告个人中心说明与双图同步更新，演示视频脚本解说同步，docx 与 PDF 重新导出。

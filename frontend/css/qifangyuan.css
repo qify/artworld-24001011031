@@ -2064,6 +2064,11 @@ body {
   flex-shrink: 0;
 }
 
+/* 未登录：头像不显示图片 */
+.qfy_pro_avatar_guest {
+  background-image: none;
+}
+
 .qfy_pro_info {
   flex: 1;
   min-width: 0;
@@ -2134,6 +2139,11 @@ body {
   gap: 4px;
   margin-left: 2px;
   flex-shrink: 0;
+}
+
+/* 未登录：用户名右侧的性别、皇冠、等级徽标不显示 */
+.qfy_pro_badges[hidden] {
+  display: none;
 }
 
 .qfy_badge_gender {
