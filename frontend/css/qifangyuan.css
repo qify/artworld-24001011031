@@ -2303,6 +2303,13 @@ body {
   color: #bbb;
 }
 
+/* 暂无对应页面的入口：保留外观，不跳转 */
+.qfy_row_plain,
+.qfy_plain_link,
+.qfy_stat_plain {
+  cursor: default;
+}
+
 .qfy_update_tag {
   font-size: 11px;
   color: #fff;
