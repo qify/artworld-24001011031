@@ -11,16 +11,15 @@
 </head>
 <body class="qfy_art_body">
   <div class="qfy_main" style="background:#fff">
-    <header class="qfy_nav_bar">
-      <a class="qfy_nav_back" href="art-index.html">‹</a>
-      <span class="qfy_nav_title">发现</span>
-      <a class="qfy_nav_action" href="art-search.html" style="border:2px solid #333;border-radius:50%"></a>
+    <!-- 顶部导航：推荐 / 关注 / 订阅，关注高亮 -->
+    <header class="qfy_feed_tabs">
+      <a class="qfy_ftab" href="art-index.html">推荐</a>
+      <a class="qfy_ftab qfy_active" href="art-feed.html">关注</a>
+      <a class="qfy_ftab" href="art-feed.html">订阅</a>
     </header>
 
     <!-- 动态列表（数据来自 /api/gallery） -->
     <main id="qfy_feed_posts"></main>
-
-    <footer class="qfy_art_footer">动态来自数据库作品表，欢迎点赞收藏</footer>
   </div>
 
   <nav class="qfy_tabbar">
