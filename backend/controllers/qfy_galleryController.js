@@ -22,24 +22,6 @@ const qfy_getGalleryList = async (req, res) => {
   }
 };
 
-// GET /api/gallery/list?page=1&size=8&category=人物 分页列表
-const qfy_getGalleryPage = async (req, res) => {
-  try {
-    const { qfy_page, qfy_size } = qfy_pager(req);
-    const qfy_data = await qfy_galleryModel.qfy_findPage(
-      qfy_page, qfy_size, String(req.query.kw || '').trim(), req.query.category || ''
-    );
-    res.json({
-      code: 0,
-      msg: '查询成功',
-      data: { total: qfy_data.qfy_total, page: qfy_page, size: qfy_size, list: qfy_data.qfy_list }
-    });
-  } catch (qfy_err) {
-    console.error('分页查询作品失败：', qfy_err.message);
-    res.json({ code: 3002, msg: '分页查询作品失败：' + qfy_err.message, data: null });
-  }
-};
-
 // GET /api/gallery/detail?id=3 作品详情
 const qfy_getGalleryDetail = async (req, res) => {
   try {
@@ -87,7 +69,6 @@ const qfy_searchGallery = async (req, res) => {
 
 module.exports = {
   qfy_getGalleryList,
-  qfy_getGalleryPage,
   qfy_getGalleryDetail,
   qfy_searchGallery
 };

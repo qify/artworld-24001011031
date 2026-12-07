@@ -100,10 +100,8 @@ npm start
 
 | 接口 | 方法 | 说明 |
 |---|---|---|
-| `/api/news/list?page=1&size=5` | GET | 资讯分页列表 |
-| `/api/news/detail?id=21` | GET | 资讯详情 |
-| `/api/news/search?kw=笔刷` | GET | 资讯搜索 |
-| `/api/gallery/list?page=1&size=8` | GET | 作品分页列表 |
+| `/api/news` | GET | 资讯列表 |
+| `/api/gallery` | GET | 作品列表 |
 | `/api/gallery/detail?id=21` | GET | 作品详情 + 同分类推荐 |
 | `/api/gallery/search?kw=银蓝` | GET | 作品搜索 |
 | `/api/user/register` / `/api/user/login` | POST | 注册 / 登录（返回 token） |

@@ -8,11 +8,5 @@ const qfy_newsController = require('../controllers/qfy_newsController');
 
 // GET /api/news             全部资讯
 qfy_router.get('/', qfy_newsController.qfy_getNewsList);
-// GET /api/news/list        分页列表
-qfy_router.get('/list', qfy_newsController.qfy_getNewsPage);
-// GET /api/news/detail?id=  资讯详情
-qfy_router.get('/detail', qfy_newsController.qfy_getNewsDetail);
-// GET /api/news/search?kw=  资讯搜索
-qfy_router.get('/search', qfy_newsController.qfy_searchNews);
 
 module.exports = qfy_router;

@@ -892,3 +892,17 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 **执行内容：**
 1. 把“我的”页昵称右侧三个徽标改为内联 SVG：蓝色男性符号、银灰渐变皇冠（中央白色菱形镂空）、灰底白字 LV0 胶囊，尺寸与间距按参考图调整。
 2. 同步更新报告中的“我的”页双图截图，重建报告 docx 并重新导出 PDF。
+
+---
+
+**时间：** 2026-12-07 23:33:26
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+这些跳转接口好乱，是不是有好多没必要的
+
+**执行内容：**
+1. 统计前端调用情况，确认 5 个接口无任何调用：/api/chat、/api/gallery/list、/api/news/list、/api/news/detail、/api/news/search。
+2. 删除上述接口及对应路由与控制器代码，移除 app.js 中的 /api/chat 挂载，删除 routes/qfy_chat.js 与 controllers/qfy_chatController.js。
+3. 实测 5 个地址返回 404，保留接口全部正常，后台未登录仍返回 401。
+4. README 接口清单、qfy_interface.md 清理记录、报告接口总数（35 个）同步更新，重建报告 docx 与 PDF。

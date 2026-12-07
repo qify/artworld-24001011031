@@ -599,3 +599,19 @@
 ```json
 { "code": 401, "msg": "未登录或登录已过期", "data": null }
 ```
+
+---
+
+## 2026-12-07 接口清理（删除冗余接口）
+
+| 接口 | 方法 | 原用途 | 删除原因 |
+|---|---|---|---|
+| `/api/chat` | POST | 旧版对话，不落库 | 已被 `/api/ai/chat` 与 `/api/ai/chat/stream` 取代，前端无调用 |
+| `/api/gallery/list` | GET | 作品分页列表 | 与 `GET /api/gallery` 重复，前端无调用 |
+| `/api/news/list` | GET | 资讯分页列表 | 与 `GET /api/news` 重复，前端无调用 |
+| `/api/news/detail` | GET | 资讯详情 | 无资讯详情页，前端无调用 |
+| `/api/news/search` | GET | 资讯搜索 | 资讯页无搜索框，前端无调用 |
+
+清理后保留的接口：健康检查 1 个、数据库连接演示 1 个、用户 3 个、资讯 1 个、作品 3 个（列表/详情/搜索）、后台管理 13 个、AI 能力 13 个，共 35 个。
+
+删除接口后实测：上述 5 个地址均返回 404；`/api/gallery`、`/api/gallery/detail?id=21`、`/api/gallery/search?kw=银`、`/api/news` 均返回 200；未登录访问 `/api/admin/works` 仍返回 401。
