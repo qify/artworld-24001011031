@@ -677,3 +677,17 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 3. 全部 22 个 HTML 页面统一只引用 css/qifangyuan.css，删除 10 个旧 CSS 文件。
 4. 修复后页面截图验证：课程入口、首页动态流、AI 陪画、资讯、作品图鉴布局正常。
 5. 报告技术实现段补充“全部页面统一引用 qifangyuan.css”，重新导出 docx/PDF。
+
+---
+
+**时间：** 2026-12-07 19:37:16
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+欢迎页不用加按钮，只需要还原我给你的那张图的效果
+
+**执行内容：**
+1. 删除 welcome.html 中的“进入画世界”按钮与“3 秒后自动进入首页”提示文字，页面只保留启动图。
+2. qifangyuan.css 欢迎页样式改为图片整屏铺满（object-fit: contain，白底无缝），删除 .qfy_welcome_bar / .qfy_welcome_btn / .qfy_welcome_tip。
+3. 保留 3 秒后自动跳转 index.html 的脚本，使欢迎页仍可继续进入首页。
+4. 480×900 截图验证：人物插画、画材、画世界 Logo 与“痛苦会过去，美会留下”标语完整显示，无多余元素。
