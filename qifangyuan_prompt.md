@@ -800,3 +800,16 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 2. 实测 POST /api/user/login 使用 qfy/123456 返回 code=0、角色 admin，可进入后台。
 3. 同步 README 演示账号表、backend/qfy_interface.md 登录请求示例、backend/qfy_database.md（追加 UPDATE 语句）。
 4. 报告“登录后（qfy 账号）”标签、演示视频脚本账号与登录分镜同步修改，docx 与 PDF 重新导出。
+
+---
+
+**时间：** 2026-12-07 21:54:46
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+去掉普通用户行吗
+
+**执行内容：**
+1. 删除 README 演示账号表中的普通用户 qingwu 行，只保留管理员 qfy / 123456。
+2. 数据库中的 qingwu 记录保留，因 qfy_user 表需维持至少 8 条测试数据，删除会破坏该要求。
+3. 演示视频脚本的演示账号说明同步改为仅管理员账号，docx 重新导出。
