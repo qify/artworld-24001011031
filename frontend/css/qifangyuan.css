@@ -278,6 +278,58 @@
   color: #999;
 }
 
+/* ===== 欢迎页 ===== */
+.qfy_welcome {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  overflow: hidden;
+}
+
+.qfy_welcome_img {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: contain;
+  animation: qfy_welcome_fade 0.8s ease both;
+}
+
+.qfy_welcome_bar {
+  padding: 10px 0 26px;
+  text-align: center;
+}
+
+.qfy_welcome_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 44px;
+  border-radius: 22px;
+  background: #2f9bff;
+  color: #fff;
+  font-size: 15px;
+  box-shadow: 0 8px 18px rgba(47, 155, 255, 0.28);
+}
+
+.qfy_welcome_tip {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #9aa4b2;
+}
+
+@keyframes qfy_welcome_fade {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 /* ===== 动态列表 ===== */
 /* 顶部 Tab：推荐 / 关注 / 订阅 居中分布 */
 .qfy_feed_tabs {
