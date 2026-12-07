@@ -98,14 +98,14 @@ const qfy_upload = async (req, res) => {
     const qfy_vectors = await qfy_embed(qfy_chunks);
 
     const [qfy_docRes] = await qfy_pool.query(
-      'INSERT INTO qfy_kb_document (name, ext, size, chunk_count, status) VALUES (?, ?, ?, ?, ?)',
+      'INSERT INTO qfy_kb_document (qfy_name, qfy_ext, qfy_size, qfy_chunk_count, qfy_status) VALUES (?, ?, ?, ?, ?)',
       [qfy_originalName, qfy_ext, qfy_file.size, qfy_chunks.length, 'ready']
     );
     const qfy_docId = qfy_docRes.insertId;
 
     for (let qfy_i = 0; qfy_i < qfy_chunks.length; qfy_i++) {
       await qfy_pool.query(
-        'INSERT INTO qfy_kb_chunk (doc_id, chunk_index, content, embedding) VALUES (?, ?, ?, ?)',
+        'INSERT INTO qfy_kb_chunk (qfy_doc_id, qfy_chunk_index, qfy_content, qfy_embedding) VALUES (?, ?, ?, ?)',
         [qfy_docId, qfy_i, qfy_chunks[qfy_i], JSON.stringify(qfy_vectors[qfy_i])]
       );
     }
@@ -134,7 +134,7 @@ const qfy_upload = async (req, res) => {
 const qfy_list = async (req, res) => {
   try {
     const [qfy_rows] = await qfy_pool.query(
-      'SELECT id, name, ext, size, chunk_count, status, created_at FROM qfy_kb_document ORDER BY id DESC'
+      'SELECT qfy_id AS id, qfy_name AS name, qfy_ext AS ext, qfy_size AS size, qfy_chunk_count AS chunk_count, qfy_status AS status, qfy_created_at AS created_at FROM qfy_kb_document ORDER BY qfy_id DESC'
     );
     res.json({ code: 0, msg: '查询成功', data: { total: qfy_rows.length, list: qfy_rows } });
   } catch (qfy_err) {
@@ -150,8 +150,8 @@ const qfy_remove = async (req, res) => {
     return res.json({ code: 5001, msg: '参数错误：无效的文档 id', data: null });
   }
   try {
-    await qfy_pool.query('DELETE FROM qfy_kb_chunk WHERE doc_id = ?', [qfy_id]);
-    const [qfy_del] = await qfy_pool.query('DELETE FROM qfy_kb_document WHERE id = ?', [qfy_id]);
+    await qfy_pool.query('DELETE FROM qfy_kb_chunk WHERE qfy_doc_id = ?', [qfy_id]);
+    const [qfy_del] = await qfy_pool.query('DELETE FROM qfy_kb_document WHERE qfy_id = ?', [qfy_id]);
     if (qfy_del.affectedRows === 0) {
       return res.json({ code: 5004, msg: '文档不存在', data: null });
     }
@@ -174,8 +174,8 @@ const qfy_ask = async (req, res) => {
 
   try {
     const [qfy_rows] = await qfy_pool.query(
-      'SELECT c.id, c.doc_id, c.chunk_index, c.content, c.embedding, d.name AS doc_name '
-        + 'FROM qfy_kb_chunk c JOIN qfy_kb_document d ON c.doc_id = d.id'
+      'SELECT c.qfy_id AS id, c.qfy_doc_id AS doc_id, c.qfy_chunk_index AS chunk_index, c.qfy_content AS content, c.qfy_embedding AS embedding, d.qfy_name AS doc_name '
+        + 'FROM qfy_kb_chunk c JOIN qfy_kb_document d ON c.qfy_doc_id = d.qfy_id'
     );
     if (qfy_rows.length === 0) {
       return res.json({ code: 5005, msg: '知识库为空，请先上传文件', data: null });

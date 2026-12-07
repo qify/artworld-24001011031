@@ -721,13 +721,43 @@
   background-repeat: no-repeat;
 }
 
-/* 昵称右侧徽标（性别 + 等级皇冠 + LV0），原版截图裁切 */
+/* 昵称右侧徽标（性别 + 等级皇冠 + LV0），使用 CSS 绘制 */
 .qfy_pro_badges {
-  width: 105px;
-  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   margin-left: 2px;
-  background: url(../images/art/name-badges.png) center / contain no-repeat;
   flex-shrink: 0;
+}
+
+.qfy_badge_gender {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ff8fb1;
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qfy_badge_crown {
+  color: #f5b942;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.qfy_badge_lv {
+  font-size: 10px;
+  color: #2f9bff;
+  background: #eaf5ff;
+  border-radius: 8px;
+  padding: 1px 5px;
+  font-style: normal;
+  line-height: 1.4;
 }
 
 /* 项目首页封面 */

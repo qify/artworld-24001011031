@@ -18,7 +18,7 @@
 - 后端依赖安装：预先将 npm 源切换为国内镜像：
   npm config set registry https://registry.npmmirror.com
 - 后端依赖安装： npm i 包名
-- 数据库：MySQL（用户名 root、密码：123456）
+- 数据库：MySQL，连接凭据统一见 backend/.env
 - 数据库凭据写入 backend/.env（变量名：DB_USER、DB_PASSWORD、DB_HOST、DB_NAME），
   不得出现在代码或 AGENTS.md 中；.env 同时加入 .gitignore
 - 根据后端的要求自行建立和修改数据库表，每张表建立后，插入至少 8 条有真实业务意义的测试数据

@@ -616,3 +616,20 @@ https://github.com/qify/artworld-24001011031.git
 2. 将 art-feed.html 的主体改为搜索、分类 Tab、Banner 与两列瀑布流，底部导航仍保持“发现”激活。
 3. 同步调整 art.js 中瀑布流、动态流与分类切换的注释。
 4. 重新截取首页实现图，更新报告 2.1.1 的图片与说明文字，并重新导出 docx 与 PDF。
+
+---
+
+**时间：** 2026-12-07 15:12:00
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧，然后未达标或风险项现在开始改吧，演示视频脚本在代码更新完后也同步一下，一人一题等老师发了之后我再告诉你
+
+**执行内容：**
+1. 删除误推的 Gitee 仓库 main 分支；确认提交仓库为 GitHub qify/artworld-24001011031。
+2. npm 源切换为 https://registry.npmmirror.com。
+3. AGENTS.md 移除数据库密码，改为凭据统一见 backend/.env。
+4. 知识库 qfy_kb_document、qfy_kb_chunk 字段统一加 qfy_ 前缀，补足 8 篇文档、10 个切块并生成向量，控制器 SQL 同步修改。
+5. art.css 更名为 qifangyuan.css，全部页面引用同步更新。
+6. 个人主页昵称徽标改为 CSS 绘制，删除带文字的 name-badges.png。
+7. 首页补页脚；同步更新 qfy_database.md 与演示视频录制脚本。
