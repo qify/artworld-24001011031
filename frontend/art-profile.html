@@ -15,10 +15,10 @@
       <span class="qfy_pro_avatar"></span>
       <div class="qfy_pro_info">
         <div class="qfy_pro_name_line">
-          <span class="qfy_pro_uname">星瑞羽笑</span>
+          <span class="qfy_pro_uname" id="qfy_pro_uname">星瑞羽笑</span>
           <span class="qfy_pro_badges"><i class="qfy_badge_gender">♀</i><i class="qfy_badge_crown">♛</i><i class="qfy_badge_lv">LV0</i></span>
         </div>
-        <p class="qfy_pro_sign">还没有签名</p>
+        <p class="qfy_pro_sign" id="qfy_pro_sign">还没有签名</p>
       </div>
       <span class="qfy_pro_arrow">›</span>
     </header>
@@ -81,14 +81,19 @@
     <div class="qfy_gap"></div>
 
     <main class="qfy_row_list">
-      <a class="qfy_row" href="login.html">
+      <a class="qfy_row" id="qfy_row_login" href="login.html">
         <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/pro-setting.svg)"></span>
         <span class="qfy_row_text">登录账号</span>
         <span class="qfy_row_extra">token 登录态</span>
       </a>
-      <a class="qfy_row" href="register.html">
+      <a class="qfy_row" id="qfy_row_register" href="register.html">
         <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/pro-star.svg)"></span>
         <span class="qfy_row_text">注册账号</span>
+      </a>
+      <a class="qfy_row qfy_row_logout" id="qfy_row_logout" href="#" hidden>
+        <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/pro-setting.svg)"></span>
+        <span class="qfy_row_text">退出登录</span>
+        <span class="qfy_row_extra">清除本地 token</span>
       </a>
       <a class="qfy_row" href="admin.html">
         <span class="qfy_row_icon" style="background-image:url(images/art/icons_svg/pro-crown.svg)"></span>
@@ -159,5 +164,6 @@
   </nav>
 
   <script src="js/origin_guard.js"></script>
+  <script src="js/profile.js"></script>
 </body>
 </html>

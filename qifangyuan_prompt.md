@@ -705,3 +705,19 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 2. 核对项目发布：GitHub 仓库 qify/artworld-24001011031 为 public，主分支 main，提交 34 次，commit message 采用 Conventional Commits。
 3. 核对文档记录：qifangyuan_prompt.md 48 条、backend/qfy_interface.md 13 段、backend/qfy_database.md 10 段，报告 docx/PDF 已交付。
 4. 修正 README 功能清单：首页改为 index.html，补充欢迎页、课程页面入口与兼容跳转页说明。
+
+---
+
+**时间：** 2026-12-07 20:25:50
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+6．登录与注册：具备登录、注册页面及对应接口，表单含基本控件与校验，登录状态可保持；密码加密存储、图形验证码等高阶功能至少实现 1 项。登陆前后的区别是什么
+
+**执行内容：**
+1. 核对评分项 6：登录/注册页、/api/user 三个接口、正则校验、token 持久化、scrypt 加盐哈希均满足。
+2. 发现界面层登录前后无差异，经确认采用“完整显示登录态”方案。
+3. art-profile.html 昵称与签名加 id，登录/注册行加 id 并新增默认隐藏的“退出登录”行。
+4. 新增 frontend/js/profile.js：读取 localStorage 中的 token 与用户信息，登录后显示昵称与“@用户名 · 身份”，隐藏登录/注册入口、显示退出登录；点击退出清除 token 并刷新回游客视图。
+5. qifangyuan.css 增加 .qfy_row[hidden] 与 .qfy_row_logout 样式。
+6. 截图验证未登录/登录两态；报告“个人中心实现图”改为双图对比并补充说明；演示视频脚本登录分镜同步更新。

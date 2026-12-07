@@ -2266,6 +2266,15 @@ body {
   border-bottom: 1px solid #f7f7f7;
 }
 
+/* 登录态切换：未登录隐藏退出入口，登录后隐藏登录/注册入口 */
+.qfy_row[hidden] {
+  display: none;
+}
+
+.qfy_row_logout .qfy_row_text {
+  color: #e5484d;
+}
+
 .qfy_row_icon {
   width: 26px;
   height: 26px;
