@@ -826,3 +826,16 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 1. 数据库执行 UPDATE qfy_user SET qfy_username='xingyu' WHERE qfy_username='qingwu'，密码哈希不变，昵称仍为“青梧”。
 2. 实测 xingyu/123456 登录成功，角色 user，访问 /api/admin/works 返回 403。
 3. backend/qfy_database.md 追加该 UPDATE 语句，保证重建数据库后账号一致。
+
+---
+
+**时间：** 2026-12-07 22:00:41
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+昵称改成星羽吧
+
+**执行内容：**
+1. 数据库执行 UPDATE qfy_user SET qfy_nickname='星羽' WHERE qfy_username='xingyu'。
+2. 实测登录返回用户 xingyu、昵称“星羽”、角色 user，前台“我的”页登录后会显示星羽。
+3. backend/qfy_database.md 追加该 UPDATE 语句。

@@ -397,3 +397,6 @@ UPDATE qfy_user SET qfy_username = 'qfy', qfy_nickname = '管理员' WHERE qfy_u
 
 -- 2026-12-07 普通用户 qingwu 改名为 xingyu（密码不变，昵称仍为“青梧”）
 UPDATE qfy_user SET qfy_username = 'xingyu' WHERE qfy_username = 'qingwu';
+
+-- 2026-12-07 普通用户 xingyu 的昵称由“青梧”改为“星羽”
+UPDATE qfy_user SET qfy_nickname = '星羽' WHERE qfy_username = 'xingyu';
