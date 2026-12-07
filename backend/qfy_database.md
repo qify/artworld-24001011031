@@ -394,3 +394,6 @@ INSERT INTO qfy_kb_chunk (qfy_doc_id, qfy_chunk_index, qfy_content, qfy_embeddin
 
 -- 2026-12-07 演示管理员账号改名为 qfy（密码不变，仍为 123456 的 scrypt 加盐哈希）
 UPDATE qfy_user SET qfy_username = 'qfy', qfy_nickname = '管理员' WHERE qfy_username = 'admin';
+
+-- 2026-12-07 普通用户 qingwu 改名为 xingyu（密码不变，昵称仍为“青梧”）
+UPDATE qfy_user SET qfy_username = 'xingyu' WHERE qfy_username = 'qingwu';

@@ -813,3 +813,16 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 1. 删除 README 演示账号表中的普通用户 qingwu 行，只保留管理员 qfy / 123456。
 2. 数据库中的 qingwu 记录保留，因 qfy_user 表需维持至少 8 条测试数据，删除会破坏该要求。
 3. 演示视频脚本的演示账号说明同步改为仅管理员账号，docx 重新导出。
+
+---
+
+**时间：** 2026-12-07 21:57:40
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+那把数据库的qingyu改成xingyu
+
+**执行内容：**
+1. 数据库执行 UPDATE qfy_user SET qfy_username='xingyu' WHERE qfy_username='qingwu'，密码哈希不变，昵称仍为“青梧”。
+2. 实测 xingyu/123456 登录成功，角色 user，访问 /api/admin/works 返回 403。
+3. backend/qfy_database.md 追加该 UPDATE 语句，保证重建数据库后账号一致。
