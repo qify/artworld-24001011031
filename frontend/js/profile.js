@@ -44,12 +44,10 @@
     return;
   }
 
-  // 已登录：头像、徽标、统计恢复设计稿样式
+  // 已登录：头像、徽标、统计为统一设计稿样式，不同账号只有用户名不同
   if (qfy_avatar) {
     qfy_avatar.classList.remove('qfy_pro_avatar_guest');
-    if (qfy_user.qfy_avatar) {
-      qfy_avatar.style.backgroundImage = 'url(' + qfy_user.qfy_avatar + ')';
-    }
+    qfy_avatar.style.backgroundImage = 'url(images/art/avatar.png)';
   }
   if (qfy_uname) qfy_uname.textContent = qfy_user.qfy_nickname || qfy_user.qfy_username || '画世界用户';
   if (qfy_sign) qfy_sign.textContent = '还没有签名';

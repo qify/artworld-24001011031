@@ -2081,8 +2081,9 @@ body {
 }
 
 .qfy_pro_uname {
-  font-size: 17px;
+  font-size: 20px;
   font-weight: bold;
+  color: #1a1a1a;
 }
 
 .qfy_pro_sign {
@@ -2109,8 +2110,9 @@ body {
 }
 
 .qfy_pro_num {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: bold;
+  color: #1a1a1a;
 }
 
 .qfy_pro_label {
@@ -2147,31 +2149,29 @@ body {
 }
 
 .qfy_badge_gender {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #ff8fb1;
-  color: #fff;
-  font-size: 11px;
+  color: #4a90e2;
+  font-size: 17px;
   font-style: normal;
+  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .qfy_badge_crown {
-  color: #f5b942;
-  font-size: 14px;
+  color: #b8bec6;
+  font-size: 15px;
   font-style: normal;
   line-height: 1;
 }
 
 .qfy_badge_lv {
   font-size: 10px;
-  color: #2f9bff;
-  background: #eaf5ff;
-  border-radius: 8px;
-  padding: 1px 5px;
+  color: #9aa0a6;
+  background: #fff;
+  border: 1px solid #d9dde1;
+  border-radius: 9px;
+  padding: 1px 6px;
   font-style: normal;
   line-height: 1.4;
 }
