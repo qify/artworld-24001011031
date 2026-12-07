@@ -786,3 +786,17 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 2. profile.js 移除对应元素引用，未登录仍可点击用户名“去登录”进入 login.html，登录页内保留“还没有账号？立即注册”入口，注册页与后台管理功能不受影响。
 3. 截图验证两态：未登录页已无登录/注册行；登录后显示退出登录与后台管理。
 4. 报告个人中心说明与演示视频脚本解说同步修改，docx 与 PDF 重新导出。
+
+---
+
+**时间：** 2026-12-07 21:51:56
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+演示账号改成qfy
+
+**执行内容：**
+1. 数据库执行 UPDATE qfy_user SET qfy_username='qfy', qfy_nickname='管理员' WHERE qfy_username='admin'，密码哈希不变（仍为 123456）。
+2. 实测 POST /api/user/login 使用 qfy/123456 返回 code=0、角色 admin，可进入后台。
+3. 同步 README 演示账号表、backend/qfy_interface.md 登录请求示例、backend/qfy_database.md（追加 UPDATE 语句）。
+4. 报告“登录后（qfy 账号）”标签、演示视频脚本账号与登录分镜同步修改，docx 与 PDF 重新导出。

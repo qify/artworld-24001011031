@@ -480,7 +480,7 @@
 **请求示例：POST /api/user/login**
 
 ```json
-{ "username": "admin", "password": "123456" }
+{ "username": "qfy", "password": "123456" }
 ```
 
 **响应示例：**
