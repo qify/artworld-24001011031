@@ -633,3 +633,18 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 5. art.css 更名为 qifangyuan.css，全部页面引用同步更新。
 6. 个人主页昵称徽标改为 CSS 绘制，删除带文字的 name-badges.png。
 7. 首页补页脚；同步更新 qfy_database.md 与演示视频录制脚本。
+
+---
+
+**时间：** 2026-12-07 15:28:00
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+（用户选择“首页设为 index（推荐）”）把画世界动态流首页做成 index.html，课程入口移到 portal.html，并在首页页脚保留入口链接；同步修改 AGENTS 入口规则和报告页数。
+
+**执行内容：**
+1. 新建 index.html 作为画世界动态流首页，页脚提供“课程页面入口”链接。
+2. 原课程入口页迁移为 portal.html，首屏按钮改为“返回画世界首页”，页面统计更新为 21。
+3. art-index.html 改为自动跳转 index.html 的兼容页；全站底部导航“首页”统一指向 index.html。
+4. AGENTS.md 入口规则改为：新页面入口写入 portal.html，portal.html 从 index.html 页脚进入。
+5. 同步更新演示视频录制脚本中的首页操作与解说词。

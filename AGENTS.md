@@ -44,5 +44,5 @@
 
 ## 前端约定
 - 服务器返回的数据和错误信息输出到浏览器控制台（console.log / console.error）；
-- 新建 HTML 页面后，在 frontend/index.html 中追加超链接入口；
-  文件名包含 detail 的页面除外
+- index.html 为画世界首页；新建 HTML 页面后在 frontend/portal.html 追加超链接入口，
+  portal.html 通过 index.html 页脚进入；文件名包含 detail 的页面除外

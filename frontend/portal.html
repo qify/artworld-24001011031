@@ -1,0 +1,212 @@
+<!--
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>画世界 - 课程页面入口</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="qfy_bg" class="qfy_bg"></canvas>
+
+  <main class="qfy_page">
+    <div class="qfy_home_shell">
+      <header class="qfy_hero">
+        <div class="qfy_card qfy_hero_card">
+          <p class="qfy_eyebrow">高级网页设计 · 课程作业</p>
+          <h1 class="qfy_title">画世界</h1>
+          <p class="qfy_lead">
+            以绘画社区「画世界」为主题的课程项目：移动端 6 个页面复刻，
+            数据库驱动的资讯与作品，以及可现场演示的大模型 AI 能力。
+          </p>
+          <div class="qfy_stats">
+            <div class="qfy_stat">
+              <p class="qfy_stat_num">21</p>
+              <p class="qfy_stat_label">功能页面</p>
+            </div>
+            <div class="qfy_stat">
+              <p class="qfy_stat_num">4</p>
+              <p class="qfy_stat_label">AI 能力</p>
+            </div>
+            <div class="qfy_stat">
+              <p class="qfy_stat_num">2</p>
+              <p class="qfy_stat_label">大模型平台</p>
+            </div>
+            <div class="qfy_stat">
+              <p class="qfy_stat_num">MySQL</p>
+              <p class="qfy_stat_label">数据驱动</p>
+            </div>
+          </div>
+          <div class="qfy_cta_row">
+            <a class="qfy_cta" href="index.html">返回画世界首页</a>
+            <a class="qfy_cta qfy_cta_ghost" href="llm-practice.html">LLM 实践展示</a>
+          </div>
+          <p class="qfy_credits">齐方圆 · 24001011031 · 模仿 + 自选</p>
+        </div>
+      </header>
+
+      <section class="qfy_section">
+        <div class="qfy_section_head">
+          <h2 class="qfy_section_title">画世界 · 移动端</h2>
+          <span class="qfy_section_desc">6 个页面复刻 · 480px 移动端布局</span>
+        </div>
+        <div class="qfy_grid">
+          <a class="qfy_tile" href="index.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.6 12 3.2l9 7.4V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9.6 21v-6.2h4.8V21"/></svg>
+            </span>
+            <p class="qfy_tile_title">首页 · 关注</p>
+            <p class="qfy_tile_desc">推荐 / 关注 / 订阅动态流与作品数据</p>
+          </a>
+          <a class="qfy_tile" href="art-feed.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg>
+            </span>
+            <p class="qfy_tile_title">发现 · 精选</p>
+            <p class="qfy_tile_desc">搜索、分类 Tab 与两列瀑布流</p>
+          </a>
+          <a class="qfy_tile" href="art-challenge.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4.5a4 4 0 0 1-8 0z"/><path d="M8 5.2H5.2v1.6A3.2 3.2 0 0 0 8.4 10"/><path d="M16 5.2h2.8v1.6A3.2 3.2 0 0 1 15.6 10"/><path d="M12 12.5V17"/><path d="M8.6 20h6.8"/></svg>
+            </span>
+            <p class="qfy_tile_title">活动挑战</p>
+            <p class="qfy_tile_desc">活动 Banner、话题入口与创作面板</p>
+          </a>
+          <a class="qfy_tile" href="art-message.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.8h16a1.2 1.2 0 0 1 1.2 1.2v9.4a1.2 1.2 0 0 1-1.2 1.2H9.8L5.4 20v-3.4H4a1.2 1.2 0 0 1-1.2-1.2V6A1.2 1.2 0 0 1 4 4.8z"/><path d="M8 9.4h8"/><path d="M8 12.8h5"/></svg>
+            </span>
+            <p class="qfy_tile_title">消息</p>
+            <p class="qfy_tile_desc">评论 / 粉丝 / 赞等分类，可进入在线客服</p>
+          </a>
+          <a class="qfy_tile" href="art-profile.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.2c0-3.7 3.2-6.2 7.2-6.2s7.2 2.5 7.2 6.2"/></svg>
+            </span>
+            <p class="qfy_tile_title">我的</p>
+            <p class="qfy_tile_desc">个人主页、数据统计与 AI 能力入口</p>
+          </a>
+          <a class="qfy_tile" href="art-search.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6l4.6 4.6"/></svg>
+            </span>
+            <p class="qfy_tile_title">搜索</p>
+            <p class="qfy_tile_desc">按标题、作者与分类检索作品</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="qfy_section">
+        <div class="qfy_section_head">
+          <h2 class="qfy_section_title">数据与 AI 能力</h2>
+          <span class="qfy_section_desc">MySQL 数据接口 + 大模型应用</span>
+        </div>
+        <div class="qfy_grid">
+          <a class="qfy_tile" href="news.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9h6"/><path d="M7 12.5h10"/><path d="M7 16h10"/></svg>
+            </span>
+            <p class="qfy_tile_title">画世界资讯</p>
+            <p class="qfy_tile_desc">资讯列表来自 MySQL，展示接口地址</p>
+          </a>
+          <a class="qfy_tile" href="gallery.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.6" cy="9.6" r="1.5"/><path d="M4 17.4l4.8-4.6 3.8 3.8 3-2.8 4.4 3.8"/></svg>
+            </span>
+            <p class="qfy_tile_title">作品图鉴</p>
+            <p class="qfy_tile_desc">图文数据卡片列表，图片地址存库</p>
+          </a>
+          <a class="qfy_tile" href="ai-chat.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.2h14a1.2 1.2 0 0 1 1.2 1.2v8a1.2 1.2 0 0 1-1.2 1.2H9.4L5.2 19v-3.4H4a1.2 1.2 0 0 1-1.2-1.2v-8A1.2 1.2 0 0 1 4 5.2z"/><path d="M17.6 2.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+            </span>
+            <p class="qfy_tile_title">AI 陪画助手</p>
+            <p class="qfy_tile_desc">多轮对话、流式输出、会话持久化</p>
+          </a>
+          <a class="qfy_tile" href="knowledge.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.4A1.4 1.4 0 0 1 6.4 3H18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6.4A1.4 1.4 0 0 1 5 19.6z"/><path d="M9 3v18"/><path d="M12.4 8.4h3.6"/><path d="M12.4 12.2h3.6"/></svg>
+            </span>
+            <p class="qfy_tile_title">绘画知识库</p>
+            <p class="qfy_tile_desc">文档切块向量化，RAG 检索问答</p>
+          </a>
+          <a class="qfy_tile" href="vision.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 12S6.2 6 12 6s9.4 6 9.4 6-3.6 6-9.4 6-9.4-6-9.4-6z"/><circle cx="12" cy="12" r="2.9"/></svg>
+            </span>
+            <p class="qfy_tile_title">作品识别</p>
+            <p class="qfy_tile_desc">上传作品图，视觉模型输出画面描述</p>
+          </a>
+          <a class="qfy_tile" href="asr.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9.2" y="2.8" width="5.6" height="10.4" rx="2.8"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0"/><path d="M12 17.8V21"/><path d="M8.8 21h6.4"/></svg>
+            </span>
+            <p class="qfy_tile_title">语音提问</p>
+            <p class="qfy_tile_desc">上传音频或现场录音，转写为文字</p>
+          </a>
+          <a class="qfy_tile" href="customer-service.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 13.6v-1.8a7.8 7.8 0 0 1 15.6 0v1.8"/><rect x="2.6" y="12.6" width="4" height="6" rx="2"/><rect x="17.4" y="12.6" width="4" height="6" rx="2"/><path d="M19.4 18.6v.6a2.4 2.4 0 0 1-2.4 2.4h-3"/></svg>
+            </span>
+            <p class="qfy_tile_title">在线客服</p>
+            <p class="qfy_tile_desc">客服人设，硅基流动 / 七牛实时切换</p>
+          </a>
+          <a class="qfy_tile" href="llm-practice.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c3 2.1 4.9 5.5 4.9 9l-2.9 3H10l-2.9-3c0-3.5 1.9-6.9 4.9-9z"/><circle cx="12" cy="9.8" r="1.7"/><path d="M9.1 14.8L7 20l3.6-1.8"/><path d="M14.9 14.8L17 20l-3.6-1.8"/></svg>
+            </span>
+            <p class="qfy_tile_title">LLM 实践展示</p>
+            <p class="qfy_tile_desc">四项能力的操作痕迹与现场演示入口</p>
+          </a>
+          <a class="qfy_tile" href="database.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.8" rx="7.2" ry="2.9"/><path d="M4.8 5.8v12.4c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9V5.8"/><path d="M4.8 12c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9"/></svg>
+            </span>
+            <p class="qfy_tile_title">数据库连接</p>
+            <p class="qfy_tile_desc">输入账号密码即可测试 MySQL 连接</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="qfy_section">
+        <div class="qfy_section_head">
+          <h2 class="qfy_section_title">账号与后台管理</h2>
+          <span class="qfy_section_desc">登录注册 · 三实体 CRUD · 仪表盘</span>
+        </div>
+        <div class="qfy_grid">
+          <a class="qfy_tile" href="login.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+            </span>
+            <p class="qfy_tile_title">登录页</p>
+            <p class="qfy_tile_desc">账号密码校验、token 登录态保持</p>
+          </a>
+          <a class="qfy_tile" href="register.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.4" cy="8" r="3.6"/><path d="M2.8 20.2c0-3.6 3-6.2 6.6-6.2 1.6 0 3 .5 4.1 1.3"/><path d="M18 14v6"/><path d="M15 17h6"/></svg>
+            </span>
+            <p class="qfy_tile_title">注册页</p>
+            <p class="qfy_tile_desc">用户名唯一性校验、密码加密存储</p>
+          </a>
+          <a class="qfy_tile" href="admin.html">
+            <span class="qfy_tile_icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
+            </span>
+            <p class="qfy_tile_title">后台管理</p>
+            <p class="qfy_tile_desc">作品/资讯/用户增删改查与图表</p>
+          </a>
+        </div>
+      </section>
+
+      <footer class="qfy_footer">
+        <p>© 2026 齐方圆 · 24001011031 · 画世界 · <a href="index.html">返回首页</a></p>
+      </footer>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
