@@ -1499,6 +1499,49 @@ body {
   border-bottom-color: #2f9bff;
 }
 
+/* ===== 首部轮播：一行广告 + 一行分类，共三屏 ===== */
+.qfy_carousel {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+
+.qfy_carousel_track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.4s ease;
+}
+
+.qfy_carousel_slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  padding-bottom: 4px;
+}
+
+.qfy_carousel_dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 2px 0 8px;
+}
+
+.qfy_dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #d8dbe0;
+  cursor: pointer;
+  transition: background 0.25s ease, width 0.25s ease;
+}
+
+.qfy_dot.qfy_active {
+  width: 14px;
+  border-radius: 3px;
+  background: #2f9bff;
+}
+
 /* ===== 广告 Banner ===== */
 .qfy_banner {
   margin: 4px 12px;
@@ -1594,18 +1637,31 @@ body {
 }
 
 .qfy_work_card {
+  position: relative;
   background: #fff;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
+/* 竖长图角标 */
+.qfy_work_tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .qfy_work_cover {
+  display: block;
   width: 100%;
-  background: linear-gradient(135deg, #c9d6ff, #e2e2e2);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  height: auto;
+  background: #f2f3f5;
 }
 
 .qfy_work_info {
@@ -1763,11 +1819,11 @@ body {
 }
 
 .qfy_post_img {
+  display: block;
   width: 100%;
+  height: auto;
   border-radius: 10px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: #f2f3f5;
 }
 
 .qfy_post_body {
@@ -1798,6 +1854,53 @@ body {
 
 .qfy_post_liked {
   color: #2f9bff;
+}
+
+/* 点赞靠右（收藏 / 评论 / 点赞 顺序与参考图一致） */
+.qfy_post_foot .qfy_post_like {
+  margin-left: auto;
+}
+
+/* 由好友为你推荐 提示条 */
+.qfy_post_rec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #f5f6f7;
+  font-size: 13px;
+  color: #666;
+}
+
+.qfy_post_rec_avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d7c7ff, #9fb9ff);
+  flex-shrink: 0;
+}
+
+.qfy_post_rec_text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qfy_post_rec_text b {
+  color: #2f9bff;
+  font-weight: normal;
+}
+
+.qfy_post_rec_close {
+  border: none;
+  background: none;
+  color: #999;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
 }
 
 /* ===== 通用导航栏 ===== */

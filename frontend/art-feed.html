@@ -22,29 +22,85 @@
       <button class="qfy_top_tab" type="button" data-cat="草稿">草稿</button>
     </header>
 
-    <!-- 广告 Banner -->
-    <section class="qfy_banner" style="background-image:url(images/art/banner.jpg)">
-      <h2 class="qfy_banner_title">Deco SE 手绘板</h2>
-      <p class="qfy_banner_desc">手机/电脑都能画 · 适配手机屏幕 · 16K 压感</p>
-      <span class="qfy_banner_btn">点击了解 &gt;&gt;</span>
-      <span class="qfy_ad_tag">广告</span>
-    </section>
+    <!-- 首部轮播：每屏一行广告 + 一行分类入口，共三屏 -->
+    <section class="qfy_carousel" id="qfy_carousel">
+      <div class="qfy_carousel_track" id="qfy_carousel_track">
+        <div class="qfy_carousel_slide">
+          <div class="qfy_banner" style="background-image:url(images/art/banner.jpg)">
+            <h2 class="qfy_banner_title">Deco SE 手绘板</h2>
+            <p class="qfy_banner_desc">手机/电脑都能画 · 适配手机屏幕 · 16K 压感</p>
+            <span class="qfy_banner_btn">点击了解 &gt;&gt;</span>
+            <span class="qfy_ad_tag">广告</span>
+          </div>
+          <nav class="qfy_cats">
+            <a href="art-search.html">
+              <span class="qfy_cat_img" style="background:linear-gradient(160deg,#8a6f4d,#5c4630)">古风</span>
+            </a>
+            <a href="art-search.html">
+              <span class="qfy_cat_img" style="background:linear-gradient(160deg,#9bb0c1,#6a7f92)">绘画教程</span>
+            </a>
+            <a href="art-search.html">
+              <span class="qfy_cat_img" style="background:linear-gradient(160deg,#6fb3d8,#3a7fb0)">初音未来</span>
+            </a>
+            <a href="art-search.html">
+              <span class="qfy_cat_img" style="background:linear-gradient(160deg,#4a4a52,#232327)">鬼灭之刃</span>
+            </a>
+          </nav>
+        </div>
 
-    <!-- 分类入口 -->
-    <nav class="qfy_cats">
-      <a href="art-search.html">
-        <span class="qfy_cat_img" style="background:linear-gradient(160deg,#8a6f4d,#5c4630)">古风</span>
-      </a>
-      <a href="art-search.html">
-        <span class="qfy_cat_img" style="background:linear-gradient(160deg,#9bb0c1,#6a7f92)">绘画教程</span>
-      </a>
-      <a href="art-search.html">
-        <span class="qfy_cat_img" style="background:linear-gradient(160deg,#6fb3d8,#3a7fb0)">初音未来</span>
-      </a>
-      <a href="art-search.html">
-        <span class="qfy_cat_img" style="background:linear-gradient(160deg,#4a4a52,#232327)">鬼灭之刃</span>
-      </a>
-    </nav>
+        <div class="qfy_carousel_slide">
+          <div class="qfy_banner" style="background-image:url(images/art/feed1.jpg);box-shadow:inset 0 0 0 2000px rgba(255,255,255,0.55)">
+            <h2 class="qfy_banner_title">春季创作赛</h2>
+            <p class="qfy_banner_desc">上传作品赢取画笔礼包 · 3 月 31 日截止</p>
+            <span class="qfy_banner_btn">立即参赛 &gt;&gt;</span>
+            <span class="qfy_ad_tag">活动</span>
+          </div>
+          <nav class="qfy_cats">
+            <a href="art-search.html">
+              <span class="qfy_cat_img" style="background:linear-gradient(160deg,#c58fa0,#8d5b6b)">二次元</span>
+            </a>
+            <a href="art-search.html">
+              <span class="qfy_cat_img" style="background:linear-gradient(160deg,#7f9c6b,#4f6a41)">风景</span>
+            </a>
+            <a href="art-search.html">
+              <span class="qfy_cat_img" style="background:linear-gradient(160deg,#8a6fc0,#5a4587)">人物</span>
+            </a>
+            <a href="art-search.html">
+              <span class="qfy_cat_img" style="background:linear-gradient(160deg,#b0865a,#7a5a36)">草稿</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="qfy_carousel_slide">
+          <div class="qfy_banner" style="background-image:url(images/art/feed3.jpg);box-shadow:inset 0 0 0 2000px rgba(255,255,255,0.55)">
+            <h2 class="qfy_banner_title">画世界会员</h2>
+            <p class="qfy_banner_desc">高清导出 · 专属笔刷 · 作品优先推荐</p>
+            <span class="qfy_banner_btn">开通会员 &gt;&gt;</span>
+            <span class="qfy_ad_tag">广告</span>
+          </div>
+          <nav class="qfy_cats">
+            <a href="art-search.html">
+              <span class="qfy_cat_img" style="background:linear-gradient(160deg,#5f7f9c,#3d5a72)">水彩</span>
+            </a>
+            <a href="art-search.html">
+              <span class="qfy_cat_img" style="background:linear-gradient(160deg,#9c8a5f,#6f6038)">速写</span>
+            </a>
+            <a href="art-search.html">
+              <span class="qfy_cat_img" style="background:linear-gradient(160deg,#7a5f9c,#523d72)">插画</span>
+            </a>
+            <a href="art-search.html">
+              <span class="qfy_cat_img" style="background:linear-gradient(160deg,#5f9c8a,#3d7265)">厚涂</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="qfy_carousel_dots" id="qfy_carousel_dots">
+        <button class="qfy_dot qfy_active" type="button" aria-label="第 1 屏"></button>
+        <button class="qfy_dot" type="button" aria-label="第 2 屏"></button>
+        <button class="qfy_dot" type="button" aria-label="第 3 屏"></button>
+      </div>
+    </section>
 
     <p id="qfy_art_hint" style="padding:0 14px 8px;font-size:12px;color:#b0b8c4"></p>
 
