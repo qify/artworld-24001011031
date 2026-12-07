@@ -74,9 +74,11 @@ npm start
 
 | 页面 | 地址 | 说明 |
 |---|---|---|
-| 首页 | `/` | 项目信息与全部页面入口（画世界主题） |
-| 画世界首页 | `/art-index.html` | 移动端精选：分类 Tab + Banner + 瀑布流作品 |
-| 画世界发现 | `/art-feed.html` | 关注动态流，数据来自作品表 |
+| 欢迎页 | `/welcome.html` | 启动图整屏展示，3 秒后自动进入首页 |
+| 画世界首页 | `/` 或 `/index.html` | 推荐 / 关注 / 订阅动态流，数据来自作品表 |
+| 画世界发现 | `/art-feed.html` | 分类 Tab + Banner + 双列瀑布流作品 |
+| 课程页面入口 | `/portal.html` | 全部页面入口（由首页页脚进入） |
+| 兼容跳转 | `/art-index.html` | 自动跳转 index.html |
 | 活动挑战 | `/art-challenge.html` | 活动 Banner、挑战话题与创作入口 |
 | 消息 | `/art-message.html` | 消息分类列表，可进入在线客服聊天 |
 | 我的 | `/art-profile.html` | 个人主页、数据统计与 AI 能力入口 |

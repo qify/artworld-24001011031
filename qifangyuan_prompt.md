@@ -691,3 +691,17 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 2. qifangyuan.css 欢迎页样式改为图片整屏铺满（object-fit: contain，白底无缝），删除 .qfy_welcome_bar / .qfy_welcome_btn / .qfy_welcome_tip。
 3. 保留 3 秒后自动跳转 index.html 的脚本，使欢迎页仍可继续进入首页。
 4. 480×900 截图验证：人物插画、画材、画世界 Logo 与“痛苦会过去，美会留下”标语完整显示，无多余元素。
+
+---
+
+**时间：** 2026-12-07 20:16:47
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+项目发布与文档记录。viewport 设置正确都满足了吗？我的后台管理页是啥
+
+**执行内容：**
+1. 检查 22 个前台 HTML 的 viewport：发现兼容跳转页 art-index.html 缺少 viewport，已补上 width=device-width, initial-scale=1.0，现全部 22 个页面均正确设置。
+2. 核对项目发布：GitHub 仓库 qify/artworld-24001011031 为 public，主分支 main，提交 34 次，commit message 采用 Conventional Commits。
+3. 核对文档记录：qifangyuan_prompt.md 48 条、backend/qfy_interface.md 13 段、backend/qfy_database.md 10 段，报告 docx/PDF 已交付。
+4. 修正 README 功能清单：首页改为 index.html，补充欢迎页、课程页面入口与兼容跳转页说明。
