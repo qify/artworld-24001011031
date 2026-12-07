@@ -400,3 +400,27 @@ UPDATE qfy_user SET qfy_username = 'xingyu' WHERE qfy_username = 'qingwu';
 
 -- 2026-12-07 普通用户 xingyu 的昵称由“青梧”改为“星羽”
 UPDATE qfy_user SET qfy_nickname = '星羽' WHERE qfy_username = 'xingyu';
+```
+
+---
+
+## 2026-12-08 作品图统一改为原图（首页/发现页不再使用裁剪图）
+
+```sql
+USE `qfy_course_db`;
+
+-- 作品图片统一改为原图 1.jpg~9.jpg（1080x2412 完整画面，前端按原图比例展示）
+-- 10 条数据对应 9 张原图，qfy_id=30 复用 1.jpg
+UPDATE qfy_gallery SET qfy_image_url='images/art/1.jpg' WHERE qfy_id=21;
+UPDATE qfy_gallery SET qfy_image_url='images/art/2.jpg' WHERE qfy_id=22;
+UPDATE qfy_gallery SET qfy_image_url='images/art/3.jpg' WHERE qfy_id=23;
+UPDATE qfy_gallery SET qfy_image_url='images/art/4.jpg' WHERE qfy_id=24;
+UPDATE qfy_gallery SET qfy_image_url='images/art/5.jpg' WHERE qfy_id=25;
+UPDATE qfy_gallery SET qfy_image_url='images/art/6.jpg' WHERE qfy_id=26;
+UPDATE qfy_gallery SET qfy_image_url='images/art/7.jpg' WHERE qfy_id=27;
+UPDATE qfy_gallery SET qfy_image_url='images/art/8.jpg' WHERE qfy_id=28;
+UPDATE qfy_gallery SET qfy_image_url='images/art/9.jpg' WHERE qfy_id=29;
+UPDATE qfy_gallery SET qfy_image_url='images/art/1.jpg' WHERE qfy_id=30;
+```
+
+> 说明：本次同时删除了已裁剪的 `cover1~4.jpg`、`feed1~4.jpg` 素材，发现页轮播第 2、3 屏的广告位改为 CSS 渐变背景。按本文件顺序执行 SQL 时，上面的 UPDATE 会覆盖 2026-11-27 段落中的旧图片路径，最终结果与原机器一致。

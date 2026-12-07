@@ -29,7 +29,7 @@ const qfy_entities = {
       { key: 'qfy_author', label: '作者' },
       { key: 'qfy_likes', label: '点赞数', type: 'number' },
       { key: 'qfy_publish_date', label: '发布日期', type: 'date' },
-      { key: 'qfy_image_url', label: '图片路径', full: true, placeholder: 'images/art/cover1.jpg' },
+      { key: 'qfy_image_url', label: '图片路径', full: true, placeholder: 'images/art/1.jpg' },
       { key: 'qfy_description', label: '作品描述', type: 'textarea', full: true }
     ]
   },
