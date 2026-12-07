@@ -2,7 +2,7 @@
 姓名：齐方圆 | 学号：24001011031 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
 */
 
-// ===== 登录态校验：未登录或非管理员直接跳转登录页 =====
+// ===== 登录态校验：未登录直接跳转登录页 =====
 const qfy_token = localStorage.getItem('qfy_token');
 let qfy_user = {};
 try {
@@ -12,10 +12,6 @@ try {
 }
 
 if (!qfy_token) {
-  location.replace('login.html');
-}
-if (qfy_token && qfy_user.qfy_role !== 'admin') {
-  alert('当前账号没有后台管理权限，请使用管理员账号登录');
   location.replace('login.html');
 }
 

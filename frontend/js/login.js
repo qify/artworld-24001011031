@@ -42,11 +42,7 @@ qfy_loginForm.addEventListener('submit', async (qfy_event) => {
     localStorage.setItem('qfy_token', qfy_data.data.token);
     localStorage.setItem('qfy_user', JSON.stringify(qfy_data.data.user));
 
-    if (qfy_data.data.user.qfy_role === 'admin') {
-      window.location.href = 'admin.html';
-    } else {
-      window.location.href = 'art-profile.html';
-    }
+    window.location.href = 'admin.html';
   } catch (qfy_err) {
     console.error('登录失败：', qfy_err.message);
     qfy_loginError.textContent = qfy_err.message;

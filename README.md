@@ -28,7 +28,7 @@ vibe coding/
 │   ├── controllers/       # 控制器
 │   ├── models/            # 数据模型
 │   ├── routes/            # 路由
-│   ├── middleware/        # 登录与管理员鉴权
+│   ├── middleware/        # 登录鉴权（未登录返回 401）
 │   ├── utils/             # token、密码哈希、知识库解析
 │   ├── .env               # 数据库凭据（不提交）
 │   ├── qfy_interface.md   # 接口变更记录
@@ -42,9 +42,9 @@ vibe coding/
 
 ### 演示账号
 
-| 账号 | 密码 | 角色 | 说明 |
-|---|---|---|---|
-| qfy | 123456 | 管理员 | 登录后进入 `admin.html` 后台管理 |
+| 账号 | 密码 | 说明 |
+|---|---|---|
+| qfy | 123456 | 登录后进入 `admin.html` 后台管理 |
 
 ### 1. 安装后端依赖
 
@@ -107,7 +107,7 @@ npm start
 | `/api/gallery/detail?id=21` | GET | 作品详情 + 同分类推荐 |
 | `/api/gallery/search?kw=银蓝` | GET | 作品搜索 |
 | `/api/user/register` / `/api/user/login` | POST | 注册 / 登录（返回 token） |
-| `/api/admin/stat/overview` | GET | 后台仪表盘统计（需管理员 token） |
+| `/api/admin/stat/overview` | GET | 后台仪表盘统计（需登录 token） |
 
 ### AI 聊天（本实验选题：基础 AI 聊天 + RAG）
 
@@ -128,7 +128,6 @@ npm start
 | 变量 | 说明 |
 |---|---|
 | `DB_USER` / `DB_PASSWORD` / `DB_HOST` / `DB_NAME` | MySQL 连接信息 |
-| `AUTH_SECRET` | 登录 token 的 HMAC 签名密钥 |
 | `SILICONFLOW_API_KEY` / `SILICONFLOW_BASE_URL` / `SILICONFLOW_MODEL` | 硅基流动文本模型 |
 | `VISION_MODEL` | 图像识别模型 |
 | `QINIU_API_KEY` / `QINIU_BASE_URL` / `QINIU_MODEL` | 七牛文本模型（在线客服切换） |

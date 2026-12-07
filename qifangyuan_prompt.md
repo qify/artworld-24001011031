@@ -839,3 +839,18 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 1. 数据库执行 UPDATE qfy_user SET qfy_nickname='星羽' WHERE qfy_username='xingyu'。
 2. 实测登录返回用户 xingyu、昵称“星羽”、角色 user，前台“我的”页登录后会显示星羽。
 3. backend/qfy_database.md 追加该 UPDATE 语句。
+
+---
+
+**时间：** 2026-12-07 22:24:14
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+要
+登录页面里的qingwu也改了，注册页的邮箱能删了吗
+
+**执行内容：**
+1. 按要求把鉴权简化为基本要求：token 改为服务端随机生成并内存校验，删除 HMAC 签名、过期时间与常量时间比较；删除角色判断与 403，登录成功统一进入 admin.html；README、接口文档、报告与视频脚本同步措辞。
+2. 删除 origin_guard.js，并移除 16 个页面中的引用行。
+3. 登录页演示账号提示改为“演示账号：qfy / 123456”，删除普通用户 qingwu 一行。
+4. 注册页删除邮箱输入框，register.js 同步移除邮箱取值与格式校验；实测无邮箱注册成功，测试账号已删除，用户表仍为 8 条。
