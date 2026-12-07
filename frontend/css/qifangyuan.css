@@ -2323,39 +2323,52 @@ body {
 }
 
 /* ===== 消息 ===== */
+.qfy_msg_main {
+  background: #f5f6f7;
+  min-height: 100vh;
+}
+
 .qfy_msg_tabs {
   display: flex;
   justify-content: center;
-  gap: 48px;
-  padding: 14px 0 0;
+  gap: 100px;
+  padding: 18px 0 0;
   background: #fff;
+  border-bottom: 1px solid #f0f0f0;
   position: sticky;
   top: 0;
   z-index: 10;
 }
 
 .qfy_mtab {
-  font-size: 17px;
+  font-size: 18px;
   color: #666;
-  padding-bottom: 10px;
-  border-bottom: 3px solid transparent;
+  padding: 0 6px 12px;
+  border-bottom: 4px solid transparent;
 }
 
 .qfy_mtab.qfy_active {
-  color: #333;
+  color: #1a1a1a;
   font-weight: bold;
   border-bottom-color: #2f9bff;
 }
 
 .qfy_msg_list .qfy_row {
-  height: 62px;
+  height: 68px;
+  padding: 0 20px;
+  border-bottom: none;
+}
+
+.qfy_msg_list .qfy_row_text {
+  font-size: 17px;
+  color: #1a1a1a;
 }
 
 .qfy_msg_icon {
   width: 26px;
   height: 26px;
-  margin-right: 14px;
-  color: #4a4a4a;
+  margin-right: 18px;
+  color: #1a1a1a;
   font-size: 22px;
   display: flex;
   align-items: center;
