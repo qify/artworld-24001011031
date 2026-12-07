@@ -23,7 +23,7 @@ async function qfy_loadGallery() {
   }
 }
 
-// 首页瀑布流
+// 发现页瀑布流
 function qfy_renderWaterfall() {
   const qfy_wrap = document.getElementById('qfy_waterfall');
   if (!qfy_wrap) return;
@@ -72,7 +72,7 @@ function qfy_renderWaterfall() {
   qfy_cols.forEach((qfy_col) => qfy_wrap.appendChild(qfy_col));
 }
 
-// 发现页动态
+// 首页动态流
 function qfy_renderFeed() {
   const qfy_wrap = document.getElementById('qfy_feed_posts');
   if (!qfy_wrap) return;
@@ -149,7 +149,7 @@ function qfy_renderSearchResult(qfy_list) {
   });
 }
 
-// 首页分类切换
+// 发现页分类切换
 document.querySelectorAll('.qfy_top_tab[data-cat]').forEach((qfy_btn) => {
   qfy_btn.addEventListener('click', () => {
     document.querySelectorAll('.qfy_top_tab[data-cat]').forEach((qfy_other) => qfy_other.classList.remove('qfy_active'));
