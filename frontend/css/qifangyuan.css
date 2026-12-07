@@ -1456,6 +1456,7 @@ body {
   background: #fff;
   z-index: 10;
   overflow-x: auto;
+  transition: box-shadow 0.25s ease;
 }
 
 .qfy_top_search {
@@ -1687,6 +1688,13 @@ body {
   top: 0;
   background: #fff;
   z-index: 10;
+  transition: box-shadow 0.25s ease;
+}
+
+/* 滚动监听：页面下滚后吸顶 Tab 出现阴影 */
+.qfy_feed_tabs.qfy_scrolled,
+.qfy_top_tabs.qfy_scrolled {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
 }
 
 .qfy_ftab {

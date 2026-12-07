@@ -738,3 +738,22 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 4. 实际调用 /api/service 验证大模型可用，deepseek-ai/DeepSeek-V4-Flash 返回客服回复，usage 458 tokens。
 5. 检查 CDN：全站无外部链接，仅本地 iconfont 字体与 svg 图标；广告 Banner 文字由 HTML/CSS 叠加。
 6. 报告大模型章节补充“调用目的、实现方式、效果”说明，重新导出 docx 与 PDF。
+
+---
+
+**时间：** 2026-12-07 21:13:11
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+1．前后端分离。表现层只负责结构与样式，数据层通过接口提供 JSON；前端使用 fetch/AJAX 异步请求数据并渲染页面，修改数据时不需要改动页面结构。
+2．数据驱动与 URL 传参。列表页从列表接口取数据渲染；点击列表项时通过 URL 携带 id（如 detail.html?id=3），详情页用 location.search 或 URLSearchParams 解析 id，再调用详情接口按 id 加载数据，实现“一份模板对应多条数据”。
+3．事件驱动与 DOM 操作。使用 addEventListener 为元素绑定 click、input、scroll、submit 等事件，通过 querySelector、classList、innerHTML、dataset 等操作 DOM，实现选项卡、轮播、搜索过滤、表单校验等效果。
+4．状态保持与鉴权。登录成功后把服务端返回的 token 存入 localStorage 或 sessionStorage，后续请求在请求头携带 token；接口校验失败返回 401，前端统一拦截并跳转登录页。
+5．布局与自适应。使用 viewport 设置视口，采用 Flex/Grid 完成页面布局；移动端使用相对单位控制宽度，避免使用 float。
+
+**执行内容：**
+1. 统计事件与 DOM 用法：addEventListener 50 处，querySelector 30 处、innerHTML 34 处、classList 17 处、dataset 5 处，无内联 onclick。
+2. 发现缺少 input 与 scroll 事件，补充：搜索页输入即时过滤（不请求接口，过滤已加载列表，按钮/回车仍调用后端搜索）。
+3. 首页与发现页吸顶 Tab 增加滚动监听，下滚超过 8px 加阴影，配合 box-shadow transition。
+4. 校验布局：22 个页面均有 viewport；CSS 中 display:flex 94 处、display:grid 10 处、@media 7 处、float 0 处。
+5. 报告“JavaScript 效果数量”更新为 9 个，并重新导出 docx 与 PDF。

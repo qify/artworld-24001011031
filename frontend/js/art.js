@@ -185,12 +185,39 @@ if (qfy_searchInput) {
   qfy_searchInput.addEventListener('keydown', (qfy_event) => {
     if (qfy_event.key === 'Enter') qfy_doSearch();
   });
+  // 输入即时过滤：不请求接口，直接过滤已加载的作品列表；点击/回车仍走后端搜索
+  qfy_searchInput.addEventListener('input', () => {
+    const qfy_kw = qfy_searchInput.value.trim().toLowerCase();
+    if (!qfy_kw) {
+      qfy_renderSearchResult(qfy_state.list);
+      return;
+    }
+    const qfy_list = (qfy_state.list || []).filter((qfy_item) => {
+      const qfy_text = [qfy_item.qfy_title, qfy_item.qfy_author, qfy_item.qfy_category, qfy_item.qfy_description]
+        .join(' ').toLowerCase();
+      return qfy_text.indexOf(qfy_kw) !== -1;
+    });
+    console.log('输入实时过滤：', qfy_kw, '匹配', qfy_list.length, '条');
+    qfy_renderSearchResult(qfy_list);
+  });
   document.querySelectorAll('.qfy_hot_tag').forEach((qfy_tag) => {
     qfy_tag.addEventListener('click', () => {
       qfy_searchInput.value = qfy_tag.textContent;
       qfy_doSearch();
     });
   });
+}
+
+// 滚动监听：吸顶 Tab（推荐/关注/订阅、发现页分类）滚动后加阴影
+const qfy_stickyBars = document.querySelectorAll('.qfy_feed_tabs, .qfy_top_tabs');
+if (qfy_stickyBars.length) {
+  const qfy_onScroll = () => {
+    qfy_stickyBars.forEach((qfy_bar) => {
+      qfy_bar.classList.toggle('qfy_scrolled', window.scrollY > 8);
+    });
+  };
+  window.addEventListener('scroll', qfy_onScroll, { passive: true });
+  qfy_onScroll();
 }
 
 qfy_loadGallery();
