@@ -1768,6 +1768,17 @@ body {
   border-bottom-color: #2f9bff;
 }
 
+/* 选中 Tab 右侧的小倒三角（与参考图一致） */
+.qfy_ftab.qfy_active::after {
+  content: "";
+  display: inline-block;
+  margin-left: 5px;
+  vertical-align: 2px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #333;
+}
+
 .qfy_post {
   padding: 0 0 14px;
   border-bottom: 10px solid #f5f6f7;
@@ -1846,19 +1857,37 @@ body {
 .qfy_post_foot {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 10px 14px 0;
-  gap: 26px;
   font-size: 13px;
-  color: #999;
+  color: #b3b3b3;
+}
+
+/* 礼物 / 评论 / 点赞：线性图标 + 数字 */
+.qfy_post_action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.qfy_post_ico {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.qfy_post_count {
+  font-style: normal;
+  line-height: 1;
 }
 
 .qfy_post_liked {
-  color: #2f9bff;
+  color: #ff4d6a;
 }
 
-/* 点赞靠右（收藏 / 评论 / 点赞 顺序与参考图一致） */
+/* 取消旧的“点赞靠右”占位规则，改由 space-between 均分三组 */
 .qfy_post_foot .qfy_post_like {
-  margin-left: auto;
+  margin-left: 0;
 }
 
 /* 由好友为你推荐 提示条 */
