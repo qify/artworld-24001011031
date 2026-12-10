@@ -1,5 +1,5 @@
-﻿<!--
-姓名：齐方圆 | 学号：24001011031 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+<!--
+姓名：齐方圆 | 学号：24001011031 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -10,18 +10,51 @@
   <link rel="stylesheet" href="css/qifangyuan.css">
 </head>
 <body class="qfy_art_body">
-  <div class="qfy_main" id="qfy_detail_page">
-    <header class="qfy_nav_bar">
-      <a class="qfy_nav_back" href="index.html">‹</a>
-      <h1 class="qfy_nav_title">作品详情</h1>
-      <span class="qfy_nav_side"></span>
+  <div class="qfy_dt_page" id="qfy_detail_page">
+    <header class="qfy_dt_head">
+      <a class="qfy_dt_back" href="javascript:;" id="qfy_dt_back">‹</a>
+      <span class="qfy_dt_avatar" id="qfy_dt_avatar"></span>
+      <span class="qfy_dt_name" id="qfy_dt_name">画世界</span>
+      <span class="qfy_dt_follow">已关注</span>
+      <a class="qfy_dt_share" href="javascript:;" title="分享">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8.4 6.6H5.8A1.8 1.8 0 0 0 4 8.4v9.8A1.8 1.8 0 0 0 5.8 20h9.8a1.8 1.8 0 0 0 1.8-1.8v-2.6"/>
+          <path d="M14 4h6v6"/>
+          <path d="M20 4l-8.6 8.6"/>
+        </svg>
+      </a>
     </header>
 
     <main id="qfy_detail_main">
       <p class="qfy_empty" id="qfy_detail_loading">正在加载作品…</p>
     </main>
 
-    <footer class="qfy_art_footer">© 2026 齐方圆 · 24001011031 · 画世界</footer>
+    <div class="qfy_dt_bar">
+      <span class="qfy_dt_input">发表评论…</span>
+      <span class="qfy_dt_act">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.8" y="9.4" width="16.4" height="10.6" rx="1"/>
+          <path d="M2.6 9.4h18.8"/>
+          <path d="M12 9.4v10.6"/>
+          <path d="M12 9.4C10.4 9.4 8.6 9 8.6 7.3c0-1.1.9-1.9 2-1.9 1.6 0 2.4 1.6 1.4 4z"/>
+          <path d="M12 9.4c1.6 0 3.4-.4 3.4-2.1 0-1.1-.9-1.9-2-1.9-1.6 0-2.4 1.6-1.4 4z"/>
+        </svg>
+        礼物
+      </span>
+      <span class="qfy_dt_act">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5.8 4.8h12.4a2.4 2.4 0 0 1 2.4 2.4v6.4a2.4 2.4 0 0 1-2.4 2.4H9.6L5.4 19.4v-3.4H5.8a2.4 2.4 0 0 1-2.4-2.4V7.2a2.4 2.4 0 0 1 2.4-2.4z"/>
+          <path d="M8 8.6h8"/><path d="M8 11.2h8"/><path d="M8 13.8h5"/>
+        </svg>
+        评论
+      </span>
+      <button class="qfy_dt_act" id="qfy_detail_fav" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20.2S3.6 15.4 3.6 9.7A4.5 4.5 0 0 1 12 7.1a4.5 4.5 0 0 1 8.4 2.6c0 5.7-8.4 10.5-8.4 10.5z"/>
+        </svg>
+        <em class="qfy_dt_count" id="qfy_dt_like">0</em>
+      </button>
+    </div>
   </div>
 
   <script src="js/art-detail.js"></script>

@@ -2021,7 +2021,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: bold;
 }
 
@@ -2035,7 +2035,13 @@ body {
 
 .qfy_all_link {
   font-size: 14px;
-  color: #2f9bff;
+  color: #333;
+}
+
+.qfy_ch_logo {
+  width: 26px;
+  height: 22px;
+  flex-shrink: 0;
 }
 
 .qfy_ch_banner {
@@ -4440,4 +4446,318 @@ body.qfy_ai_page .qfy_cs_input_row {
   .qfy_modal_box {
     padding: 16px;
   }
+}
+
+/* ===================== 2026-12-10 详情页版式（按参考图） ===================== */
+.qfy_dt_page {
+  background: #fff;
+  min-height: 100vh;
+  padding-bottom: 70px;
+}
+
+.qfy_dt_head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 14px;
+  background: #fff;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.qfy_dt_back {
+  font-size: 26px;
+  line-height: 1;
+  color: #222;
+}
+
+.qfy_dt_avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #e2b3a0, #f0d8a8);
+}
+
+.qfy_dt_name {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  color: #222;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qfy_dt_follow {
+  font-size: 12px;
+  color: #7a7a7a;
+  border: 1px solid #dcdcdc;
+  border-radius: 14px;
+  padding: 3px 12px;
+  white-space: nowrap;
+}
+
+.qfy_dt_share {
+  width: 22px;
+  height: 22px;
+  color: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qfy_dt_share svg {
+  width: 22px;
+  height: 22px;
+}
+
+.qfy_dt_cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f2f3f5;
+}
+
+.qfy_dt_body {
+  padding: 14px 14px 0;
+}
+
+.qfy_dt_title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #222;
+  line-height: 1.5;
+}
+
+.qfy_dt_text {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.7;
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+
+.qfy_dt_heat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: #8a8a8a;
+  margin-top: 14px;
+}
+
+.qfy_dt_heat svg {
+  width: 15px;
+  height: 15px;
+  color: #333;
+}
+
+.qfy_dt_heat b {
+  color: #333;
+  font-weight: 600;
+}
+
+.qfy_dt_tag {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #5b7c99;
+  background: #eef4f9;
+  border-radius: 4px;
+  padding: 3px 10px;
+}
+
+.qfy_dt_date {
+  font-size: 12px;
+  color: #9b9b9b;
+  margin-top: 10px;
+}
+
+.qfy_dt_split {
+  height: 8px;
+  background: #f6f7f8;
+  margin: 16px -14px 0;
+}
+
+.qfy_dt_empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 34px 0 26px;
+  color: #b3b3b3;
+  font-size: 13px;
+}
+
+.qfy_dt_empty svg {
+  width: 66px;
+  height: 46px;
+  color: #d9d9d9;
+}
+
+.qfy_dt_sec {
+  font-size: 14px;
+  color: #222;
+  margin: 4px 0 10px;
+}
+
+.qfy_dt_related {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+
+.qfy_dt_related::-webkit-scrollbar {
+  display: none;
+}
+
+.qfy_dt_rel {
+  flex: 0 0 92px;
+}
+
+.qfy_dt_rel_img {
+  width: 92px;
+  height: 92px;
+  border-radius: 8px;
+  background-color: #f2f3f5;
+  background-size: cover;
+  background-position: center;
+}
+
+.qfy_dt_rel_name {
+  font-size: 12px;
+  color: #444;
+  margin-top: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qfy_dt_bar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+  z-index: 12;
+}
+
+.qfy_dt_input {
+  flex: 1;
+  height: 36px;
+  border-radius: 18px;
+  background: #f2f3f5;
+  color: #9a9a9a;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+}
+
+.qfy_dt_act {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #6f6f6f;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+}
+
+.qfy_dt_act svg {
+  width: 20px;
+  height: 20px;
+}
+
+.qfy_dt_count {
+  font-style: normal;
+}
+
+.qfy_dt_act.qfy_dt_faved {
+  color: #ff4d6a;
+}
+
+.qfy_dt_act.qfy_dt_faved svg path {
+  fill: #ff4d6a;
+  stroke: #ff4d6a;
+}
+
+/* ===================== 2026-12-10 搜索页头部（按参考图） ===================== */
+.qfy_search_head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #fff;
+}
+
+.qfy_search_head .qfy_nav_back {
+  font-size: 26px;
+  line-height: 1;
+  color: #222;
+}
+
+.qfy_s_input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  color: #222;
+  font-family: inherit;
+  padding: 2px 0;
+}
+
+.qfy_s_input::placeholder {
+  color: #b0b0b0;
+}
+
+.qfy_s_btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.qfy_s_btn::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  width: 17px;
+  height: 17px;
+  border: 2px solid #222;
+  border-radius: 50%;
+}
+
+.qfy_s_btn::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  width: 8px;
+  height: 2px;
+  background: #222;
+  transform: rotate(45deg);
 }
