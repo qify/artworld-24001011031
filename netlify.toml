@@ -1,0 +1,18 @@
+# Netlify 部署配置（齐方圆 24001011031）
+# 前端静态文件发布到 CDN，/api/* 转发给 Node 云函数（netlify/functions/api.js）
+
+[build]
+  publish = "frontend"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true

@@ -1199,3 +1199,36 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 5. 验证：未登录 401、普通用户 403、管理员 200；浏览器实测 qfy 登录进后台且打开首页会弹回后台，qingwu 登录进首页且打开后台会弹回首页。
 6. 文档同步：`qfy_interface.md` 追加角色校验说明。
 
+---
+
+**时间：** 2026-12-10 16:10:00
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+xingrui进前台，发布用Netify
+
+**执行内容：**
+1. 确认 `qfy_user` 中 `xingrui`（星瑞羽笑）为普通用户（qfy_role = user），登录后按角色分流进入前台 `index.html`。
+2. 该账号密码重置为 `123456` 并实测登录成功（code = 0，qfy_role = user）；SQL 记录追加到 `qfy_database.md` 第十一节。
+3. 发布方式确认：Netlify 只能托管静态文件，无法运行 Express + MySQL 后端；需要用 Netlify Functions 包装后端，并配置公网 MySQL 与 Netlify 账号授权后才能发布。
+
+---
+
+**时间：** 2026-12-10 16:25:00
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+告诉我怎么发布，给我弹个链接，我自己操作
+
+**执行内容：**
+1. 新增 Netlify 部署配置 `netlify.toml`：发布目录 `frontend`，函数目录 `netlify/functions`，`/api/*` 以 200 状态重写到云函数，Node 版本 20，esbuild 打包。
+2. 新增 `netlify/functions/api.js`：用 `serverless-http` 把现有 Express 应用包装成云函数，`basePath` 去掉 `/.netlify/functions` 前缀后还原成 `/api/xxx`，后端业务代码不变。
+3. 新增根目录 `package.json`：声明云函数构建所需依赖（与 backend 一致 + `serverless-http`）。
+4. `backend/app.js`：改为被函数引入时只导出 app，仅在直接运行时才监听端口；新增 Buffer 请求体归一化中间件（云函数传入的 body 为 Buffer，需先转对象再解析）。
+5. `backend/config/qfy_db.js`：连接池支持 `DB_PORT` 环境变量（云数据库自定义端口）。
+6. 生成 `qfy_init.sql`：8 张表结构 + 全部测试数据（含演示账号密码哈希），并在本地临时库完整导入验证通过，可直接在云数据库 phpMyAdmin 导入。
+7. 本地模拟 Netlify 函数调用验证：`/api/health` 200、`xingrui/123456` 登录 200、`/api/gallery` 200、`/api/comment` 200、普通用户访问 `/api/admin/works` 403、管理员访问 200。
+8. 部署方式与所需云数据库、Netlify 授权步骤已整理为操作说明告知用户。
+
+---
+

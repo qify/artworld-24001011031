@@ -478,3 +478,26 @@ INSERT INTO qfy_comment (qfy_gallery_id, qfy_user_id, qfy_content, qfy_created_a
 
 -- 执行结果：qfy_comment 共 8 条数据，数据库表现有 8 张表
 ```
+
+---
+
+## 十一、演示账号密码重置（2026-12-10）
+
+**说明：** 把普通用户 `xingrui`（星瑞羽笑）的登录密码重置为 `123456`，用于前台演示（该账号角色为 user，登录后进入前台首页）。
+密码采用 scrypt 加盐哈希，盐值随机，因此库中存储值不同，重建时执行下面两步即可得到等价结果。
+
+```sql
+-- 1. 重置普通用户 xingrui 的密码（占位符由第 2 步脚本生成后填入）
+UPDATE qfy_user SET qfy_password = '<scrypt 哈希>' WHERE qfy_username = 'xingrui';
+```
+
+```bash
+# 2. 生成 123456 的 scrypt 哈希（在 backend 目录执行，把输出替换上面的 <scrypt 哈希>
+node -e "const {qfy_hashPassword}=require('./utils/qfy_password');console.log(qfy_hashPassword('123456'))"
+```
+
+```sql
+-- 3. 校验：该行应为普通用户
+SELECT qfy_username, qfy_nickname, qfy_role, qfy_status FROM qfy_user WHERE qfy_username = 'xingrui';
+-- 执行结果：xingrui 可用 123456 登录，返回 qfy_role = user，前端分流至 index.html
+```

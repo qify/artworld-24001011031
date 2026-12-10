@@ -11,6 +11,19 @@ const qfy_app = express();
 
 // 开放全部跨域访问（仅用于课程作业）
 qfy_app.use(cors());
+
+// 云函数环境（Netlify Functions）传入的请求体是 Buffer，先归一化成对象，再交给后续解析
+qfy_app.use((req, res, next) => {
+  if (Buffer.isBuffer(req.body)) {
+    try {
+      req.body = JSON.parse(req.body.toString('utf8'));
+    } catch (qfy_err) {
+      req.body = {};
+    }
+  }
+  next();
+});
+
 qfy_app.use(express.json());
 qfy_app.use(express.urlencoded({ extended: true }));
 
@@ -31,9 +44,15 @@ qfy_app.use('/api/kb', require('./routes/qfy_kb'));
 qfy_app.use('/api/vision', require('./routes/qfy_vision'));
 qfy_app.use('/api/asr', require('./routes/qfy_asr'));
 
-// 端口：本地固定 8031，云托管时使用平台注入的 PORT
+// 端口：本地固定 8031，云托管（Netlify Functions 等）时由平台注入
 const qfy_PORT = process.env.PORT || 8031;
 
-qfy_app.listen(qfy_PORT, '0.0.0.0', () => {
-  console.log(`qfy server running at http://localhost:${qfy_PORT}`);
-});
+// 直接运行（node app.js / npm start）时才监听端口；
+// 被 Netlify Functions 引入时只导出 app，由函数负责请求分发
+if (require.main === module) {
+  qfy_app.listen(qfy_PORT, '0.0.0.0', () => {
+    console.log(`qfy server running at http://localhost:${qfy_PORT}`);
+  });
+}
+
+module.exports = qfy_app;
