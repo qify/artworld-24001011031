@@ -110,11 +110,20 @@ async function qfy_renderWaterfall() {
       + '<div class="qfy_work_foot">'
       + '<span class="qfy_work_avatar"></span>'
       + '<span class="qfy_work_author"></span>'
-      + '<span class="qfy_work_like"></span>'
+      + '<span class="qfy_work_like">' + qfy_iconHeart + '<em class="qfy_work_count"></em></span>'
       + '</div>';
     qfy_info.querySelector('.qfy_work_title').textContent = qfy_item.qfy_title;
     qfy_info.querySelector('.qfy_work_author').textContent = qfy_item.qfy_author || '画世界';
-    qfy_info.querySelector('.qfy_work_like').textContent = '♡ ' + (qfy_item.qfy_likes || 0);
+
+    // 发现页爱心：点击收藏变红，与首页/详情页共用同一份收藏数据
+    const qfy_like = qfy_info.querySelector('.qfy_work_like');
+    qfy_like.querySelector('.qfy_work_count').textContent = qfy_item.qfy_likes || 0;
+    qfy_like.classList.toggle('qfy_work_liked', qfy_favIds().includes(qfy_item.qfy_id));
+    qfy_like.addEventListener('click', (qfy_event) => {
+      qfy_event.stopPropagation();
+      const qfy_added = qfy_toggleFav(qfy_item.qfy_id);
+      qfy_like.classList.toggle('qfy_work_liked', qfy_added);
+    });
 
     qfy_card.appendChild(qfy_cover);
     qfy_card.appendChild(qfy_info);

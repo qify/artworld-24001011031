@@ -1728,8 +1728,31 @@ body {
 }
 
 .qfy_work_like {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   font-size: 12px;
   color: #999;
+  cursor: pointer;
+}
+
+.qfy_work_like svg {
+  width: 14px;
+  height: 14px;
+}
+
+.qfy_work_count {
+  font-style: normal;
+}
+
+/* 收藏后爱心变红（首页 / 详情页 / 发现页共用同一份收藏数据） */
+.qfy_work_liked {
+  color: #ff4d6a;
+}
+
+.qfy_work_liked svg path {
+  fill: #ff4d6a;
+  stroke: #ff4d6a;
 }
 
 /* ===== 欢迎页 ===== */
