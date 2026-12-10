@@ -4761,3 +4761,86 @@ body.qfy_ai_page .qfy_cs_input_row {
   background: #222;
   transform: rotate(45deg);
 }
+/* ===================== 2026-12-10 设置页（按参考图） ===================== */
+.qfy_set_page {
+  background: #f5f6f7;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.qfy_set_head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 14px;
+  background: #fff;
+}
+
+.qfy_set_back {
+  width: 24px;
+  font-size: 26px;
+  line-height: 1;
+  color: #222;
+}
+
+.qfy_set_title {
+  flex: 1;
+  text-align: center;
+  font-size: 17px;
+  font-weight: bold;
+  color: #222;
+}
+
+.qfy_set_side {
+  width: 24px;
+}
+
+.qfy_set_group {
+  background: #fff;
+}
+
+.qfy_set_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 16px;
+  font-size: 15px;
+  color: #333;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.qfy_set_row:last-child {
+  border-bottom: none;
+}
+
+.qfy_set_extra {
+  font-size: 13px;
+  color: #a8a8a8;
+}
+
+.qfy_set_arrow {
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid #c4c4c4;
+  border-right: 1.5px solid #c4c4c4;
+  transform: rotate(45deg);
+}
+
+.qfy_set_gap {
+  height: 10px;
+}
+
+.qfy_set_logout {
+  display: block;
+  width: 100%;
+  padding: 16px 0;
+  background: #fff;
+  border: none;
+  font-size: 15px;
+  color: #7a7a7a;
+  font-family: inherit;
+  cursor: pointer;
+}

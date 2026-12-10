@@ -1,7 +1,7 @@
 /*
 姓名：齐方圆 | 学号：24001011031 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 说明：「我的」页登录态渲染。未登录：头像无图、用户名显示“去登录”、四项统计为 0、徽标隐藏；
-     登录后：显示头像与徽标、用户名与统计恢复设计值，并出现“退出登录”。
+     登录后：显示头像与徽标、用户名与统计恢复设计值。退出登录已移至设置页（art-settings.html）。
 */
 
 (function qfy_renderLoginState() {
@@ -21,17 +21,6 @@
   const qfy_statFans = document.getElementById('qfy_stat_fans');
   const qfy_statWorks = document.getElementById('qfy_stat_works');
   const qfy_statAlbums = document.getElementById('qfy_stat_albums');
-  const qfy_rowLogout = document.getElementById('qfy_row_logout');
-
-  if (qfy_rowLogout) {
-    qfy_rowLogout.addEventListener('click', function (qfy_event) {
-      qfy_event.preventDefault();
-      localStorage.removeItem('qfy_token');
-      localStorage.removeItem('qfy_user');
-      console.log('已退出登录，本地 token 已清除');
-      window.location.reload();
-    });
-  }
 
   // 未登录：保持游客视图，点击用户名跳登录页
   if (!qfy_token || !qfy_user) {
