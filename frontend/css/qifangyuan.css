@@ -4904,3 +4904,59 @@ body.qfy_ai_page .qfy_cs_input_row {
   font-family: inherit;
   cursor: pointer;
 }
+/* ===================== 2026-12-10 详情页评论区 ===================== */
+.qfy_dt_comments {
+  padding: 2px 0 8px;
+}
+
+.qfy_dt_cmt {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f4f4f4;
+}
+
+.qfy_dt_cmt:last-child {
+  border-bottom: none;
+}
+
+.qfy_dt_cmt_avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #cfe0f5, #e7d9f2);
+}
+
+.qfy_dt_cmt_main {
+  flex: 1;
+  min-width: 0;
+}
+
+.qfy_dt_cmt_name {
+  font-size: 13px;
+  color: #8a8a8a;
+}
+
+.qfy_dt_cmt_text {
+  font-size: 14px;
+  color: #222;
+  line-height: 1.6;
+  margin: 2px 0 4px;
+  word-break: break-word;
+}
+
+.qfy_dt_cmt_time {
+  font-size: 11px;
+  color: #b3b3b3;
+}
+
+.qfy_dt_input {
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+.qfy_dt_input:focus {
+  background: #eceef1;
+}

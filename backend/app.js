@@ -24,6 +24,7 @@ qfy_app.use('/api/db', require('./routes/qfy_db'));
 qfy_app.use('/api/user', require('./routes/qfy_user'));
 qfy_app.use('/api/news', require('./routes/qfy_news'));
 qfy_app.use('/api/gallery', require('./routes/qfy_gallery'));
+qfy_app.use('/api/comment', require('./routes/qfy_comment'));
 qfy_app.use('/api/admin', require('./routes/qfy_admin'));
 qfy_app.use('/api/ai', require('./routes/qfy_ai'));
 qfy_app.use('/api/service', require('./routes/qfy_service'));

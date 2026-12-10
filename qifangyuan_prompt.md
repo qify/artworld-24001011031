@@ -1153,3 +1153,20 @@ https://github.com/qify/artworld-24001011031 这个是对的，删除分支吧�
 3. 卡片爱心尺寸 14px，收藏后描边与填充均为 #ff4d6a。
 4. 浏览器实测：点击后爱心变红、URL 仍停留在 art-feed.html，未误跳转。
 
+---
+
+**时间：** 2026-12-10 14:03:00
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+评论这个模块需要做吗 →（选择）B
+
+**执行内容：**
+1. 新建作品评论表 `qfy_comment`（qfy_id / qfy_gallery_id / qfy_user_id / qfy_content / qfy_created_at），插入 8 条真实业务评论，关联 21~25 号作品与 2~8 号用户。
+2. 新增模型 `qfy_commentModel.js`（按作品查评论、新增评论）、控制器 `qfy_commentController.js`、路由 `qfy_comment.js`，并在 `app.js` 挂载 `/api/comment`。
+3. 新增 2 个接口：`GET /api/comment?gallery_id=` 评论列表；`POST /api/comment` 发表评论（走 `qfy_auth`，未登录返回 401，内容 1~200 字，空内容与超长分别返回 5003/5004）。
+4. 详情页把「暂无评论」静态空态改为真实评论区：逐条渲染头像、昵称、内容、时间；无评论时仍显示原来的插画空态。
+5. 详情页底部「发表评论…」由占位文字改为真实输入框，回车发表；未登录时提示并跳登录页，发表成功后清空输入并刷新列表。
+6. 浏览器实测：qingwu 登录后发表评论成功，列表顶部出现新评论且作者为「青梧」；接口未登录调用返回 401。
+7. 文档同步：`qfy_database.md` 追加建表与 8 条数据 SQL，`qfy_interface.md` 追加 2 个接口说明（接口总数 35 → 37，数据表 7 → 8）。
+

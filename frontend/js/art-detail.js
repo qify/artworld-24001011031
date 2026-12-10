@@ -47,12 +47,7 @@ function qfy_renderDetail(qfy_data) {
     + '<span class="qfy_dt_tag"></span>'
     + '<p class="qfy_dt_date"></p>'
     + '<div class="qfy_dt_split"></div>'
-    + '<div class="qfy_dt_empty">'
-    + '<svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'
-    + '<rect x="7" y="8" width="50" height="30" rx="4"/>'
-    + '<path d="M17 31l9-10 6 6 5-5 9 9"/>'
-    + '<circle cx="22" cy="17" r="2.4"/></svg>'
-    + '<span>暂无评论</span></div>'
+    + '<div class="qfy_dt_comments" id="qfy_dt_comments"><p class="qfy_empty">评论加载中…</p></div>'
     + '<div class="qfy_dt_relwrap"><h3 class="qfy_dt_sec">同分类推荐</h3>'
     + '<div class="qfy_dt_related" id="qfy_detail_related"></div></div>'
     + '<p class="qfy_detail_tip">数据来源：GET /api/gallery/detail?id=' + qfy_item.qfy_id + '</p>'
@@ -84,6 +79,14 @@ function qfy_renderDetail(qfy_data) {
     else window.location.href = 'index.html';
   });
 
+  // 底部评论输入框：回车发表
+  const qfy_input = document.getElementById('qfy_dt_input');
+  qfy_input.addEventListener('keydown', (qfy_event) => {
+    if (qfy_event.key === 'Enter') qfy_sendComment();
+  });
+
+  qfy_loadComments();
+
   const qfy_relatedWrap = document.getElementById('qfy_detail_related');
   if (!qfy_related.length) {
     qfy_relatedWrap.innerHTML = '<p class="qfy_empty">暂无同分类推荐</p>';
@@ -97,6 +100,85 @@ function qfy_renderDetail(qfy_data) {
       qfy_link.querySelector('.qfy_dt_rel_name').textContent = qfy_rel.qfy_title;
       qfy_relatedWrap.appendChild(qfy_link);
     });
+  }
+}
+
+// 评论空态（无评论时展示，与参考图一致）
+const qfy_emptyCommentHTML =
+  '<div class="qfy_dt_empty">'
+  + '<svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'
+  + '<rect x="7" y="8" width="50" height="30" rx="4"/>'
+  + '<path d="M17 31l9-10 6 6 5-5 9 9"/>'
+  + '<circle cx="22" cy="17" r="2.4"/></svg>'
+  + '<span>暂无评论</span></div>';
+
+// 加载并渲染评论列表（GET /api/comment?gallery_id=）
+async function qfy_loadComments() {
+  const qfy_wrap = document.getElementById('qfy_dt_comments');
+  if (!qfy_wrap) return;
+  try {
+    const qfy_resp = await fetch('/api/comment?gallery_id=' + qfy_id);
+    const qfy_data = await qfy_resp.json();
+    console.log('评论列表接口返回：', qfy_data);
+    if (qfy_data.code !== 0) throw new Error(qfy_data.msg);
+    const qfy_list = (qfy_data.data && qfy_data.data.list) || [];
+    if (!qfy_list.length) {
+      qfy_wrap.innerHTML = qfy_emptyCommentHTML;
+      return;
+    }
+    qfy_wrap.innerHTML = '';
+    qfy_list.forEach((qfy_cmt) => {
+      const qfy_item = document.createElement('div');
+      qfy_item.className = 'qfy_dt_cmt';
+      qfy_item.innerHTML =
+        '<span class="qfy_dt_cmt_avatar"></span>'
+        + '<div class="qfy_dt_cmt_main">'
+        + '<p class="qfy_dt_cmt_name"></p>'
+        + '<p class="qfy_dt_cmt_text"></p>'
+        + '<span class="qfy_dt_cmt_time"></span>'
+        + '</div>';
+      qfy_item.querySelector('.qfy_dt_cmt_name').textContent =
+        qfy_cmt.qfy_nickname || qfy_cmt.qfy_username || '画友';
+      qfy_item.querySelector('.qfy_dt_cmt_text').textContent = qfy_cmt.qfy_content;
+      qfy_item.querySelector('.qfy_dt_cmt_time').textContent = qfy_cmt.qfy_created_at;
+      qfy_wrap.appendChild(qfy_item);
+    });
+  } catch (qfy_err) {
+    console.error('加载评论失败：', qfy_err.message);
+    qfy_wrap.innerHTML = '<p class="qfy_empty">评论加载失败：' + qfy_err.message + '</p>';
+  }
+}
+
+// 发表评论（需登录，未登录跳登录页）
+async function qfy_sendComment() {
+  const qfy_input = document.getElementById('qfy_dt_input');
+  const qfy_text = qfy_input.value.trim();
+  if (!qfy_text) return;
+  const qfy_token = localStorage.getItem('qfy_token');
+  if (!qfy_token) {
+    alert('评论前请先登录');
+    window.location.href = 'login.html';
+    return;
+  }
+  try {
+    const qfy_resp = await fetch('/api/comment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + qfy_token },
+      body: JSON.stringify({ gallery_id: qfy_id, content: qfy_text })
+    });
+    const qfy_data = await qfy_resp.json();
+    console.log('发表评论接口返回：', qfy_data);
+    if (qfy_resp.status === 401 || qfy_data.code === 401) {
+      alert('登录已过期，请重新登录后再评论');
+      window.location.href = 'login.html';
+      return;
+    }
+    if (qfy_data.code !== 0) throw new Error(qfy_data.msg);
+    qfy_input.value = '';
+    qfy_loadComments();
+  } catch (qfy_err) {
+    console.error('发表评论失败：', qfy_err.message);
+    alert('发表失败：' + qfy_err.message);
   }
 }
 

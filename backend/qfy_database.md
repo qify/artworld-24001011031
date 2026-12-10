@@ -445,3 +445,36 @@ WHERE qfy_username = 'xingyu';
 -- 1 | qfy   | 管理员 | admin@artworld.cn  | admin
 -- 2 | qingwu| 青梧   | qingwu@artworld.cn | user
 ```
+
+---
+
+**时间：** 2026-12-10 14:03:00
+
+**操作：** 新增作品评论表 `qfy_comment`，并插入 8 条业务测试数据（与 qfy_gallery 的 21~25 号作品关联）。
+
+```sql
+-- 作品评论表
+CREATE TABLE IF NOT EXISTS qfy_comment (
+  qfy_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '评论ID',
+  qfy_gallery_id INT UNSIGNED NOT NULL COMMENT '作品ID',
+  qfy_user_id INT UNSIGNED NOT NULL COMMENT '评论用户ID',
+  qfy_content VARCHAR(500) NOT NULL COMMENT '评论内容',
+  qfy_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '评论时间',
+  PRIMARY KEY (qfy_id),
+  KEY qfy_idx_gallery (qfy_gallery_id),
+  KEY qfy_idx_user (qfy_user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='作品评论表';
+
+-- 8 条测试数据（评论人取自 qfy_user 的 2~8 号用户）
+INSERT INTO qfy_comment (qfy_gallery_id, qfy_user_id, qfy_content, qfy_created_at) VALUES
+(21, 2, '银蓝的高光处理太干净了，头发层次一看就是练过的。', DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(21, 3, '构图很稳，冷暖对比拿捏得刚好。', DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(21, 4, '请问笔刷是自制的吗？边缘过渡很自然。', DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(22, 5, '这张的配色我要存下来当参考。', DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(22, 6, '光影关系讲得很清楚，学到不少。', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(23, 7, '线稿干净利落，很适合做教程示范。', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(24, 8, '背景虚化的程度刚好，主体很突出。', DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(25, 2, '收藏了，慢慢临摹。', DATE_SUB(NOW(), INTERVAL 10 HOUR));
+
+-- 执行结果：qfy_comment 共 8 条数据，数据库表现有 8 张表
+```

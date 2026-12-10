@@ -615,3 +615,86 @@
 清理后保留的接口：健康检查 1 个、数据库连接演示 1 个、用户 3 个、资讯 1 个、作品 3 个（列表/详情/搜索）、后台管理 13 个、AI 能力 13 个，共 35 个。
 
 删除接口后实测：上述 5 个地址均返回 404；`/api/gallery`、`/api/gallery/detail?id=21`、`/api/gallery/search?kw=银`、`/api/news` 均返回 200；未登录访问 `/api/admin/works` 仍返回 401。
+
+---
+
+## 2026-12-10 新增：作品评论接口（2 个）
+
+> 说明：详情页原有「暂无评论」空态改为真实评论区，底部输入框可发表评论；发表需登录，未登录返回 401。
+
+### 1. 查询某作品的评论列表
+
+| 项目 | 内容 |
+|---|---|
+| 接口路径 | `/api/comment` |
+| HTTP 方法 | GET |
+| 请求参数 | `gallery_id`（必填，作品 id） |
+
+**请求示例：** `GET /api/comment?gallery_id=21`
+
+**响应示例：**
+
+```json
+{
+  "code": 0,
+  "msg": "查询成功",
+  "data": {
+    "total": 3,
+    "list": [
+      {
+        "qfy_id": 10,
+        "qfy_gallery_id": 21,
+        "qfy_user_id": 4,
+        "qfy_content": "请问笔刷是自制的吗？边缘过渡很自然。",
+        "qfy_created_at": "2026-12-06 13:56",
+        "qfy_nickname": "山与海",
+        "qfy_username": "shanyuhai"
+      }
+    ]
+  }
+}
+```
+
+### 2. 发表评论（需登录）
+
+| 项目 | 内容 |
+|---|---|
+| 接口路径 | `/api/comment` |
+| HTTP 方法 | POST |
+| 请求头 | `Content-Type: application/json`、`Authorization: Bearer <token>` |
+| 请求参数 | `gallery_id`（作品 id）、`content`（评论内容，1~200 字） |
+
+**请求示例：**
+
+```json
+{ "gallery_id": 21, "content": "银蓝的高光处理太干净了" }
+```
+
+**成功响应：**
+
+```json
+{
+  "code": 0,
+  "msg": "评论成功",
+  "data": {
+    "qfy_id": 11,
+    "qfy_gallery_id": 21,
+    "qfy_content": "银蓝的高光处理太干净了",
+    "qfy_nickname": "青梧"
+  }
+}
+```
+
+**失败响应示例：**
+
+```json
+{ "code": 5003, "msg": "评论内容不能为空", "data": null }
+```
+
+```json
+{ "code": 401, "msg": "未登录或登录已过期", "data": null }
+```
+
+**修改时间：** 2026-12-10 14:03:00
+
+> 接口总数变化：35 → 37（新增评论列表、发表评论各 1 个）。
