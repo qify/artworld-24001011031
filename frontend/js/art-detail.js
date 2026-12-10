@@ -103,13 +103,24 @@ function qfy_renderDetail(qfy_data) {
   }
 }
 
-// 评论空态（无评论时展示，与参考图一致）
+// 评论空态（无评论时展示，与参考图一致：小画师在画架前作画 + 暂无评论）
 const qfy_emptyCommentHTML =
   '<div class="qfy_dt_empty">'
-  + '<svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'
-  + '<rect x="7" y="8" width="50" height="30" rx="4"/>'
-  + '<path d="M17 31l9-10 6 6 5-5 9 9"/>'
-  + '<circle cx="22" cy="17" r="2.4"/></svg>'
+  + '<svg class="qfy_dt_empty_img" viewBox="0 0 140 90" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+  + '<rect x="72" y="14" width="46" height="40" rx="2"/>'
+  + '<path d="M74 46c4-7 7-4 9-9 2-4 5-3 6 2 2 6 5 8 10 8"/>'
+  + '<circle cx="84" cy="24" r="2.2"/>'
+  + '<path d="M72 14L62 78"/>'
+  + '<path d="M118 14l10 64"/>'
+  + '<path d="M95 54v24"/>'
+  + '<path d="M20 78c-4-10-5-20-1-28 3-6 8-9 14-9 9 0 14 5 15 13 1 8-1 16-4 24z"/>'
+  + '<path d="M27 46l-3-13 9 9"/>'
+  + '<path d="M41 43l4-12 5 11"/>'
+  + '<circle cx="35" cy="57" r="1.8" fill="currentColor" stroke="none"/>'
+  + '<path d="M48 64c6-2 11-6 14-11"/>'
+  + '<path d="M61 52l10-13"/>'
+  + '<path d="M70 40l4-5 2.5 3.5-4 4z" fill="currentColor" stroke="none"/>'
+  + '</svg>'
   + '<span>暂无评论</span></div>';
 
 // 加载并渲染评论列表（GET /api/comment?gallery_id=）
