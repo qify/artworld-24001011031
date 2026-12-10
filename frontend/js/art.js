@@ -5,19 +5,19 @@
 const qfy_state = { list: [], category: '全部' };
 
 // 动态卡片底部三个线性图标：礼物 / 评论 / 点赞（内联 SVG，无外部依赖）
-const qfy_iconGift = '<svg class="qfy_post_ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
-  + '<rect x="3.8" y="9.4" width="16.4" height="10.6" rx="1"/>'
-  + '<path d="M2.6 9.4h18.8"/>'
-  + '<path d="M12 9.4v10.6"/>'
-  + '<path d="M12 9.4C10.4 9.4 8.6 9 8.6 7.3c0-1.1.9-1.9 2-1.9 1.6 0 2.4 1.6 1.4 4z"/>'
-  + '<path d="M12 9.4c1.6 0 3.4-.4 3.4-2.1 0-1.1-.9-1.9-2-1.9-1.6 0-2.4 1.6-1.4 4z"/>'
+const qfy_iconGift = '<svg class="qfy_post_ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+  + '<rect x="5" y="9.2" width="14" height="10.8" rx="1.6"/>'
+  + '<path d="M6.2 9.2a2.9 2.9 0 0 1 5.8 0"/>'
+  + '<path d="M12 9.2a2.9 2.9 0 0 1 5.8 0"/>'
+  + '<path d="M12 9.2v6"/>'
   + '</svg>';
-const qfy_iconComment = '<svg class="qfy_post_ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
-  + '<path d="M5.8 4.8h12.4a2.4 2.4 0 0 1 2.4 2.4v6.4a2.4 2.4 0 0 1-2.4 2.4H9.6L5.4 19.4v-3.4H5.8a2.4 2.4 0 0 1-2.4-2.4V7.2a2.4 2.4 0 0 1 2.4-2.4z"/>'
-  + '<path d="M8 8.6h8"/><path d="M8 11.2h8"/><path d="M8 13.8h5"/>'
+const qfy_iconComment = '<svg class="qfy_post_ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+  + '<path d="M6.6 5.4h10.8a1.9 1.9 0 0 1 1.9 1.9v7.4a1.9 1.9 0 0 1-1.9 1.9h-9L4.7 19.4V7.3a1.9 1.9 0 0 1 1.9-1.9z"/>'
+  + '<path d="M8.2 9.6h7.4"/>'
+  + '<path d="M8.2 12.6h5"/>'
   + '</svg>';
-const qfy_iconHeart = '<svg class="qfy_post_ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
-  + '<path d="M12 20.2S3.6 15.4 3.6 9.7A4.5 4.5 0 0 1 12 7.1a4.5 4.5 0 0 1 8.4 2.6c0 5.7-8.4 10.5-8.4 10.5z"/>'
+const qfy_iconHeart = '<svg class="qfy_post_ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+  + '<path d="M12 20.1c-1.5-1-7.9-5.5-7.9-10.4a4.4 4.4 0 0 1 7.9-2.4 4.4 4.4 0 0 1 7.9 2.4c0 4.9-6.4 9.4-7.9 10.4z"/>'
   + '</svg>';
 
 // 加载作品数据（来自数据库 qfy_gallery）
