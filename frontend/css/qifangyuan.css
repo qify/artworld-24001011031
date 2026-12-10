@@ -4708,30 +4708,45 @@ body.qfy_ai_page .qfy_cs_input_row {
   max-width: 480px;
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 9px 16px;
+  gap: 0;
+  padding: 11px 18px;
   background: #fff;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid #f4f4f4;
   z-index: 12;
 }
 
+/* 评论输入：定宽小胶囊，不再撑满整行 */
 .qfy_dt_input {
-  flex: 1;
+  flex: 0 0 148px;
+  width: 148px;
   height: 32px;
   border-radius: 16px;
   background: #f2f3f5;
-  color: #9a9a9a;
-  font-size: 13px;
+  color: #a9aeb6;
+  font-size: 12px;
   display: flex;
   align-items: center;
   padding: 0 14px;
 }
 
+.qfy_dt_input::placeholder {
+  color: #a9aeb6;
+}
+
+/* 右侧三个操作项：均分剩余宽度，靠右排布 */
+.qfy_dt_acts {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 16px;
+}
+
 .qfy_dt_act {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 13px;
+  gap: 4px;
+  font-size: 12px;
   color: #5f5f5f;
   background: none;
   border: none;
@@ -4740,12 +4755,13 @@ body.qfy_ai_page .qfy_cs_input_row {
 }
 
 .qfy_dt_act svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 .qfy_dt_count {
   font-style: normal;
+  font-size: 12px;
 }
 
 .qfy_dt_act.qfy_dt_faved {
