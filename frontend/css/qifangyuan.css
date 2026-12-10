@@ -1449,7 +1449,7 @@ body {
 .qfy_top_tabs {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 30px;
   padding: 13px 14px;
   position: sticky;
   top: 0;
@@ -1465,28 +1465,28 @@ body {
 }
 
 .qfy_top_search {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
   border-radius: 50%;
-  border: 2px solid #333;
+  border: 2px solid #4a4a4a;
   position: relative;
 }
 
 .qfy_top_search::after {
   content: "";
   position: absolute;
-  width: 8px;
+  width: 9px;
   height: 2px;
-  background: #333;
+  background: #4a4a4a;
   transform: rotate(45deg);
-  right: -5px;
+  right: -6px;
   bottom: -1px;
 }
 
 .qfy_top_tab {
   position: relative;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 20px;
   color: #6b6b6b;
   padding: 0 0 9px;
@@ -1502,17 +1502,16 @@ body {
   font-weight: bold;
 }
 
-/* 选中项下方短线（与参考图一致） */
+/* 选中项下方短线：与文字同宽 */
 .qfy_top_tab.qfy_active::after {
   content: "";
   position: absolute;
-  left: 50%;
+  left: 0;
+  right: 0;
   bottom: 2px;
-  width: 26px;
   height: 3px;
   border-radius: 2px;
   background: #2f9bff;
-  transform: translateX(-50%);
 }
 
 /* ===== 首部轮播：一行广告 + 一行分类，共三屏 ===== */
@@ -2032,13 +2031,22 @@ body {
 }
 
 .qfy_all_link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   font-size: 16px;
+  color: #333;
+}
+
+.qfy_all_arrow {
+  width: 9px;
+  height: 16px;
   color: #333;
 }
 
 .qfy_ch_logo {
   width: 30px;
-  height: 25px;
+  height: 30px;
   flex-shrink: 0;
 }
 
@@ -2256,8 +2264,10 @@ body {
 }
 
 .qfy_pro_arrow {
-  color: #ccc;
-  font-size: 20px;
+  width: 11px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #333;
 }
 
 .qfy_pro_stats {
