@@ -8,7 +8,6 @@ const cors = require('cors');
 const path = require('path');
 
 const qfy_app = express();
-const qfy_PORT = 8031;
 
 // 开放全部跨域访问（仅用于课程作业）
 qfy_app.use(cors());
@@ -32,6 +31,9 @@ qfy_app.use('/api/kb', require('./routes/qfy_kb'));
 qfy_app.use('/api/vision', require('./routes/qfy_vision'));
 qfy_app.use('/api/asr', require('./routes/qfy_asr'));
 
-qfy_app.listen(qfy_PORT, () => {
+// 端口：本地固定 8031，云托管时使用平台注入的 PORT
+const qfy_PORT = process.env.PORT || 8031;
+
+qfy_app.listen(qfy_PORT, '0.0.0.0', () => {
   console.log(`qfy server running at http://localhost:${qfy_PORT}`);
 });
