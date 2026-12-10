@@ -57,6 +57,9 @@ async function qfy_renderWaterfall() {
     ? qfy_state.list
     : qfy_state.list.filter((qfy_item) => qfy_item.qfy_category === qfy_state.category);
 
+  const qfy_hint = document.getElementById('qfy_art_hint');
+  if (qfy_hint) qfy_hint.textContent = qfy_list.length ? '' : '「' + qfy_state.category + '」分类暂无作品';
+
   const qfy_cols = [document.createElement('div'), document.createElement('div')];
   qfy_cols.forEach((qfy_col) => {
     qfy_col.className = 'qfy_waterfall_col';
