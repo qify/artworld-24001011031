@@ -20,6 +20,28 @@ const qfy_iconHeart = '<svg class="qfy_post_ico" viewBox="0 0 24 24" fill="none"
   + '<path d="M12 20.1c-1.5-1-7.9-5.5-7.9-10.4a4.4 4.4 0 0 1 7.9-2.4 4.4 4.4 0 0 1 7.9 2.4c0 4.9-6.4 9.4-7.9 10.4z"/>'
   + '</svg>';
 
+// 收藏记录：与详情页共用同一个 localStorage 键，首页点心形即可收藏/取消
+const qfy_favKey = 'qfy_fav_ids';
+
+function qfy_favIds() {
+  try {
+    const qfy_list = JSON.parse(localStorage.getItem(qfy_favKey) || '[]');
+    return Array.isArray(qfy_list) ? qfy_list : [];
+  } catch (qfy_err) {
+    return [];
+  }
+}
+
+function qfy_toggleFav(qfy_workId) {
+  let qfy_list = qfy_favIds();
+  const qfy_added = !qfy_list.includes(qfy_workId);
+  if (qfy_added) qfy_list.push(qfy_workId);
+  else qfy_list = qfy_list.filter((qfy_item) => qfy_item !== qfy_workId);
+  localStorage.setItem(qfy_favKey, JSON.stringify(qfy_list));
+  console.log('收藏列表已更新：', qfy_list);
+  return qfy_added;
+}
+
 // 加载作品数据（来自数据库 qfy_gallery）
 async function qfy_loadGallery() {
   try {
@@ -156,7 +178,11 @@ function qfy_renderFeed() {
     qfy_img.loading = 'lazy';
     const qfy_like = qfy_post.querySelector('.qfy_post_like');
     qfy_like.querySelector('.qfy_post_count').textContent = qfy_item.qfy_likes || 0;
-    if (qfy_i === 2) qfy_like.classList.add('qfy_post_liked');
+    qfy_like.classList.toggle('qfy_post_liked', qfy_favIds().includes(qfy_item.qfy_id));
+    qfy_like.addEventListener('click', () => {
+      const qfy_added = qfy_toggleFav(qfy_item.qfy_id);
+      qfy_like.classList.toggle('qfy_post_liked', qfy_added);
+    });
 
     qfy_wrap.appendChild(qfy_post);
 

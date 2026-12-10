@@ -426,3 +426,22 @@ UPDATE qfy_gallery SET qfy_image_url='images/art/1.jpg' WHERE qfy_id=30;
 > 说明：本次同时删除了已裁剪的 `cover1~4.jpg`、`feed1~4.jpg` 素材，发现页轮播第 2、3 屏的广告位改为 CSS 渐变背景。按本文件顺序执行 SQL 时，上面的 UPDATE 会覆盖 2026-11-27 段落中的旧图片路径，最终结果与原机器一致。
 
 > 2026-12-10 补充（无 SQL 变更）：`images/art/1.jpg~9.jpg` 已逐张裁掉手机截图自带的上方状态栏与下方播放器工具栏、系统导航栏，只保留完整插画画面；`qfy_gallery.qfy_image_url` 路径不变，重建数据库后把 `frontend/images/art/` 目录一并复制即可。
+
+---
+
+**时间：** 2026-12-10 13:47:20
+
+**操作：** 用户数据调整，演示普通用户由「xingyu / 星羽」改回「qingwu / 青梧」（与本文档 2026-11-27 段落的建库数据保持一致）。
+
+```sql
+-- 普通用户账号改回 qingwu / 青梧
+UPDATE qfy_user
+SET qfy_username = 'qingwu',
+    qfy_nickname = '青梧',
+    qfy_email    = 'qingwu@artworld.cn'
+WHERE qfy_username = 'xingyu';
+
+-- 执行结果：受影响 1 行，qfy_user 仍为 8 条数据
+-- 1 | qfy   | 管理员 | admin@artworld.cn  | admin
+-- 2 | qingwu| 青梧   | qingwu@artworld.cn | user
+```

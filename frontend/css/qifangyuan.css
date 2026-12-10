@@ -1922,6 +1922,16 @@ body {
   color: #ff4d6a;
 }
 
+/* 收藏后爱心填充为红色（与详情页一致） */
+.qfy_post_liked svg path {
+  fill: #ff4d6a;
+  stroke: #ff4d6a;
+}
+
+.qfy_post_like {
+  cursor: pointer;
+}
+
 /* 取消旧的“点赞靠右”占位规则，改由 space-between 均分三组 */
 .qfy_post_foot .qfy_post_like {
   margin-left: 0;
