@@ -42,7 +42,9 @@ qfy_loginForm.addEventListener('submit', async (qfy_event) => {
     localStorage.setItem('qfy_token', qfy_data.data.token);
     localStorage.setItem('qfy_user', JSON.stringify(qfy_data.data.user));
 
-    window.location.href = 'admin.html';
+    // 按角色分流：管理员进后台管理，普通用户进前台首页
+    const qfy_role = (qfy_data.data.user && qfy_data.data.user.qfy_role) || 'user';
+    window.location.href = qfy_role === 'admin' ? 'admin.html' : 'index.html';
   } catch (qfy_err) {
     console.error('登录失败：', qfy_err.message);
     qfy_loginError.textContent = qfy_err.message;

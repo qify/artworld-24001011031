@@ -87,6 +87,11 @@ async function qfy_api(qfy_url, qfy_options) {
     location.replace('login.html');
     throw new Error('登录已过期');
   }
+  if (qfy_resp.status === 403) {
+    alert('当前账号不是管理员，无法访问后台');
+    location.replace('index.html');
+    throw new Error('无权限访问后台');
+  }
   const qfy_data = await qfy_resp.json();
   console.log('后台接口返回：', qfy_url, qfy_data);
   return qfy_data;

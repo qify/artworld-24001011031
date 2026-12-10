@@ -31,7 +31,14 @@ async function qfy_auth(req, res, next) {
   }
 }
 
-// 后台接口鉴权：与登录鉴权一致，未登录返回 401
-const qfy_adminAuth = qfy_auth;
+// 后台接口鉴权：先校验登录（未登录 401），再校验角色（非管理员 403）
+async function qfy_adminAuth(req, res, next) {
+  qfy_auth(req, res, () => {
+    if (!req.qfy_user || req.qfy_user.qfy_role !== 'admin') {
+      return res.status(403).json({ code: 403, msg: '无权限：该接口仅管理员可访问', data: null });
+    }
+    next();
+  });
+}
 
 module.exports = { qfy_auth, qfy_adminAuth };
