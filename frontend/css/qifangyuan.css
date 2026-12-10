@@ -1449,8 +1449,8 @@ body {
 .qfy_top_tabs {
   display: flex;
   align-items: center;
-  gap: 22px;
-  padding: 12px 14px;
+  gap: 24px;
+  padding: 13px 14px;
   position: sticky;
   top: 0;
   background: #fff;
@@ -1487,9 +1487,9 @@ body {
 .qfy_top_tab {
   position: relative;
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 20px;
   color: #6b6b6b;
-  padding: 2px 0 7px;
+  padding: 0 0 9px;
   white-space: nowrap;
   cursor: pointer;
   background: none;
@@ -1507,7 +1507,7 @@ body {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 0;
+  bottom: 2px;
   width: 18px;
   height: 3px;
   border-radius: 2px;
@@ -1534,11 +1534,18 @@ body {
   padding-bottom: 4px;
 }
 
+/* 六点指示器：浮在大轮播图底部中央，圆形大小固定不变 */
 .qfy_carousel_dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 6px;
-  padding: 2px 0 8px;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .qfy_dot {
@@ -1547,15 +1554,14 @@ body {
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: #d8dbe0;
+  background: rgba(255, 255, 255, 0.6);
   cursor: pointer;
-  transition: background 0.25s ease, width 0.25s ease;
+  pointer-events: auto;
+  transition: background 0.25s ease;
 }
 
 .qfy_dot.qfy_active {
-  width: 14px;
-  border-radius: 3px;
-  background: #2f9bff;
+  background: rgba(0, 0, 0, 0.5);
 }
 
 /* ===== 广告 Banner ===== */
