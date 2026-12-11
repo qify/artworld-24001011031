@@ -1443,3 +1443,23 @@ LLM每张图片上的标题留一个就行
 
 ---
 
+**时间：** 2026-12-11 15:20:00
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+就这个吧，你刚才改哪了？我看图片还没改呢。我想要的是这5个接口分别测试接口的截图。添加这些
+
+**执行内容：**
+1. 说明上一轮只改了文字：需求对照表接口数 37→38，2.2.4 补写 5 组关键接口的实测结果，并未新增图片。
+2. 用 Edge 无头浏览器 + CDP（`--remote-debugging-port`）自动打开 `/api-docs-full`，调用 `ui.preauthorizeApiKey` 注入 token，依次展开接口、点 Try it out、点 Execute，再按元素位置裁剪截图，得到 5 张真实调用截图：
+   - ① POST /api/user/login（管理员登录，200，含 token 与角色）
+   - ② GET /api/gallery?page=1&size=10（作品列表，200）
+   - ③ GET /api/gallery/detail?id=21（作品详情，200，返回《银蓝誓约》）
+   - ④ GET /api/admin/stat/overview（管理员 token，200，四项统计）
+   - ⑤ GET /api/admin/works（普通用户 token，403）
+3. 五张图按「加粗小标题 + 截图（宽 13cm）」依次插入报告 2.2.4，每张都包含 Request body、Curl、Request URL、Server response 状态码、Response body 与响应头。
+4. 报告 28 页，PDF 3.29 MB。
+5. 截图用的临时依赖 `ws` 已卸载，仓库只保留 `swagger-ui-express`。
+
+---
+
