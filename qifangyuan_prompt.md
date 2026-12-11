@@ -1399,3 +1399,19 @@ LLM每张图片上的标题留一个就行
 
 ---
 
+**时间：** 2026-12-11 14:05:00
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+接口测试截图用Swagger
+
+**执行内容：**
+1. 新增 `backend/qfy_swagger.js`：手写 OpenAPI 3.0.3 文档，覆盖系统、用户、作品、资讯、评论、后台管理、AI 共 7 组约 30 个路径（后台三实体 CRUD 由函数批量生成）。
+2. `backend/app.js` 挂载三个入口：`/api-docs`（列表模式）、`/api-docs-full`（默认展开参数与响应）、`/api-docs.json`（原始定义）。
+3. 依赖：`npm i swagger-ui-express`（国内镜像，首次安装遇 SSL 错误，降低并发 `--maxsockets 1` 后成功）。
+4. 用无头 Edge 截取两张 Swagger 界面图，替换报告中 2.2.4「接口测试截图」：第一张为文档首页分组列表，第二张为详细模式中 `/api/health` 展开后的 Parameters / Execute / Responses / Example Value。
+5. 2.2.4 说明文字改写为「基于 OpenAPI 3.0，用 swagger-ui-express 挂载，可在页面点击 Execute 在线测试」，并保留 401 / 403 / 200 的权限说明；报告 23 页，PDF 2.54 MB。
+6. `backend/qfy_interface.md` 追加「接口文档改用 Swagger UI」章节。
+
+---
+
