@@ -30,6 +30,19 @@ qfy_app.use(express.urlencoded({ extended: true }));
 // 托管前端静态资源目录
 qfy_app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
+// 接口文档：Swagger UI（/api-docs），并暴露原始 OpenAPI JSON（/api-docs.json）
+const qfy_swagger = require('./qfy_swagger');
+qfy_app.get('/api-docs.json', (req, res) => res.json(qfy_swagger.qfy_doc));
+qfy_app.use('/api-docs', qfy_swagger.qfy_ui.serve, qfy_swagger.qfy_ui.setup(qfy_swagger.qfy_doc, {
+  customSiteTitle: '画世界 · 接口文档',
+  swaggerOptions: { docExpansion: 'list', defaultModelsExpandDepth: 0, tryItOutEnabled: true }
+}));
+// 详细模式：默认展开全部接口的参数与响应，便于截图留证
+qfy_app.use('/api-docs-full', qfy_swagger.qfy_ui.serve, qfy_swagger.qfy_ui.setup(qfy_swagger.qfy_doc, {
+  customSiteTitle: '画世界 · 接口文档（详细）',
+  swaggerOptions: { docExpansion: 'full', defaultModelsExpandDepth: 0, tryItOutEnabled: true }
+}));
+
 // 接口路由：统一 /api 前缀
 qfy_app.use('/api', require('./routes/qfy_health'));
 qfy_app.use('/api/db', require('./routes/qfy_db'));
