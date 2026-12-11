@@ -21,6 +21,7 @@
   const qfy_statFans = document.getElementById('qfy_stat_fans');
   const qfy_statWorks = document.getElementById('qfy_stat_works');
   const qfy_statAlbums = document.getElementById('qfy_stat_albums');
+  const qfy_rowAdmin = document.getElementById('qfy_row_admin');
 
   // 未登录：保持游客视图，点击用户名跳登录页
   if (!qfy_token || !qfy_user) {
@@ -46,7 +47,8 @@
   if (qfy_statWorks) qfy_statWorks.textContent = '3';
   if (qfy_statAlbums) qfy_statAlbums.textContent = '0';
 
-  if (qfy_rowLogout) qfy_rowLogout.hidden = false;
+  // 管理员登录后可在「我的」页直接进入后台
+  if (qfy_rowAdmin && qfy_user.qfy_role === 'admin') qfy_rowAdmin.hidden = false;
 
   console.log('当前登录用户：', qfy_user);
 })();

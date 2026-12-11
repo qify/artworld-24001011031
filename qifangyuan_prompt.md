@@ -1337,3 +1337,17 @@ xingrui进前台，发布用Netify
 
 ---
 
+**时间：** 2026-12-11 09:30:00
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+以管理员身份访问前台时，从前台访问后台的按钮在哪
+
+**执行内容：**
+1. `frontend/art-profile.html`：在「设置中心」下方新增 `#qfy_row_admin`「后台管理」行（默认 `hidden`，链接 `admin.html`，图标沿用 pro-crown.svg）。
+2. `frontend/js/profile.js`：读取 `qfy_user.qfy_role`，仅管理员显示该行；同时移除还原时残留的未定义变量 `qfy_rowLogout` 引用。
+3. 浏览器实测：qfy 登录后「我的」页出现「后台管理」，点击进入 `admin.html`；xingrui 登录后该行不显示。
+4. 同步文档：报告 2.1.7 说明改为「管理员登录后我的页多出后台管理入口」；`backend/qfy_interface.md` 补充前端配套说明；报告 PDF 重新导出。
+
+---
+
