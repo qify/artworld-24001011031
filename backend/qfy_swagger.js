@@ -204,8 +204,8 @@ const qfy_doc = {
               schema: {
                 type: 'object',
                 properties: {
-                  qfy_gallery_id: { type: 'integer', example: 21 },
-                  qfy_content: { type: 'string', example: '配色很舒服' }
+                  gallery_id: { type: 'integer', example: 21 },
+                  content: { type: 'string', example: '配色很舒服' }
                 }
               }
             }
