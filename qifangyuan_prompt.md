@@ -1521,3 +1521,18 @@ LLM每张图片上的标题留一个就行
 5. 本地用 Netlify 事件模拟自测：health 200、gallery 10 条、登录后 profile 200、篡改 token 401、admin 统计 200。
 
 ---
+
+## 2026-12-14 00:30
+
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+我发布的这个差啥呀 https://visionary-naiad-fcf61f.netlify.app/
+
+**执行内容：**
+1. 线上探测：首页/CSS/图片 200，/api/health 与 /api/gallery 均 502，错误为 `ReferenceError: DOMMatrix is not defined`（pdf-parse 在 Node 20 函数里加载即崩溃）。
+2. 修复 qfy_kbParser.js：pdf-parse 改为按需懒加载，并在加载前注入 DOMMatrix（dommatrix）、ImageData、Path2D 最小实现；同时修正 pdf-parse v2 的调用方式（new PDFParse({data}).getText()），此前 `pdf(buffer)` 在 v2 下不可用。
+3. 本地用 27 页报告 PDF 实测解析成功（7661 字）。
+4. backend 与根 package.json 增加 dommatrix 依赖。
+
+---
