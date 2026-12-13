@@ -1581,3 +1581,18 @@ LLM每张图片上的标题留一个就行
 5. 线上验证：/api/gallery 10 条、/api/news 10 条、/api/comment（作品 21）3 条、/api/gallery/search?kw=风景 1 条、登录 qfy/123456 返回 token 与管理员信息、作品图 200。
 
 ---
+
+## 2026-12-14 02:05
+
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+把我项目里从数据库拿的数据走的完整链路的文件给我弹出来，我的报告有哪些需要改，别改，我让你改你再改，改完后生成一个文件夹，命名24001011031-齐方圆-画世界（内含：项目报告 + 提示词文件 + 规则文件 AGENTS + readme）
+→ 改吧
+
+**执行内容：**
+1. 梳理数据库数据完整链路：页面 HTML → js/art.js 等 fetch → backend/app.js 路由挂载 → routes → controllers → models → config/qfy_db.js → MySQL 表 → images/ 静态图片。
+2. 报告共修改 5 处：2.2.3 补充云端库（SQLPub MySQL 8.4.5 / qfy_artworld）；2.2.4 补充线上 Swagger 地址；2.2.6 补充 Netlify + 云库部署说明与公网地址；技术总结改为 HMAC-SHA256 无状态 token；不足与改进中“部署改线上库”改为已完成。改前已备份到 %TEMP%。
+3. 导出 PDF，新建文件夹 24001011031-齐方圆-画世界，放入报告 docx/pdf、qifangyuan_prompt.md、AGENTS.md、新写的 README.md。
+
+---
