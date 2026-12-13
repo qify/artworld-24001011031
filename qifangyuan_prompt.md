@@ -1551,3 +1551,17 @@ LLM每张图片上的标题留一个就行
 4. 站点未配置任何环境变量，下一步需配置 DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME。
 
 ---
+
+## 2026-12-14 01:12
+
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+完成上面的两个提醒（授权：写入 8 个 AI 密钥；授权 API 绑定仓库）
+
+**执行内容：**
+1. 通过 Netlify API 写入 8 个 AI 环境变量（SILICONFLOW_*、QINIU_*、VISION_MODEL），并重新部署；实测 POST /api/vision 返回识别成功（Qwen3-VL，380 tokens）。
+2. 通过 PATCH /sites 把 qify/artworld-24001011031（main）绑定到站点，build_settings 已生效；但触发构建时因缺 GitHub 授权凭据报 Host key verification failed，需在 Netlify 后台完成一次 GitHub 授权。
+3. 站点当前可部署版本由 netlify-cli 发布，健康检查 200；数据库环境变量仍缺，作品流/登录暂不可用。
+
+---
