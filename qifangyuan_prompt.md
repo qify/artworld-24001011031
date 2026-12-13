@@ -1536,3 +1536,18 @@ LLM每张图片上的标题留一个就行
 4. backend 与根 package.json 增加 dommatrix 依赖。
 
 ---
+
+## 2026-12-14 00:55
+
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+弹一下User settings / （提供 Netlify 个人访问令牌） / 那别管这个了，执行上一个任务
+
+**执行内容：**
+1. 用令牌调用 Netlify API 排查：站点 visionary-naiad-fcf61f 为 drop 部署（未连 Git 仓库），最新一次构建仍是我修复前的代码，故线上仍是 DOMMatrix 502。
+2. 用 netlify-cli 以 --prod 方式重新部署（frontend 静态 + netlify/functions/api 云函数），部署 6b1ecd718dd3e002e91c425c 已上线。
+3. 线上验证：/api/health 200、/api/gallery 200（返回 ECONNREFUSED 127.0.0.1:3306，说明仅缺数据库）、/api/news 200、/api-docs.json 200、Swagger UI 正常、静态资源与图片 200。
+4. 站点未配置任何环境变量，下一步需配置 DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME。
+
+---
