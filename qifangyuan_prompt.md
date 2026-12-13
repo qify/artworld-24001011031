@@ -1565,3 +1565,19 @@ LLM每张图片上的标题留一个就行
 3. 站点当前可部署版本由 netlify-cli 发布，健康检查 200；数据库环境变量仍缺，作品流/登录暂不可用。
 
 ---
+
+## 2026-12-14 01:55
+
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+注册不了 / 到第4步了 / （提供 SQLPub 实例信息） / 不能修改
+
+**执行内容：**
+1. 排查免费云库可用性：freesqldatabase 隐形 reCAPTCHA 无法自动注册；db4free.net 与 filess.io、Aiven 在本网络不可达；最终选用国内 SQLPub 免费 Serverless MySQL。
+2. 首轮用平台账号 446603212 连接报 ER_PLUGIN_IS_NOT_LOADED（mysql_native_password 未加载），改用实例管理员账号 sqlpub 连接成功（MySQL 8.4.5，公网 sl-silent-qinglong-84838116.sqlpub.com:3014，免 SSL）。
+3. 新建库 qfy_artworld（utf8mb4 / utf8mb4_0900_ai_ci），导入 qfy_init.sql：8 张表数据齐全（user 8、gallery 10、news 10、comment 8、chat_session 16、chat_message 32、kb_document 8、kb_chunk 10）。
+4. 通过 Netlify API 写入 DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME，并用 CLI 重新部署。
+5. 线上验证：/api/gallery 10 条、/api/news 10 条、/api/comment（作品 21）3 条、/api/gallery/search?kw=风景 1 条、登录 qfy/123456 返回 token 与管理员信息、作品图 200。
+
+---
