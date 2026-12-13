@@ -1491,3 +1491,33 @@ LLM每张图片上的标题留一个就行
 
 ---
 
+
+## 2026-12-13 23:52
+
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+发布网址是啥（选择：先发一版，数据库为空可接受）
+
+**执行内容：**
+1. 首次部署因 run.sh 未显式指定端口、函数进程监听 8031 导致健康检查超时（PRODUCTION_RELEASE_FAILED）。
+2. 在临时部署包的 run.sh 中改为 PORT=${PORT:-8000} 并 export，重新构建并发布 FunctionWeb 全栈站点，部署成功。
+3. 公网地址：https://37pj607p8t34c5rienc.traesite.cn ；/api/health、/index.html、/api-docs 均 200；/api/gallery、/api/news 因无云数据库返回 3001/2001（符合首版预期）。
+
+---
+
+## 2026-12-13 16:10
+
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：**
+
+我用Netify发布过，但点开之后没有图片（补充要求：项目要实现全栈，要有真实的数据库，和现在的数据库一模一样；要 Netlify 发布网址，任何人点击都能访问完整项目；云数据库由我注册免费库；Netlify 站点由我在后台连仓库）
+
+**执行内容：**
+1. 定位「没有图片」原因：首页/发现页作品图为接口驱动（fetch('/api/gallery')），Netlify 只托管静态文件、无后端与数据库，列表为空故无图；数据库里的图片外链实测 200 正常。
+2. 改造 token 为 HMAC 无状态签名（backend/utils/qfy_token.js），解决云函数多实例下内存会话失效问题。
+3. 重写 netlify/functions/api.js 适配层，去掉 /.netlify/functions/api 前缀还原真实路径，复用全部 38 个接口。
+4. 补全 netlify.toml：publish=frontend、/api/* 与 /api-docs* 重写到函数、functions 目录、Node 20、swagger 静态资源打包；根 package.json 补 swagger-ui-express。
+5. 本地用 Netlify 事件模拟自测：health 200、gallery 10 条、登录后 profile 200、篡改 token 401、admin 统计 200。
+
+---
