@@ -1640,3 +1640,19 @@ LLM每张图片上的标题留一个就行
 **限制说明：** Netlify 云函数文件系统只读，公网环境上传会返回 5005，需在本地 8031 环境使用。
 
 ---
+
+## 2026-12-14 03:40
+
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：** 改（让公网后台也能本地选图上传）
+
+**执行内容：**
+1. 上传改为 JSON base64 提交（云函数里 multipart 会被网关 504 截断），前端选图后先用 Canvas 压到 ≤1000px、约 150KB 再传。
+2. 云端存储改用 Netlify Blobs（`@netlify/blobs`，以 base64 文本存 `qfy_images`），失败回退 qfy_image 表；新增 `GET /api/gallery/image/:token` 读图。
+3. 新建 `qfy_image` 表（本地库、云库、qfy_init.sql 均已同步），`qfy_gallery.qfy_image_url` 扩为 mediumtext。
+4. 修复：`serverless-http` 增加 `binary: ['image/*']`，否则图片响应被当作文本返回、图片损坏（表现为字节数变大约 1.8 倍、头部出现 ef bf bd）。
+5. 本地实测：上传成功落盘并返回 `images/art/qfy_upload_*.jpg`，取图 200、字节一致。
+
+**遗留：** 公网端到端复测受本地到 Netlify 的网络限制（多次 SSL 中断 / 504），未完成稳定验证；本地 8031 链路已完全可用。
+
+---

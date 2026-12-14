@@ -10,7 +10,8 @@ const qfy_app = require('../../backend/app');
 // Netlify 重写后到达函数的路径前缀，例如 /.netlify/functions/api/api/gallery
 const qfy_prefix = '/.netlify/functions/api';
 
-const qfy_handler = serverless(qfy_app);
+// binary 选项让图片等二进制响应按 base64 返回，否则会被当成文本导致图片损坏
+const qfy_handler = serverless(qfy_app, { binary: ['image/*'] });
 
 // 去掉函数前缀，还原成应用真实路径（/api/... 或 /api-docs）
 function qfy_strip(qfy_value) {
