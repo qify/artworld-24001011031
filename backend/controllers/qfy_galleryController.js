@@ -3,6 +3,7 @@
 */
 
 const qfy_galleryModel = require('../models/qfy_galleryModel');
+const qfy_pool = require('../config/qfy_db');
 
 // 解析分页参数
 function qfy_pager(req) {
@@ -67,8 +68,43 @@ const qfy_searchGallery = async (req, res) => {
   }
 };
 
+// GET /api/gallery/image/:token  读取云端上传的图片（优先 Netlify Blobs，其次 qfy_image 表）
+const qfy_getImage = async (req, res) => {
+  try {
+    // 1. Netlify Blobs（上传时以 base64 文本存储）
+    try {
+      const { getStore } = require('@netlify/blobs');
+      const qfy_store = getStore('qfy_images');
+      const qfy_b64 = await qfy_store.get(req.params.token, { type: 'text' });
+      if (qfy_b64) {
+        const qfy_meta = await qfy_store.getMetadata(req.params.token);
+        res.set('Content-Type', (qfy_meta && qfy_meta.metadata && qfy_meta.metadata.mime) || 'image/jpeg');
+        res.set('Cache-Control', 'public, max-age=86400');
+        return res.send(Buffer.from(qfy_b64, 'base64'));
+      }
+    } catch (qfy_blobErr) {
+      console.error('Blobs 读取失败，回退数据库：', qfy_blobErr.message);
+    }
+
+    // 2. 数据库 base64
+    const [qfy_rows] = await qfy_pool.query(
+      'SELECT qfy_mime, qfy_data FROM qfy_image WHERE qfy_token = ? LIMIT 1',
+      [req.params.token]
+    );
+    if (!qfy_rows.length) {
+      return res.status(404).json({ code: 4004, msg: '图片不存在', data: null });
+    }
+    res.set('Content-Type', qfy_rows[0].qfy_mime);
+    res.set('Cache-Control', 'public, max-age=86400');
+    res.send(Buffer.from(qfy_rows[0].qfy_data, 'base64'));
+  } catch (qfy_err) {
+    res.status(500).json({ code: 5006, msg: '读取图片失败：' + qfy_err.message, data: null });
+  }
+};
+
 module.exports = {
   qfy_getGalleryList,
   qfy_getGalleryDetail,
-  qfy_searchGallery
+  qfy_searchGallery,
+  qfy_getImage
 };

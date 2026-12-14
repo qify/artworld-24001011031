@@ -12,5 +12,7 @@ qfy_router.get('/', qfy_galleryController.qfy_getGalleryList);
 qfy_router.get('/detail', qfy_galleryController.qfy_getGalleryDetail);
 // GET /api/gallery/search?kw= 作品搜索
 qfy_router.get('/search', qfy_galleryController.qfy_searchGallery);
+// GET /api/gallery/image/:token 读取云端上传的图片
+qfy_router.get('/image/:token', qfy_galleryController.qfy_getImage);
 
 module.exports = qfy_router;

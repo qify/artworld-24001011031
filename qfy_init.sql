@@ -115,6 +115,20 @@ INSERT INTO `qfy_comment` (`qfy_id`, `qfy_gallery_id`, `qfy_user_id`, `qfy_conte
 (10, 21, 4, '请问笔刷是自制的吗？边缘过渡很自然。', '2026-12-06 13:56:15');
 
 -- ----------------------------
+-- 表：qfy_image（云端上传图片，base64 存储，行数据由后台上传时产生）
+-- ----------------------------
+DROP TABLE IF EXISTS `qfy_image`;
+CREATE TABLE `qfy_image` (
+  `qfy_id` int unsigned NOT NULL AUTO_INCREMENT COMMENT '图片ID',
+  `qfy_token` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '图片标识（/api/gallery/image/<token>）',
+  `qfy_mime` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'MIME类型',
+  `qfy_data` longtext COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'base64图片数据',
+  `qfy_created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '上传时间',
+  PRIMARY KEY (`qfy_id`),
+  UNIQUE KEY `qfy_uk_image_token` (`qfy_token`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='云端上传的图片';
+
+-- ----------------------------
 -- 表：qfy_gallery
 -- ----------------------------
 DROP TABLE IF EXISTS `qfy_gallery`;
@@ -122,7 +136,7 @@ CREATE TABLE `qfy_gallery` (
   `qfy_id` int unsigned NOT NULL AUTO_INCREMENT COMMENT '图文ID',
   `qfy_title` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '标题',
   `qfy_description` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '图文描述',
-  `qfy_image_url` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '图片地址',
+  `qfy_image_url` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '图片地址（相对路径或 dataURL）',
   `qfy_category` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '分类',
   `qfy_author` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '画世界',
   `qfy_likes` int unsigned NOT NULL DEFAULT '0',

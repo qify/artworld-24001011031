@@ -24,7 +24,7 @@ qfy_app.use((req, res, next) => {
   next();
 });
 
-qfy_app.use(express.json());
+qfy_app.use(express.json({ limit: '8mb' }));
 qfy_app.use(express.urlencoded({ extended: true }));
 
 // 托管前端静态资源目录

@@ -237,19 +237,66 @@ function qfy_bindUpload(qfy_scope) {
   });
 }
 
+// 选中的图片先在浏览器里压缩（最长边 1000px、体积压到约 150KB 内），避免云端上传过大超时
+function qfy_compress(qfy_file) {
+  return new Promise((qfy_resolve, qfy_reject) => {
+    const qfy_img = new Image();
+    const qfy_objUrl = URL.createObjectURL(qfy_file);
+    qfy_img.onload = () => {
+      const qfy_max = 1000;
+      let qfy_w = qfy_img.width;
+      let qfy_h = qfy_img.height;
+      const qfy_scale = Math.min(1, qfy_max / Math.max(qfy_w, qfy_h));
+      qfy_w = Math.round(qfy_w * qfy_scale);
+      qfy_h = Math.round(qfy_h * qfy_scale);
+
+      const qfy_canvas = document.createElement('canvas');
+      qfy_canvas.width = qfy_w;
+      qfy_canvas.height = qfy_h;
+      qfy_canvas.getContext('2d').drawImage(qfy_img, 0, 0, qfy_w, qfy_h);
+
+      let qfy_quality = 0.8;
+      let qfy_dataUrl = qfy_canvas.toDataURL('image/jpeg', qfy_quality);
+      while (qfy_dataUrl.length > 160000 && qfy_quality > 0.4) {
+        qfy_quality -= 0.15;
+        qfy_dataUrl = qfy_canvas.toDataURL('image/jpeg', qfy_quality);
+      }
+      URL.revokeObjectURL(qfy_objUrl);
+      qfy_resolve(qfy_dataUrl);
+    };
+    qfy_img.onerror = () => {
+      URL.revokeObjectURL(qfy_objUrl);
+      qfy_reject(new Error('图片读取失败'));
+    };
+    qfy_img.src = qfy_objUrl;
+  });
+}
+
 async function qfy_uploadImage(qfy_file, qfy_key, qfy_btn) {
-  const qfy_form = new FormData();
-  qfy_form.append('file', qfy_file);
+  if (qfy_file.size > 5 * 1024 * 1024) {
+    alert('图片不能超过 5 MB');
+    return;
+  }
 
   const qfy_tip = qfy_btn.textContent;
   qfy_btn.disabled = true;
   qfy_btn.textContent = '上传中…';
   try {
-    // 上传要传 FormData，不能带 Content-Type: application/json，这里单独 fetch
+    const qfy_dataUrl = await qfy_compress(qfy_file);
+    const qfy_base64 = qfy_dataUrl.split(',')[1] || '';
+    const qfy_name = (qfy_file.name || 'image').replace(/\.[^.]+$/, '') + '.jpg';
+
     const qfy_resp = await fetch('/api/admin/upload', {
       method: 'POST',
-      headers: { Authorization: 'Bearer ' + (localStorage.getItem('qfy_token') || '') },
-      body: qfy_form
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + (localStorage.getItem('qfy_token') || '')
+      },
+      body: JSON.stringify({
+        qfy_name: qfy_name,
+        qfy_mime: 'image/jpeg',
+        qfy_base64: qfy_base64
+      })
     });
     const qfy_data = await qfy_resp.json();
     if (qfy_data.code !== 0) throw new Error(qfy_data.msg);
