@@ -753,3 +753,15 @@
 | 鉴权 | 右上角 Authorize 填入登录返回的 token，后台接口需管理员 token，否则 403 |
 
 **修改时间：** 2026-12-11 14:05:00
+
+## POST /api/admin/upload　（新增：2026-12-14）
+
+| 项 | 内容 |
+|---|---|
+| 方法 | POST，`multipart/form-data`，字段名 `file` |
+| 鉴权 | 需管理员 token：`Authorization: Bearer <token>`（未登录 401，非管理员 403） |
+| 限制 | jpg / jpeg / png / webp / gif，单文件 ≤ 5 MB |
+| 存储位置 | `frontend/images/art/qfy_upload_<时间戳>.<扩展名>` |
+| 成功响应 | `{"code":0,"msg":"图片上传成功","data":{"url":"images/art/qfy_upload_1797227622902.jpg"}}` |
+| 失败响应 | `{"code":4001,"msg":"没有收到图片文件","data":null}` / `{"code":5005,"msg":"图片保存失败：…（云端函数不允许写文件，请在本地 8031 环境上传）","data":null}` |
+| 说明 | 返回的 url 可直接写入新增/编辑作品的 `qfy_image_url` 字段；云函数环境文件系统只读，仅本地可用 |

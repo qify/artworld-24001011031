@@ -29,7 +29,7 @@ const qfy_entities = {
       { key: 'qfy_author', label: '作者' },
       { key: 'qfy_likes', label: '点赞数', type: 'number' },
       { key: 'qfy_publish_date', label: '发布日期', type: 'date' },
-      { key: 'qfy_image_url', label: '图片路径', full: true, placeholder: 'images/art/1.jpg' },
+      { key: 'qfy_image_url', label: '作品图片（可本地选图）', upload: true, full: true, placeholder: 'images/art/1.jpg' },
       { key: 'qfy_description', label: '作品描述', type: 'textarea', full: true }
     ]
   },
@@ -204,6 +204,14 @@ function qfy_openModal(qfy_mode, qfy_item) {
         return '<option value="' + qfy_esc(qfy_optValue) + '"' + qfy_selected + '>' + qfy_esc(qfy_label) + '</option>';
       }).join('');
       qfy_input = '<select data-key="' + qfy_field.key + '">' + qfy_options + '</select>';
+    } else if (qfy_field.upload) {
+      // 图片字段：保留可手填路径，同时提供“选择本地图片”按钮与预览
+      qfy_input = '<span class="qfy_admin_upload">'
+        + '<input data-key="' + qfy_field.key + '" type="text" value="' + qfy_esc(qfy_value) + '" placeholder="' + qfy_esc(qfy_field.placeholder || '') + '">'
+        + '<button type="button" class="qfy_admin_btn" data-pick="' + qfy_field.key + '">选择本地图片</button>'
+        + '<input type="file" accept="image/*" hidden data-file="' + qfy_field.key + '">'
+        + '</span>'
+        + '<img class="qfy_admin_preview" data-preview="' + qfy_field.key + '" alt="" src="' + qfy_esc(qfy_value) + '"' + (qfy_value ? '' : ' hidden') + '>';
     } else {
       qfy_input = '<input data-key="' + qfy_field.key + '" type="' + (qfy_field.type || 'text') + '" value="' + qfy_esc(qfy_value) + '" placeholder="' + qfy_esc(qfy_field.placeholder || '') + '">';
     }
@@ -211,7 +219,56 @@ function qfy_openModal(qfy_mode, qfy_item) {
     return '<label class="qfy_admin_field' + qfy_full + '">' + qfy_field.label + qfy_input + '</label>';
   }).join('');
 
+  qfy_bindUpload(qfy_modal);
   qfy_modal.classList.add('qfy_show');
+}
+
+// ===== 本地选图上传：选完立刻传到后端，回填相对路径并显示预览 =====
+function qfy_bindUpload(qfy_scope) {
+  qfy_scope.querySelectorAll('[data-pick]').forEach((qfy_btn) => {
+    const qfy_key = qfy_btn.getAttribute('data-pick');
+    const qfy_file = qfy_scope.querySelector('[data-file="' + qfy_key + '"]');
+    if (!qfy_file) return;
+    qfy_btn.addEventListener('click', () => qfy_file.click());
+    qfy_file.addEventListener('change', () => {
+      const qfy_picked = qfy_file.files && qfy_file.files[0];
+      if (qfy_picked) qfy_uploadImage(qfy_picked, qfy_key, qfy_btn);
+    });
+  });
+}
+
+async function qfy_uploadImage(qfy_file, qfy_key, qfy_btn) {
+  const qfy_form = new FormData();
+  qfy_form.append('file', qfy_file);
+
+  const qfy_tip = qfy_btn.textContent;
+  qfy_btn.disabled = true;
+  qfy_btn.textContent = '上传中…';
+  try {
+    // 上传要传 FormData，不能带 Content-Type: application/json，这里单独 fetch
+    const qfy_resp = await fetch('/api/admin/upload', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + (localStorage.getItem('qfy_token') || '') },
+      body: qfy_form
+    });
+    const qfy_data = await qfy_resp.json();
+    if (qfy_data.code !== 0) throw new Error(qfy_data.msg);
+
+    const qfy_path = qfy_data.data.url;
+    qfy_modalForm.querySelector('[data-key="' + qfy_key + '"]').value = qfy_path;
+    const qfy_preview = qfy_modalForm.querySelector('[data-preview="' + qfy_key + '"]');
+    if (qfy_preview) {
+      qfy_preview.src = qfy_path;
+      qfy_preview.hidden = false;
+    }
+    console.log('图片上传成功：', qfy_path);
+  } catch (qfy_err) {
+    console.error('图片上传失败：', qfy_err);
+    alert('图片上传失败：' + qfy_err.message);
+  } finally {
+    qfy_btn.disabled = false;
+    qfy_btn.textContent = qfy_tip;
+  }
 }
 
 function qfy_closeModal() {

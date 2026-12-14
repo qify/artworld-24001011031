@@ -1624,3 +1624,19 @@ LLM每张图片上的标题留一个就行
 3. 改前备份到 %TEMP%\报告备份_0215.docx；重新导出 PDF（28 页），并同步到提交文件夹 24001011031-齐方圆-画世界。
 
 ---
+
+## 2026-12-14 03:05
+
+**大模型：** DeepSeek-V4.1-Flash
+**提示词全文：** 我在后台添加图片时，改成可以在本地选图片的
+
+**执行内容：**
+1. 新增接口 `POST /api/admin/upload`（管理员鉴权，multer 内存接收，限 5MB、仅图片），保存到 `frontend/images/art/qfy_upload_<时间戳>.<ext>`，返回 `data.url`。
+2. 新增 `backend/controllers/qfy_uploadController.js`；`backend/routes/qfy_admin.js` 注册 `/upload`。
+3. `frontend/js/admin.js`：作品图片字段改为“作品图片（可本地选图）”，渲染为「路径输入框 + 选择本地图片按钮 + 缩略图预览」，选图后立即上传并回填路径；新增 `qfy_bindUpload()` 与 `qfy_uploadImage()`。
+4. `frontend/css/qifangyuan.css` 追加 `.qfy_admin_upload` / `.qfy_admin_preview` 样式。
+5. 本地 8032 端口实测：带 token 上传返回 code=0 并落盘，无 token 返回 401；测试图片已清理。
+
+**限制说明：** Netlify 云函数文件系统只读，公网环境上传会返回 5005，需在本地 8031 环境使用。
+
+---

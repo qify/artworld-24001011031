@@ -3,12 +3,30 @@
 */
 
 const express = require('express');
+const multer = require('multer');
 const qfy_router = express.Router();
 const qfy_adminController = require('../controllers/qfy_adminController');
+const qfy_uploadController = require('../controllers/qfy_uploadController');
 const { qfy_adminAuth } = require('../middleware/qfy_auth');
+
+// 图片先存内存，再由控制器写到 frontend/images/art
+const qfy_imageUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const qfy_ext = (file.originalname.split('.').pop() || '').toLowerCase();
+    if (!['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(qfy_ext)) {
+      return cb(new Error('只支持 jpg / jpeg / png / webp / gif 图片'));
+    }
+    cb(null, true);
+  }
+});
 
 // 所有后台接口统一鉴权：未登录 401，非管理员 403
 qfy_router.use(qfy_adminAuth);
+
+// 图片上传（本地选图）
+qfy_router.post('/upload', qfy_imageUpload.single('file'), qfy_uploadController.qfy_saveImage);
 
 // 仪表盘统计
 qfy_router.get('/stat/overview', qfy_adminController.qfy_statOverview);

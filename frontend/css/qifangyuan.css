@@ -4976,3 +4976,27 @@ body.qfy_ai_page .qfy_cs_input_row {
 .qfy_dt_input:focus {
   background: #eceef1;
 }
+
+/* ===== 后台作品弹窗：本地选图上传 ===== */
+.qfy_admin_upload {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.qfy_admin_upload input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+.qfy_admin_upload .qfy_admin_btn {
+  flex: none;
+  white-space: nowrap;
+}
+.qfy_admin_preview {
+  display: block;
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ececf0;
+  margin-top: 8px;
+}
